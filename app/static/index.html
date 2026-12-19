@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf8">
+  <title>小伴</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="layout" class="layout">
+    <aside class="history" aria-label="对话历史">
+      <div class="sidebar-tools">
+        <button id="sidebar-toggle" class="icon-button" type="button"
+          aria-label="收起历史会话" title="收起历史会话" aria-controls="history-content" aria-expanded="true">
+          <span class="icon icon-sidebar" aria-hidden="true"></span>
+        </button>
+        <button id="new-session" class="new-session" type="button" aria-label="新对话" title="新对话">
+          <span class="icon icon-plus" aria-hidden="true"></span>
+          <span class="new-session-label">新对话</span>
+        </button>
+      </div>
+      <div id="history-content" class="history-content">
+        <h2>历史会话</h2>
+        <nav id="session-list" aria-label="已有对话"></nav>
+      </div>
+    </aside>
+    <button id="sidebar-scrim" class="sidebar-scrim" type="button" aria-label="收起历史会话" tabindex="-1"></button>
+
+    <main id="chat" class="chat" aria-label="小伴对话">
+      <header class="top">
+        <div class="identity">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand">小伴</span>
+          <span id="chat-title" class="chat-title" hidden></span>
+        </div>
+        <div class="top-actions">
+          <button id="open-memory" class="quiet-button" type="button" aria-haspopup="dialog">记忆</button>
+          <span id="mode" class="mode" data-state="connecting" role="status">正在连接</span>
+          <button id="reconnect" class="quiet-button" type="button" hidden>重新连接</button>
+        </div>
+      </header>
+
+      <div id="chat-body" class="chat-body is-empty">
+        <div id="messages" class="messages" role="log" aria-live="off" aria-label="对话记录"></div>
+        <div id="reply-announcement" class="sr-only" role="status" aria-atomic="true"></div>
+
+        <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+          <span class="brand-mark welcome-mark" aria-hidden="true"></span>
+          <h1 id="welcome-title">今天，想聊些什么？</h1>
+          <p>可以慢慢说，我在听。</p>
+        </section>
+
+        <div class="compose-area">
+          <div id="strategy-choice" class="strategy-choice" role="group" aria-label="本轮回应方式">
+            <span class="strategy-label">本轮</span>
+            <button type="button" data-strategy="auto" aria-pressed="true">自动</button>
+            <button type="button" data-strategy="listen" aria-pressed="false">先听我说</button>
+            <button type="button" data-strategy="reflect" aria-pressed="false">帮我梳理感受</button>
+            <button type="button" data-strategy="next_step" aria-pressed="false">一起想下一步</button>
+          </div>
+          <form id="composer" class="composer">
+            <label class="sr-only" for="message">消息</label>
+            <textarea id="message" required rows="1" aria-describedby="input-help"
+              placeholder="说说你现在想聊的事"></textarea>
+            <button id="send" class="send" type="submit" aria-label="发送消息" title="发送消息" disabled>
+              <span class="icon icon-send" aria-hidden="true"></span>
+            </button>
+          </form>
+          <p id="input-help" class="input-help">Enter 发送 · Shift + Enter 换行</p>
+          <p id="input-count" class="input-count" hidden></p>
+          <div id="starter-list" class="starter-list" aria-label="对话开场建议">
+            <button type="button" data-prompt="我只想说说今天的事，你先听我说。">先听我说</button>
+            <button type="button" data-prompt="我有些感受说不清楚，能帮我理一理吗？">帮我理一理</button>
+            <button type="button" data-prompt="我遇到一件难处理的事，想和你一起想办法。">一起想个办法</button>
+          </div>
+          <p id="chat-status" class="notice" role="status" hidden></p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog id="memory-drawer" class="memory-drawer" aria-labelledby="memory-title">
+    <header class="drawer-header">
+      <h2 id="memory-title">记忆与画像</h2>
+      <form method="dialog"><button class="quiet-button" aria-label="关闭记忆抽屉" autofocus>关闭</button></form>
+    </header>
+    <div id="memory-content" class="memory-content"></div>
+    <p id="memory-status" class="notice" role="status" hidden></p>
+  </dialog>
+</body>
+</html>

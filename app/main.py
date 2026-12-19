@@ -1,0 +1,176 @@
+from collections.abc import Callable
+from contextlib import asynccontextmanager
+import logging
+from time import monotonic
+from uuid import uuid4
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from app.api import MAX_USER_TEXT_CHARS, router
+from app.config import ROOT, Settings
+from app.contracts import AppError
+from app.memory import MemoryBackend, MemoryService
+from app.memory_extraction import ExtractionWorker
+from app.orchestrator import Orchestrator
+from app.persona import PersonaLoader, load_persona
+from app.providers.base import ModelProvider
+from app.providers.exp029 import Exp029Provider, load_memory_tokenizer
+from app.providers.mock import MockProvider
+from app.recall_memory import RecallService
+from app.safety import Safety, SafetyGuard
+from app.storage import Storage
+from app.strategy import StrategyRouter, route_strategy
+from app.summary_memory import SummaryService, SummaryWorker
+
+logger = logging.getLogger("uvicorn.error")
+
+
+def error_response(request: Request, status: int, code: str, message: str):
+    request.state.error_code = code
+    return JSONResponse(
+        {"error": {"code": code, "message": message}, "request_id": request.state.request_id},
+        status_code=status,
+    )
+
+
+def create_app(
+    settings: Settings | None = None,
+    provider: ModelProvider | None = None,
+    *,
+    safety_factory: Callable[[], SafetyGuard] = Safety,
+    persona_loader: PersonaLoader = load_persona,
+    strategy_router: StrategyRouter = route_strategy,
+    memory_factory: Callable[[Storage], MemoryBackend] = MemoryService,
+) -> FastAPI:
+    settings = settings or Settings.from_env()
+    if settings.model_timeout_seconds <= 0:
+        raise ValueError("MODEL_TIMEOUT_SECONDS must be positive.")
+    if not 0 < settings.safety_model_timeout_seconds < float("inf"):
+        raise ValueError("SAFETY_MODEL_TIMEOUT_SECONDS must be finite and positive.")
+    if provider is None and settings.model_provider not in {"mock", "exp029"}:
+        raise ValueError("MODEL_PROVIDER must be mock or exp029.")
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI):
+        safety_decider = None
+        structured_safety = False
+        if safety_factory is Safety:
+            structured_safety = settings.structured_safety_enabled
+            safety = Safety(structured=structured_safety)
+            safety_decider = safety.decide
+        else:
+            safety = safety_factory()
+        storage = Storage(settings.database_path)
+        storage.initialize(structured_safety=structured_safety)
+        memory = memory_factory(storage)
+        persona = persona_loader()
+        owned_provider = None
+        active_provider = provider
+        if active_provider is None:
+            if settings.model_provider == "exp029":
+                owned_provider = Exp029Provider(settings.exp029_base_url, settings.model_timeout_seconds)
+                try:
+                    owned_provider.memory_token_count = load_memory_tokenizer()
+                except (ImportError, OSError, RuntimeError, ValueError):
+                    logger.info("Local memory tokenizer unavailable, using local vLLM tokenizer")
+                    owned_provider.memory_token_count = owned_provider.count_memory_tokens
+                active_provider = owned_provider
+            else:
+                active_provider = MockProvider()
+        orchestrator = Orchestrator(
+            storage, memory, active_provider, settings.model_timeout_seconds,
+            safety=safety, persona=persona, strategy_router=strategy_router,
+            safety_decider=safety_decider, structured_safety=structured_safety,
+            safety_reply_generation=settings.safety_reply_generation,
+            safety_model_timeout=settings.safety_model_timeout_seconds,
+        )
+        extraction = None
+        if settings.memory_extraction_enabled and settings.model_provider == "exp029" and isinstance(active_provider, Exp029Provider):
+            extraction = ExtractionWorker(
+                storage, active_provider, orchestrator.model_busy, admission=orchestrator.admission,
+            )
+            orchestrator.memory_extraction = extraction
+        summary_worker = None
+        if settings.summary_enabled and settings.model_provider == "exp029" and isinstance(active_provider, Exp029Provider):
+            try:
+                summary_service = SummaryService(
+                    storage, active_provider, strategy=settings.summary_strategy, admission=orchestrator.admission,
+                )
+                summary_worker = SummaryWorker(summary_service, orchestrator.model_busy)
+                summary_service.worker = summary_worker
+                orchestrator.summary_service = summary_service
+            except ValueError:
+                logger.warning("Unknown SUMMARY_STRATEGY=%s, summary worker disabled", settings.summary_strategy)
+        if settings.recall_enabled and settings.model_provider == "exp029" and isinstance(active_provider, Exp029Provider):
+            try:
+                orchestrator.recall_service = RecallService(storage, strategy=settings.recall_strategy)
+            except ValueError:
+                logger.warning("Unknown RECALL_STRATEGY=%s, recall disabled", settings.recall_strategy)
+        application.state.storage = storage
+        application.state.memory = memory
+        application.state.orchestrator = orchestrator
+        application.state.provider_name = settings.model_provider
+        try:
+            yield
+        finally:
+            orchestrator.admission.close()
+            try:
+                if summary_worker is not None:
+                    summary_worker.close()
+            finally:
+                try:
+                    if extraction is not None:
+                        extraction.close()
+                finally:
+                    orchestrator.close()
+                    if owned_provider is not None:
+                        owned_provider.close()
+
+    app = FastAPI(title="情感陪伴网页", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+
+    @app.middleware("http")
+    async def log_api(request: Request, call_next):
+        request.state.request_id = str(uuid4())
+        started = monotonic()
+        origin = request.headers.get("origin")
+        if request.method in {"POST", "PATCH", "DELETE"} and origin and origin != f"{request.url.scheme}://{request.url.netloc}":
+            response = error_response(request, 403, "ORIGIN_NOT_ALLOWED", "请从本地应用打开页面。")
+        else:
+            try:
+                response = await call_next(request)
+            except Exception:
+                response = error_response(request, 500, "INTERNAL_ERROR", "本地服务暂时无法完成请求。")
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
+            logger.info(
+                "request_id=%s path=%s status=%s session_id=%s strategy=%s reply_kind=%s mode=%s elapsed_ms=%.1f error=%s",
+                request.state.request_id, request.url.path, response.status_code,
+                getattr(request.state, "session_id", None), getattr(request.state, "strategy", None),
+                getattr(request.state, "reply_kind", None), settings.model_provider,
+                (monotonic() - started) * 1000, getattr(request.state, "error_code", None),
+            )
+        return response
+
+    @app.exception_handler(AppError)
+    async def handle_error(request: Request, error: AppError):
+        return error_response(request, error.status, error.code, error.message)
+
+    @app.exception_handler(RequestValidationError)
+    async def handle_invalid(request: Request, error: RequestValidationError):
+        if any(issue["loc"] == ("body", "user_text") and issue["type"] == "string_too_long"
+               for issue in error.errors()):
+            return error_response(request, 422, "MESSAGE_TOO_LONG",
+                                  f"单条消息最多 {MAX_USER_TEXT_CHARS:,} 字符，可分段发送。")
+        return error_response(request, 422, "INVALID_INPUT", "请检查消息内容、长度或选项。")
+
+    app.include_router(router)
+    app.mount("/", StaticFiles(directory=ROOT / "app" / "static", html=True))
+    return app
+
+
+app = create_app()
