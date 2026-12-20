@@ -14,7 +14,7 @@ from app.persona import load_persona
 from app.providers.exp029 import Exp029Provider
 from app.providers.exp029_prompt import build_exp029_messages
 from app.storage import Storage
-from app.summary_memory import (
+from app.context.summary import (
     SummaryService, SummaryStore, _consolidate, parse_entries, parse_summary, summary_lines,
 )
 

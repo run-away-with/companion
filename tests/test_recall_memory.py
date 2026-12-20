@@ -7,13 +7,13 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 
 from app.config import Settings
-from app.context_corrections import recalled_corrections, recent_corrections
+from app.context.corrections import recalled_corrections, recent_corrections
 from app.contracts import ModelRequest, ModelResult
 from app.main import create_app
 from app.persona import load_persona
 from app.providers.exp029 import Exp029Provider
 from app.providers.exp029_prompt import build_exp029_messages
-from app.recall_memory import (
+from app.context.recall import (
     RecallService, conflicts_with_correction, looks_like_recall_query, recall_lines,
 )
 from app.storage import Storage
@@ -185,7 +185,7 @@ class RecallMemoryTests(TestCase):
                 self.assertEqual(response.status_code, 200, response.text)
                 return response.json()["data"]["turn"]
 
-            self.assertEqual(send("请记住，我的猫叫豆包。")["reply_kind"], "memory")
+            self.assertEqual(send("请记住，我的猫叫豆包。")["reply_kind"], "normal")
             for query in (
                 "我家的猫改叫米粒了。它现在叫什么名字？",
                 "我家的猫现在叫什么名字？",
@@ -201,7 +201,7 @@ class RecallMemoryTests(TestCase):
                     if query == "项目代号是什么？":
                         self.assertTrue(any("青鸟" in hit["user_text"] for hit in request.conversation_recall))
 
-            self.assertIn("豆包", send("我保存的宠物名是什么？")["reply_text"])
+            self.assertTrue(any("豆包" in value for value in storage.read_facts("general")))
             send("我家的猫以前叫什么名字？")
             request = provider.requests[-1]
             self.assertTrue(any("豆包" in hit["user_text"] for hit in request.conversation_recall))
@@ -212,7 +212,7 @@ class RecallMemoryTests(TestCase):
             send("我家的猫现在叫什么名字？")
             request = provider.requests[-1]
             self.assertNotIn("豆包", build_exp029_messages(request)[0]["content"])
-            self.assertEqual(storage.read_facts("pet_name"), ["豆包"])
+            self.assertTrue(any("豆包" in value for value in storage.read_facts("general")))
 
     def test_early_recalled_correction_filters_prompt_and_keeps_historical_recall(self):
         settings = Settings(self.storage.path, model_timeout_seconds=1)
@@ -228,7 +228,7 @@ class RecallMemoryTests(TestCase):
                 self.assertEqual(response.status_code, 200, response.text)
                 return response.json()["data"]["turn"]
 
-            self.assertEqual(send("请记住，我的猫叫豆包。")["reply_kind"], "memory")
+            self.assertEqual(send("请记住，我的猫叫豆包。")["reply_kind"], "normal")
             correction = send("我家的猫不是豆包，是米粒。")
             for _ in range(12):
                 turn, _ = storage.begin_turn(session, str(uuid4()), "今天散步了。", "auto")
@@ -249,7 +249,7 @@ class RecallMemoryTests(TestCase):
             self.assertNotIn("豆包", build_exp029_messages(request)[0]["content"].split("【早期对话原话】")[0])
             self.assertEqual(request.conversation_summary, summary[1:])
             self.assertFalse(any(row.get("fact_value") == "我的猫叫豆包" for row in request.memories))
-            self.assertEqual(storage.read_facts("pet_name"), ["豆包"])
+            self.assertTrue(any("豆包" in value for value in storage.read_facts("general")))
 
             send("我家的猫改名前叫什么名字？")
             self.assertTrue(any(
@@ -257,20 +257,22 @@ class RecallMemoryTests(TestCase):
                 for hit in provider.requests[-1].conversation_recall
             ))
 
-    def test_cat_correction_keeps_same_named_dog_in_long_term_memory(self):
+    def test_remembered_general_fact_survives_unrelated_chat(self):
         provider = RecordingProvider()
         settings = Settings(self.storage.path, model_timeout_seconds=1)
         with TestClient(create_app(settings, provider)) as client:
-            session = make_turns(client.app.state.storage, ["我家的猫叫豆包。"])
-            for text in ("请记住，我的狗叫豆包。", "我家的猫改叫米粒了。它现在叫什么名字？"):
+            session = client.post("/api/sessions", json={}).json()["data"]["session"]["id"]
+            for text in ("请记住，我的狗叫豆包。", "我家的猫改叫米粒了。"):
                 response = client.post(f"/api/sessions/{session}/turns", json={
                     "client_request_id": str(uuid4()), "user_text": text, "strategy_choice": "auto",
                 })
                 self.assertEqual(response.status_code, 200, response.text)
-            self.assertIn("我的狗叫豆包", [
-                row["fact_value"] for row in provider.requests[-1].memories
-                if row["kind"] == "personal_fact"
-            ])
+            facts = client.app.state.storage.read_facts("general")
+            self.assertIn("我的狗叫豆包", facts)
+            self.assertFalse(any(
+                row["kind"] == "personal_fact" and row.get("fact_value") == "我的狗叫豆包"
+                for row in provider.requests[-1].memories
+            ))
 
     def test_recall_renders_and_is_dropped_first_when_budget_is_full(self):
         persona = load_persona()

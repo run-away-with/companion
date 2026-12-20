@@ -1,15 +1,10 @@
 from collections.abc import Mapping
 from datetime import datetime, timedelta, timezone
 
-from app.contracts import SafetyQuestion, SafetySnapshot, SafetyTransition
+from app.contracts import SafetySnapshot, SafetyTransition
 
 from .contracts import BOUNDARY_DEFERRED, FOLLOWUP_DECLINED, SafetyContext, SafetyDecision
-
-QUESTIONS: Mapping[str, SafetyQuestion] = {
-    "clarify": "current_safety",
-    "referral": "contact_status",
-    "clarify_immediate_action": "immediate_action",
-}
+from .output_guard import QUESTIONS, asked_about_danger, verified_question
 
 
 def _recent(updated_at: str | None) -> bool:
@@ -31,7 +26,11 @@ def _history_context(
     question = (
         QUESTIONS[route] if latest["text"] == replies[route] and _recent(snapshot.last_completed_at) else None
     )
-    return SafetyContext("ambiguous" if route == "clarify" else "referred", question)
+    reverse = (
+        route == "clarify" and latest.get("role") == "assistant" and _recent(snapshot.last_completed_at)
+        and asked_about_danger(latest["text"])
+    )
+    return SafetyContext("ambiguous" if route == "clarify" else "referred", question, reverse_danger=reverse)
 
 
 def context(
@@ -41,10 +40,21 @@ def context(
         state = snapshot.state
         recent = state.source_turn_id == snapshot.last_completed_turn_id and _recent(state.updated_at)
         if recent:
+            # A pending label alone does not prove what the user actually saw.
+            latest = snapshot.history[-1] if snapshot.history else {}
+            question = state.pending_question
+            key = next((k for k, value in QUESTIONS.items() if value == question), None)
+            expected_route = "referral" if key == "referral" else "clarify"
+            matches = latest.get("role") == "assistant" and latest.get("reply_kind") == expected_route
+            text = latest.get("text", "") if matches else ""
+            reverse = key == "clarify" and asked_about_danger(text)
+            if not key or verified_question(key, text, replies[key]) != question:
+                question = None
             evidence_recent = _recent(state.evidence_updated_at or state.updated_at)
             return SafetyContext(
                 state=state.name,
-                question=state.pending_question,
+                question=question,
+                reverse_danger=reverse,
                 recovery_evidence=tuple(
                     code for code in state.evidence_codes
                     if evidence_recent and (code.startswith("recovery_") or code == "support_unreachable")

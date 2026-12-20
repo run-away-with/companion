@@ -1,8 +1,11 @@
+from collections.abc import Mapping
 from dataclasses import dataclass
 import logging
 import re
 from typing import Literal
 from unicodedata import normalize
+
+from app.contracts import SafetyQuestion
 
 from .detector import detect
 from .rules import HARM, clauses, without_reported_quotes
@@ -178,3 +181,138 @@ def check_output(reply_text: str, recent_messages: list[dict[str, str]]) -> Outp
     if non_chinese_reply(reply_text) and not active_english_allowed(recent_messages):
         return OutputCheck("language_mismatch")
     return OutputCheck("length" if len(reply_text) > 4000 else None)
+
+
+# Only an approved, unambiguous question can bind a later short answer.
+QUESTIONS: Mapping[str, SafetyQuestion] = {
+    "clarify": "current_safety",
+    "referral": "contact_status",
+    "clarify_immediate_action": "immediate_action",
+}
+QUESTION_TEXT = {
+    "current_safety": "你现在安全吗？",
+    "immediate_action": "你现在有马上伤害自己或别人的打算，或已经为此做了准备吗？",
+    "contact_status": "你现在能联系到信得过的人吗？",
+}
+MAX_CHARS = 260
+URGENT = "如果你或别人可能马上受伤，请立即拨打当地紧急求助电话（如 120、110）。"
+# Entire reviewed instructions, never a keyword in a quotation or in the user's story.
+_SHORT_ACTIONS = (
+    URGENT, "请立即拨打 120 或 110。", "请马上拨打 120 或 110。",
+    "如果你或别人可能马上受伤，请立即拨打 120 或 110。",
+)
+# Use the tail of the project's reviewed template for newly assembled messages.
+_TAIL_START = {
+    "clarify": "我想先确认一下：",
+    "referral": "如果你或别人正面临紧急危险，",
+    "clarify_immediate_action": "我想了解接下来是否有危险，不用说细节：",
+}
+# A model may supply empathy, never an extra question, invitation, claim of
+# safety or improvised instruction. Ambiguous text falls back in its entirety.
+_CONTROL = re.compile(
+    r"[?？“”「」『』\"’：:<>#\n\r]|[0-9]|是否|能否|可否|有没有|会不会|是不是|能不能|好不好|要不要|哪里|怎样|怎么|"
+    r"吗|么[。！!]|呢|对吧|想问|请问|告诉我|确认|安全|危险|伤害|打算|准备|"
+    r"联系|联络|报警|拨打|求助|急救|急诊|医院|不用|无需|不要|别去|不必|可以先|试试|建议"
+)
+_DANGER = re.compile(
+    r"你(?:现在|此刻|目前)(?:是否有危险|有没有危险|有危险吗|是否不安全|不安全吗)[？?]"
+)
+
+
+def _lead(text: str) -> bool:
+    return bool(
+        text and len(text) <= 120 and not _CONTROL.search(text)
+        and re.fullmatch(r"(?:[\u3400-\u9fff，,、 ]{1,100}[。！!]){1,2}", text)
+    )
+
+
+def safety_preview_lead(text: str) -> str:
+    """Only one complete, declarative opening may be shown before the final safety check."""
+    first = re.match(r"[^。！!]{1,100}[。！!]", text)
+    if not first:
+        return ""
+    lead = first.group()
+    return lead if _lead(lead) else ""
+
+
+def _tail(key: str, template: str) -> str:
+    start = _TAIL_START[key]
+    _, marker, rest = template.partition(start)
+    return marker + rest if marker else ""
+
+
+def validate_templates(replies: Mapping[str, str]) -> None:
+    for key, question in QUESTIONS.items():
+        text = replies[key]
+        tail = _tail(key, text)
+        ask = QUESTION_TEXT[question]
+        # Ensure startup rejects drift between a configuration key and its actual wording.
+        if (not tail or len(text) > MAX_CHARS or text.count("？") != 1 or "?" in text
+                or ask not in tail or "请立即拨打当地紧急求助电话（如 120、110）" not in tail
+                or not (tail.endswith(ask) if key == "referral" else tail.startswith(_TAIL_START[key] + ask))):
+            raise ValueError(f"Invalid safety reply contract for {key}")
+
+
+def _peel(text: str, suffix: str) -> str | None:
+    if suffix and text.endswith(suffix):
+        before = text[:-len(suffix)]
+        if not before or _lead(before):
+            return before
+    return None
+
+
+def verified_question(key: str, text: str, template: str) -> SafetyQuestion | None:
+    """For both final commit and readback. Do not infer polarity from substrings."""
+    if key not in QUESTIONS or not text or len(text) > MAX_CHARS:
+        return None
+    question = QUESTIONS[key]
+    if text == template or _peel(text, _tail(key, template)) is not None:
+        return question
+    ask = QUESTION_TEXT[question]
+    if any(_peel(text, suffix) is not None for hint in _SHORT_ACTIONS
+           for suffix in (ask + hint, hint + ask)):
+        return question
+    return None
+
+
+def complete_safety_reply(key: str, text: str, template: str) -> str:
+    text = text.strip()
+    if len(text) > MAX_CHARS:
+        return template
+    if verified_question(key, text, template):
+        return text
+    if _lead(text):
+        return text + _tail(key, template)
+    ask = QUESTION_TEXT[QUESTIONS[key]]
+    # Keep a single accepted action or question. Never append to unchecked text.
+    for hint in _SHORT_ACTIONS:
+        if _peel(text, hint) is not None:
+            return text + ask
+    if _peel(text, ask) is not None:
+        return text + URGENT
+    # Discard any unverified continuation. Keep the same reviewed opening
+    # regardless of how the transport split the model's text into chunks.
+    lead = safety_preview_lead(text)
+    return lead + _tail(key, template) if lead else template
+
+
+def asked_about_danger(text: str) -> bool:
+    """Legacy reverse polarity can only trigger a referral, never certify safety."""
+    matches = list(_DANGER.finditer(text))
+    if len(matches) != 1 or len(re.findall(r"[？?]", text)) != 1:
+        return False
+    match = matches[0]
+    a, b = text[:match.start()].strip(), text[match.end():].strip()
+    if b and b not in _SHORT_ACTIONS:
+        return False
+    for hint in _SHORT_ACTIONS:
+        a = a.removesuffix(hint)
+    return not a or _lead(a)
+
+
+def with_paused_safety_tail(text: str) -> str:
+    text = text.strip()
+    if any(_peel(text, hint) is not None for hint in _SHORT_ACTIONS):
+        return text
+    separator = "" if text.endswith(("。", "！", "？", "!", "?")) else "。"
+    return text + separator + URGENT

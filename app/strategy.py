@@ -4,7 +4,6 @@ from typing import Literal, Protocol
 from unicodedata import normalize
 
 from app.contracts import Choice, Strategy
-from app.memory_rules import CURRENT_LENGTH, SUPPORT_CUE, TECHNICAL_CUE
 
 STRATEGIES: dict[Strategy, str] = {
     "listen": "先倾听并回应具体感受。",
@@ -139,8 +138,6 @@ class IntentSignal:
 class ConversationIntent:
     strategies: tuple[Strategy, ...]
     rejected_guidance: bool
-    scope: str | None
-    current_length: bool
 
 
 def reflection_matches(clause: str, has_recent_hypothesis: bool, following: list[str]) -> list[re.Match[str]]:
@@ -233,9 +230,7 @@ def analyze_intent(text: str) -> ConversationIntent:
         if first and later and first[-1] != later[-1]:
             strategies = first
             rejected = first_rejected
-    technical, emotional = bool(TECHNICAL_CUE.search(cleaned)), bool(SUPPORT_CUE.search(cleaned))
-    scope = ("technical" if technical else "emotional_support") if technical != emotional else None
-    return ConversationIntent(strategies, rejected, scope, bool(CURRENT_LENGTH.search(cleaned)))
+    return ConversationIntent(strategies, rejected)
 
 
 def decision(name: Strategy, source: StrategySource) -> StrategyDecision:
@@ -283,6 +278,6 @@ def route_strategy(
             return decision(next(iter(earlier.strategies), "listen"), "continuation")
         return decision("listen", "continuation")
     for preference in preferences:
-        if preference["kind"] == "preferred_strategy":
+        if preference.get("kind") == "strategy_preference":
             return decision(preference["value"], "preference")
     return decision("listen", "default")

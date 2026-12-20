@@ -1,28 +1,23 @@
-"""Content rules shared by extraction, confirmation, and rendering."""
+"""提取、确认与渲染共用的记忆内容规则。"""
 
 import re
 from unicodedata import normalize
 
-from app.contracts import AppError
-from app.profile import known_profile_label
-
-
-# (subtype field, value field, allowed subtype values); personal_fact has only fact_value.
-PAYLOAD_TYPES = {
-    "companionship_preference": (
-        "preference_type", "preference_value",
-        {"emotional_support", "communication_style", "advice_style", "companionship_style"},
-    ),
-    "personal_fact": (None, "fact_value", None),
-    "interaction_boundary": (
-        "boundary_type", "boundary_value", {"topic_restriction", "behavior_restriction", "privacy_restriction"},
-    ),
+FACT_SUBTYPES = {"nickname", "assistant_name", "general"}
+PREFERENCE_SUBTYPES = {
+    "strategy_preference", "communication_style", "advice_style", "emotional_support",
 }
-VALUE_FIELDS = {
-    "user_profile": "value",
-    "companionship_preference": "preference_value",
-    "personal_fact": "fact_value",
-    "interaction_boundary": "boundary_value",
+STRATEGY_VALUES = {"listen", "reflect", "next_step"}
+LENGTH_VALUES = {"brief", "detailed"}
+BOUNDARY_TYPES = {"topic_restriction", "behavior_restriction"}
+OPERATION_VALUES = {"avoid_recording", "allow_recording"}
+OPERATION_TARGET_ALIASES = {
+    "家人": "家庭", "家庭": "家庭", "家里": "家庭", "我家": "家庭", "家庭成员": "家庭",
+    "健康": "健康", "身体": "健康", "身体状况": "健康", "身体情况": "健康",
+    "工作": "工作", "职业": "工作", "工作情况": "工作", "工作状况": "工作",
+    "爱好": "爱好", "兴趣": "爱好", "兴趣爱好": "爱好", "喜好": "爱好",
+    "学习": "学习", "学业": "学习", "学习情况": "学习",
+    "称呼": "称呼", "昵称": "称呼", "名字": "称呼",
 }
 SENSITIVE = re.compile(
     r"密码|验证码|访问令牌|身份证号|银行卡号|病历|我患有|诊断为|家庭住址|宗教信仰|政治立场"
@@ -39,34 +34,21 @@ def content_permitted(value: str) -> bool:
     return not SENSITIVE.search(normalize("NFKC", value))
 
 
+def canonical_operation_target(value: str) -> str:
+    text = normalize("NFKC", str(value)).strip().strip("。.!！?？，,；;：:").strip()
+    text = re.sub(r"^(?:我的|我)", "", text)
+    text = re.sub(r"的?(?:信息|资料|记忆|记录|内容|数据|情况|状况|事情|事)$", "", text).strip()
+    text = re.sub(r"^(?:我的|我)", "", text).strip()
+    return OPERATION_TARGET_ALIASES.get(text, text)
+
+
 def payload_value(kind: str, payload: dict) -> str:
-    return payload[VALUE_FIELDS[kind]]
+    from app.memory_types import get_type
+
+    return payload[get_type(kind).value_field]
 
 
 def validate_payload(kind: str, payload: dict) -> dict:
-    if not isinstance(payload, dict):
-        raise AppError(422, "INVALID_INPUT", "记忆内容格式不正确。")
-    if kind == "user_profile":
-        if all(isinstance(payload.get(key), str) for key in ("dimension", "value")):
-            dimension, value = payload["dimension"], payload["value"]
-            if known_profile_label(dimension, value):
-                return {"dimension": dimension, "value": value}
-        raise AppError(422, "INVALID_INPUT", "请检查记忆类型和内容。")
-    fields = PAYLOAD_TYPES.get(kind)
-    if fields is None:
-        raise AppError(422, "INVALID_INPUT", "请检查记忆类型和内容。")
-    subtype_field, value_field, choices = fields
-    value = payload.get(value_field)
-    if not isinstance(value, str):
-        raise AppError(422, "INVALID_INPUT", "请检查记忆类型和内容。")
-    text = value.strip()
-    subtype = payload.get(subtype_field) if subtype_field else None
-    if subtype_field is not None and subtype not in choices:
-        raise AppError(422, "INVALID_INPUT", "请检查记忆类型和内容。")
-    if not 0 < len(text) <= 80 or "\n" in text:
-        raise AppError(422, "INVALID_INPUT", "请检查记忆类型和内容。")
-    if not content_permitted(text):
-        raise AppError(422, "MEMORY_UNSUPPORTED", "这类个人信息暂时无法保存。")
-    if subtype_field is None:
-        return {value_field: text}
-    return {subtype_field: subtype, value_field: text}
+    from app.memory_types import get_type
+
+    return get_type(kind).validate_payload(payload)

@@ -1,12 +1,24 @@
-"""Session-scoped early-turn recall as an optional, isolated module."""
+"""会话内早期轮次召回：检索、排序、更正过滤与截断原文扩展。
+
+流程：
+1. recall：仅当查询命中回指/回忆类线索时，从当前回合之前的已完成普通对话中检索；
+2. 过滤：排除与后续用户更正冲突的旧轮次，并剔除被更正覆盖的片段；
+3. 排序：支持 overlap / bm25 / hybrid，按相对最高分和最多 RECALL_LIMIT 条截取；
+4. Tracked：记录本次真正可见的原文片段，供后续安全扩展时核对；
+5. expand：在不挤占输出预算的剩余空间内，按句子边界扩展被截断的召回转录，
+   并重新经过更正过滤与整份 prompt 的 token 校验。
+
+本模块不包含长期记忆召回；长期记忆由 app.memory.MemoryService 负责。
+tokenize 也服务于 protection / assembler 的词项比较，因此保留在该模块。
+"""
 
 from collections import Counter
 from dataclasses import dataclass
 import math
 import re
 
-from app.context_corrections import historical_question, omit_stale_recall
-from app.summary_memory import clip_text, normalize_text
+from app.context.corrections import historical_question, omit_stale_recall
+from app.context.summary import clip_text, normalize_text
 
 RECALL_LIMIT = 2
 MAX_RECALL_CHARS = 220
@@ -167,6 +179,8 @@ class RecallHit:
 
 
 class RecallService:
+    """从指定回合之前的历史中检索相关早期用户原话。"""
+
     def __init__(self, storage, *, strategy="bm25", limit=RECALL_LIMIT,
                  gate=True, filter_conflicts=True):
         if strategy not in RECALL_STRATEGIES:
@@ -190,6 +204,9 @@ class RecallService:
                 (session_id, before_seq),
             ).fetchall()
         return [dict(row) for row in rows]
+
+    def record_allowed(self, turn, text):
+        """Optional per-request observer after visibility and correction filtering."""
 
     def recall(self, session_id, query, *, before_seq, summary_entries=(), recent_corrections=None):
         if self.gate and not looks_like_recall_query(query):
@@ -238,6 +255,7 @@ class RecallService:
             if remaining <= 0:
                 break
             original_text = turn.get("user_text", "").strip()
+            self.record_allowed(turn, original_text)
             text = clip_text(original_text, min(MAX_RECALL_TURN_CHARS, remaining))
             if not text:
                 continue
@@ -249,3 +267,128 @@ class RecallService:
             if len(hits) >= self.limit:
                 break
         return tuple(hit.as_dict() for hit in hits)
+
+
+
+class Tracked(RecallService):
+    """Retain only sources allowed by this turn's retrieval and conflict filters."""
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.sources = {}
+        self.prepared = None
+
+    def record_allowed(self, turn, text):
+        self.sources.setdefault((turn["turn_id"], turn["seq"]), set()).add(text)
+
+    def recall(self, session_id, query, **kw):
+        if self.prepared is None:
+            return super().recall(session_id, query, **kw)
+        filters = kw.get("recent_corrections")
+        if not filters:
+            return self.prepared
+        return tuple(
+            {**r, "user_text": v}
+            for r in self.prepared
+            if (v := omit_stale_recall(r["user_text"], r["seq"], filters))
+        )
+
+    def full(self, r):
+        texts = self.sources.get((r["turn_id"], r["seq"]), ())
+        possible = [t for t in texts if t.startswith(r["user_text"])]
+        return possible[0] if len(possible) == 1 else None
+
+
+def expand(obj, ctx, selected, orig_ms, total, budget, diag, observer):
+    """用剩余上下文预算扩展被截断的历史召回原文。
+
+    只接受完整句子边界内的扩展，且必须通过来源观察者、更正过滤和整份 prompt
+    的 token 复核；任一步失败都会退回原始消息。
+    """
+    from app.providers.exp029_prompt import memory_lines, rendered_memory_ids
+
+    rows = selected.conversation_recall
+    if not any(h.get("truncated") for h in rows):
+        diag["reason"] = "no_truncation" if rows else "no_recall"
+        return orig_ms
+    if not diag["room"]:
+        diag["reason"] = "no_room"
+        return orig_ms
+    service = ctx["service"]
+    left = diag["room"]
+    available = 440 - sum(len(h["user_text"]) for h in rows)
+    updated = []
+
+    def estimate(s):
+        diag["fragment_calls"] += 1
+        return (obj.memory_token_count or obj.count_memory_tokens)(s)
+
+    for hit in rows:
+        prior = hit["user_text"]
+        if not hit.get("truncated") or available <= 0 or left <= 0:
+            updated.append(hit)
+            continue
+        source = service.full(hit)
+        if source is None:
+            diag["reason"] = "ambiguous_filtered_source"
+            return orig_ms
+        if hasattr(observer, "permit_extension") and not observer.permit_extension(hit, source):
+            updated.append(hit)
+            continue
+        cap = min(len(prior) + available, 360, len(source))
+        ends = {m.end() for m in re.finditer(r"[。！？!?；;\n]", source[:cap]) if m.end() > len(prior)}
+        if cap == len(source) and cap > len(prior):
+            ends.add(cap)
+        old = estimate(prior)
+        for j in sorted(ends, reverse=True):
+            piece = source[:j]
+            if not piece.strip() or piece.strip() == prior.strip():
+                continue
+            need = max(0, estimate(piece) - old)
+            if need > left:
+                continue
+            new = dict(hit, user_text=piece)
+            if j == len(source):
+                new.pop("truncated", None)
+            else:
+                new["truncated"] = True
+            available -= j - len(prior)
+            left -= need
+            updated.append(new)
+            break
+        else:
+            updated.append(hit)
+    if tuple(updated) == tuple(rows):
+        diag["reason"] = "no_feasible_sentence"
+        return orig_ms
+    # Use the application's actual second correction pass and summary/memory conflict filter.
+    service.prepared = tuple(updated)
+    try:
+        revised = ctx["rebuild"](selected)
+    finally:
+        service.prepared = None
+    if (
+        revised.conversation_recall != tuple(updated)
+        or revised.memories != selected.memories
+        or revised.conversation_summary != selected.conversation_summary
+        or revised.history_turns != selected.history_turns
+        or revised.recent_messages != selected.recent_messages
+        or rendered_memory_ids(revised) != rendered_memory_ids(selected)
+        or memory_lines(revised) != memory_lines(selected)
+    ):
+        diag["reason"] = "filter_changed"
+        return orig_ms
+    if not all(
+        r["turn_id"] == s["turn_id"] and s["user_text"].startswith(r["user_text"])
+        for r, s in zip(rows, updated, strict=True)
+    ):
+        diag["reason"] = "source_changed"
+        return orig_ms
+    test = observer.build(revised, "elastic")
+    nt, limit = obj.count_prompt_tokens(test)
+    diag.update(extra=1, trial=nt, estimated=diag["room"] - left)
+    if nt + budget > limit or test[1] != orig_ms[1] or limit != total:
+        diag["reason"] = "whole_prompt_check"
+        return orig_ms
+    diag["reason"] = "partial" if any(h.get("truncated") for h in updated) else "full"
+    return test

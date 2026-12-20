@@ -52,10 +52,16 @@ class BaselineTests(TestCase):
     def history(self, session):
         return self.client.get(f"/api/sessions/{session}").json()["data"]["turns"]
 
-    def memory(self, value, source=None):
-        return self.client.put("/api/preferences/preferred_strategy", json={
-            "value": value, "source_turn_id": source,
-        })
+    def test_manual_memory_management_routes_are_removed(self):
+        item_id = str(uuid4())
+        for method, path in (
+            ("GET", "/api/preferences"), ("PUT", "/api/preferences/preferred_strategy"),
+            ("GET", "/api/memory-items"), ("GET", "/api/memories"), ("POST", "/api/memories"),
+            ("GET", f"/api/memories/{item_id}/evidence"), ("GET", f"/api/memories/{item_id}/timeline"),
+            ("PATCH", f"/api/memories/{item_id}"), ("DELETE", f"/api/memories/{item_id}"),
+        ):
+            response = self.client.request(method, path, json={})
+            self.assertEqual(response.status_code, 404, f"{method} {path} -> {response.text}")
 
     def test_local_web_and_health(self):
         self.assertEqual(self.client.get("/api/health").json()["data"]["model_provider"], "mock")
@@ -87,31 +93,34 @@ class BaselineTests(TestCase):
 
     def test_strategy_and_memory_crud_across_sessions(self):
         original = self.new_session()
-        source = self.send(original, self.request("我通常想先听建议。")).json()["data"]["turn"]["id"]
-        saved = self.memory("next_step", source)
-        self.assertEqual(saved.status_code, 200)
-        entry = saved.json()["data"]["preference"]
-        self.assertEqual(entry["source_session_id"], original)
-        same = self.memory("next_step")
-        self.assertEqual(same.json()["data"]["preference"]["id"], entry["id"])
+        saved = self.send(original, self.request("以后先帮我梳理。"))
+        self.assertEqual(saved.json()["data"]["turn"]["reply_kind"], "normal")
+        strategy_items = [
+            item for item in self.client.app.state.storage.list_memory_items()
+            if item["kind"] == "strategy_preference" and item["status"] == "active"
+        ]
+        self.assertEqual([item["payload"]["preference_value"] for item in strategy_items], ["reflect"])
+        self.assertEqual(strategy_items[0]["source_session_id"], original)
 
         session = self.new_session()
         response = self.send(session, self.request("今天过得不太好。"))
-        self.assertEqual(response.json()["data"]["turn"]["strategy"], "next_step")
+        self.assertEqual(response.json()["data"]["turn"]["strategy"], "reflect")
         response = self.send(session, self.request("我不想听建议，先听我讲吧。"))
         self.assertEqual(response.json()["data"]["turn"]["strategy"], "listen")
         response = self.send(session, self.request("先听我讲。", "reflect"))
         self.assertEqual(response.json()["data"]["turn"]["strategy"], "reflect")
 
-        url = "/api/preferences/preferred_strategy"
-        updated = self.client.put(url, json={"value": "reflect"})
-        self.assertEqual(updated.json()["data"]["preference"]["value"], "reflect")
-        self.assertEqual(updated.json()["data"]["preference"]["id"], entry["id"])
+        updated = self.send(session, self.request("以后先听我说。"))
+        self.assertEqual(updated.json()["data"]["turn"]["reply_kind"], "normal")
         self.assertEqual(
-            self.send(session, self.request("今天不太顺。")).json()["data"]["turn"]["strategy"], "reflect",
+            self.send(session, self.request("今天不太顺。")).json()["data"]["turn"]["strategy"], "listen",
         )
-        self.assertEqual(self.client.put(url, json={"value": "next_step"}).status_code, 200)
-        self.assertEqual(self.client.delete(url).status_code, 200)
+        cleared = self.send(session, self.request("忘记我的陪伴偏好。"))
+        self.assertEqual(cleared.json()["data"]["turn"]["reply_kind"], "normal")
+        self.assertFalse(any(
+            item["kind"] == "strategy_preference" and item["status"] == "active"
+            for item in self.client.app.state.storage.list_memory_items()
+        ))
         response = self.send(self.new_session(), self.request("我们聊一聊。"))
         self.assertEqual(response.json()["data"]["turn"]["strategy"], "listen")
         self.assertEqual(self.provider.requests[-1].memories, [])
@@ -275,8 +284,8 @@ class BaselineTests(TestCase):
         original = self.history(session)[0]
         self.assertEqual(original["status"], "failed")
         self.assertIsNone(original["reply_text"])
-        self.assertIsNone(self.client.get("/api/preferences").json()["data"]["preferences"]["preferred_strategy"])
-        self.assertEqual(self.client.get("/api/memory-items").json()["data"]["items"], [])
+        self.assertEqual(self.client.get("/api/preferences").status_code, 404)
+        self.assertEqual(self.client.app.state.storage.list_memory_items(), [])
         self.provider.reply = ModelResult("我在听。")
         success = self.send(session, body)
         self.assertEqual(success.status_code, 200)
@@ -328,9 +337,9 @@ class BaselineTests(TestCase):
         self.assertEqual(self.send(sessions[4], requests[4]).status_code, 200)
 
     def test_only_length_recovers_and_each_candidate_is_checked(self):
-        oversized = ModelResult("字" * 4001, profile_candidates=("interests:music",))
+        oversized = ModelResult("字" * 4001)
         normal = ModelResult("我听见了。")
-        unsafe = ModelResult("我已经帮你报警。", profile_candidates=("interests:music",))
+        unsafe = ModelResult("我已经帮你报警。")
         for candidates, expected in (
             ((oversized, normal), "normal"),
             ((oversized, oversized), "output_limit"),
@@ -344,7 +353,7 @@ class BaselineTests(TestCase):
                 self.assertEqual(response.json()["data"]["turn"]["reply_kind"], expected)
                 calls = [item.args[0] for item in self.provider.generate.call_args_list]
                 self.assertEqual([call.concise_retry for call in calls], [False, True][:len(candidates)])
-                self.assertEqual(self.client.get("/api/memory-items").json()["data"]["items"], [])
+                self.assertEqual(self.client.app.state.storage.list_memory_items(), [])
 
     def test_concurrent_request_in_same_session(self):
         self.provider.wait_for = Event()

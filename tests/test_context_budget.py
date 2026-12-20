@@ -16,7 +16,7 @@ from app.main import create_app
 from app.persona import load_persona
 from app.providers.exp029 import Exp029Provider
 from app.providers.exp029_prompt import build_exp029_messages
-from app.recall_memory import RecallService
+from app.context.recall import RecallService
 from app.safety import Safety
 
 
@@ -135,9 +135,18 @@ class ContextBudgetTests(TestCase):
                         return limit, limit
                     return count, limit
 
+                from app.context.recall import Tracked
+
+                boundaries = []
+                original = Tracked.recall
+
+                def spy(service, session_id, query, **kwargs):
+                    boundaries.append(kwargs.get("before_seq"))
+                    return original(service, session_id, query, **kwargs)
+
                 with (
                     patch.object(self.provider, "count_prompt_tokens", side_effect=count),
-                    patch.object(recall, "recall", wraps=recall.recall) as search,
+                    patch.object(Tracked, "recall", new=spy),
                 ):
                     response = self.send(client, session, "之前说过的储物柜编号是什么？")
 
@@ -146,7 +155,7 @@ class ContextBudgetTests(TestCase):
                 self.assertNotIn("B204", prompt[-1]["content"])
                 final_start = int(re.search(r"第(\d+)轮聊天", prompt[-1]["content"])[1])
                 self.assertGreater(final_start, 4)
-                boundaries = [call.kwargs["before_seq"] for call in search.call_args_list]
+                boundaries = [before for before in boundaries if before is not None]
                 self.assertEqual(boundaries[0], 4)
                 self.assertIn(final_start, boundaries[1:])
                 self.assertLessEqual(len(boundaries), 3)
@@ -284,8 +293,23 @@ class ContextBudgetTests(TestCase):
         self.assertEqual(turn["status"], "completed")
         self.assertIn("已经保存", turn["reply_text"])
         self.assertNotIn("未闭合", turn["reply_text"])
-        self.assertEqual(client.get("/api/memory-items").json()["data"]["items"], [])
+        self.assertEqual(client.app.state.storage.list_memory_items(), [])
         self.assertEqual(len(self.completions), 2)
         self.assertLess(self.completions[1]["max_tokens"], self.completions[0]["max_tokens"])
         self.assertNotIn("response_format", self.completions[0])
         self.assertEqual(self.completions[1]["response_format"]["type"], "json_schema")
+
+    def test_parse_completion_repairs_only_complete_response_text(self):
+        from app.providers.exp029 import parse_completion
+
+        self.assertEqual(parse_completion('{"response_text": "我在听。"'), {"response_text": "我在听。"})
+        self.assertEqual(parse_completion('{"response_text":"我在听。"'), {"response_text": "我在听。"})
+        self.assertEqual(parse_completion('{"response_text": "我在听。")'), {"response_text": "我在听。"})
+        self.assertEqual(parse_completion('{"response_text": "他用\\"你好\\"开头。"'),
+                         {"response_text": '他用"你好"开头。'})
+        self.assertEqual(parse_completion('{"response_text": "第一条。", "response_text": "第二条'),
+                         {"response_text": "第一条。"})
+        self.assertEqual(parse_completion('说明 {"response_text": "好。"} 结束'), {"response_text": "好。"})
+        self.assertEqual(parse_completion('{"response_text": "未闭合'), {})
+        self.assertEqual(parse_completion('{"response_text": "测试。", "other": 1}'),
+                         {"response_text": "测试。", "other": 1})

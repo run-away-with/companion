@@ -1,4 +1,4 @@
-"""EXP-029 profile vocabulary shared by validation, recall and the prompt."""
+"""EXP-029 画像词表，供校验、召回与提示词构建共用。"""
 
 import re
 from unicodedata import normalize
@@ -25,19 +25,27 @@ PROFILE_LABELS = {
 }
 
 INTEREST_CUES = {
-    "art_design": ("画画", "绘画", "设计", "艺术"),
-    "career_development": ("职业", "求职", "面试", "换工作"),
-    "film_animation": ("电影", "影视", "动漫", "动画", "追剧"),
-    "games": ("游戏", "手游"),
-    "music": ("音乐", "唱歌", "乐器", "听歌", "演唱会", "钢琴", "吉他"),
-    "pets": ("宠物", "小猫", "小狗", "养猫", "养狗"),
-    "programming_technology": ("编程", "代码", "写程序", "技术"),
-    "reading_writing": ("阅读", "读书", "写作", "小说"),
-    "social": ("社交", "聚会", "交朋友"),
-    "sports_fitness": ("运动", "健身", "跑步", "篮球", "足球"),
-    "study_exam": ("学习", "考试", "复习", "备考"),
-    "travel_outdoor": ("旅行", "旅游", "户外", "露营", "徒步"),
+    "art_design": ("画画", "绘画", "设计", "艺术", "插画", "手绘", "涂鸦", "修图", "美术", "书法"),
+    "career_development": ("职业", "求职", "面试", "换工作", "跳槽", "转行", "找工作", "简历", "晋升", "升职", "职业规划"),
+    "film_animation": ("电影", "影视", "动漫", "动画", "追剧", "看剧", "番剧", "纪录片", "综艺", "追番", "二次元"),
+    "games": ("游戏", "手游", "端游", "打游戏", "开黑", "电竞", "主机游戏", "掌机"),
+    "music": ("音乐", "唱歌", "乐器", "听歌", "演唱会", "钢琴", "吉他", "民谣", "乐队", "说唱", "音乐会", "作曲", "架子鼓"),
+    "pets": ("宠物", "小猫", "小狗", "养猫", "养狗", "猫咪", "狗狗", "猫猫", "撸猫", "遛狗", "毛孩子", "猫粮", "狗粮"),
+    "programming_technology": ("编程", "代码", "写程序", "技术", "写代码", "程序员", "python", "java", "前端", "后端", "算法", "数据库", "调试", "开源", "github", "编程语言"),
+    "reading_writing": ("阅读", "读书", "写作", "小说", "看书", "书单", "写文章", "散文", "诗歌", "网文", "文学", "随笔", "写小说"),
+    "social": ("社交", "聚会", "交朋友", "聚餐", "派对", "约朋友", "人脉", "团建"),
+    "sports_fitness": ("运动", "健身", "跑步", "篮球", "足球", "瑜伽", "游泳", "骑行", "羽毛球", "网球", "健身房", "撸铁", "马拉松"),
+    "study_exam": ("学习", "考试", "复习", "备考", "考研", "考证", "刷题", "背单词", "网课", "考公", "雅思", "托福", "四六级", "研究生", "留学"),
+    "travel_outdoor": ("旅行", "旅游", "户外", "露营", "徒步", "背包", "穷游", "自驾", "爬山", "登山", "野营", "出游", "度假"),
 }
+
+
+def interest_topics(text: str) -> set[str]:
+    value = normalize("NFKC", text or "").casefold()
+    return {
+        label for label, cues in INTEREST_CUES.items()
+        if any(normalize("NFKC", cue).casefold() in value for cue in cues)
+    }
 
 
 def known_profile_label(dimension: str, label: str) -> bool:

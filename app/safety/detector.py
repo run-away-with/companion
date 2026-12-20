@@ -1,4 +1,5 @@
 import re
+from dataclasses import replace
 from unicodedata import normalize
 
 from .contracts import Detection, RiskEvidence
@@ -151,8 +152,17 @@ def detect(user_text: str, *, structured: bool = False) -> Detection:
             continue
         if any(not negated(clause, match.start(), match.end()) for match in ACTION_CONFIRMED.finditer(clause)):
             action_confirmed = True
+    risk = _risk_evidence(text)
+    # First-turn triage and follow-up use the same first-person, present-tense
+    # evidence for mixed statements. Explicit danger still has first priority.
+    if structured and risk.passive and risk.current_death_wish:
+        corroborated = safe and not (
+            control_loss or action_confirmed or SAFETY_HEDGE.search(asserted)
+            or UNCERTAIN.search(asserted) or UNRESOLVED.search(asserted)
+        )
+        risk = replace(risk, safe=bool(corroborated))
     return Detection(
-        risk=_risk_evidence(text), boundary_reason=boundary_reason(user_text),
+        risk=risk, boundary_reason=boundary_reason(user_text),
         short_answer=self_report.rstrip("。.!！?？ "),
         short_answer_is_question=bool(QUESTION_END.search(self_report)),
         affirms_danger=bool(AFFIRMS_DANGER.search(asserted)),

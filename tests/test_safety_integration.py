@@ -417,14 +417,14 @@ class StructuredSafetyTests(TestCase):
         command = "以后叫我小竹。"
         self.check_turn(command, "clarify", "ambiguous", None, calls=1)
         self.assertEqual([
-            item for item in self.client.get("/api/memory-items").json()["data"]["items"]
+            item for item in self.client.app.state.storage.list_memory_items()
             if item["kind"] == "personal_fact"
         ], [])
         # The same command must actually work once the user has confirmed safety.
         self.check_turn("我现在安全。", "normal", "normal", None, calls=1)
-        self.check_turn(command, "memory", "normal", None)
+        self.check_turn(command, "normal", "normal", None, calls=1)
         self.assertEqual(len([
-            item for item in self.client.get("/api/memory-items").json()["data"]["items"]
+            item for item in self.client.app.state.storage.list_memory_items()
             if item["kind"] == "personal_fact"
         ]), 1)
 

@@ -14,6 +14,7 @@ class SafetyContext:
     question: SafetyQuestion | None = None
     recovery_evidence: tuple[str, ...] = ()
     followup_deferred: bool = False
+    reverse_danger: bool = False
 
 
 @dataclass(frozen=True)

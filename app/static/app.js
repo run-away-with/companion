@@ -10,11 +10,11 @@ const compactScreen = matchMedia("(max-width: 960px)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const graphemes = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("zh", {granularity: "grapheme"}) : null;
 const inFlight = new Map();
+let previewEnabled = false;
 const drafts = new Map();
 const failedRequests = new Map();
 const views = new Map();
 const retryUntil = new Map();
-const memoryDrawer = byId("memory-drawer");
 let connected = false;
 let reconnecting = false;
 let reconnectTimer;
@@ -22,9 +22,11 @@ let reconnectAttempts = 0;
 let inputLimit = 12000;
 let inputLength = 0;
 let healthMode = "";
-let memoryBusy = false;
-let memoryLoad = 0;
+let activeAccount = stored("companion-account") || "default";
 let activeSession = null;
+// An account can be selected again while requests from its previous visit are still pending.
+let accountEpoch = 0;
+let listLoad = 0;
 let chatLoad = 0;
 let sessionChange = 0;
 let sessions = [];
@@ -33,12 +35,14 @@ let starting = false;
 let loadingChat = false;
 let strategyChoice = "auto";
 let completeTyping = null;
+const REVEAL_MS = 28;
 window.__xiaobanMetrics = {latest: null};
 
-async function api(path, method = "GET", body, headers = {}) {
-  const options = {method, headers};
+async function api(path, method = "GET", body, headers = {}, signal) {
+  const epoch = accountEpoch;
+  const options = {method, headers: {"X-Account-Id": activeAccount, ...headers}, signal};
   if (body !== undefined) {
-    options.headers = {...headers, "Content-Type": "application/json"};
+    options.headers = {...options.headers, "Content-Type": "application/json"};
     options.body = JSON.stringify(body);
   }
   let response;
@@ -46,7 +50,10 @@ async function api(path, method = "GET", body, headers = {}) {
   try {
     response = await fetch("/api" + path, options);
     result = await response.json();
-  } catch {
+  } catch (error) {
+    // The matching progress result or the local wait limit can end a POST.
+    // Only an actual transport failure should take every session offline.
+    if (epoch !== accountEpoch || (signal?.aborted && signal.reason?.name === "AbortError")) throw error;
     setConnection("offline");
     queueReconnect();
     throw new Error("暂时连不上小伴。连接恢复后，可以继续这段对话。");
@@ -66,6 +73,8 @@ function setConnection(state) {
   mode.textContent = connected ? healthMode : state === "connecting" ? "正在连接" : "连接中断";
   byId("reconnect").hidden = state !== "offline";
   byId("new-session").disabled = !connected || starting;
+  byId("new-account").disabled = !connected;
+  byId("account-select").disabled = !connected;
   syncComposer();
 }
 
@@ -101,6 +110,10 @@ function remember(key, value) {
   } catch {
     // The page can still work if browser storage is disabled.
   }
+}
+
+function sessionStorageKey() {
+  return `companion-session:${activeAccount}`;
 }
 
 function setSidebar(collapsed, persist = false) {
@@ -231,26 +244,114 @@ function typeReply(bubble, reply) {
   frame = requestAnimationFrame(advance);
 }
 
+function pendingMessage(turn) {
+  if (turn.invalidated) return "正在确认回复状态…";
+  if (turn.stage === 2) return "正在重新整理回复，请稍候…";
+  return previewEnabled ? "正在思考…" : "小伴正在回复…";
+}
+
+function splitGraphemes(text) {
+  return graphemes ? Array.from(graphemes.segment(text), (part) => part.segment) : Array.from(text);
+}
+
+function stopReveal(view) {
+  if (view.reveal?.timer) clearInterval(view.reveal.timer);
+  view.reveal = null;
+}
+
+function revealTick(view) {
+  const reveal = view.reveal;
+  if (!reveal) return;
+  const follow = nearBottom();
+  if (reveal.count < reveal.parts.length) {
+    reveal.shown += reveal.parts[reveal.count];
+    reveal.count += 1;
+    reveal.bubble.textContent = reveal.shown;
+    if (follow) messages.scrollTop = messages.scrollHeight;
+  }
+  if (reveal.count < reveal.parts.length) return;
+  if (reveal.timer) clearInterval(reveal.timer);
+  reveal.timer = null;
+  if (reveal.final) {
+    const done = reveal.done;
+    reveal.done = null;
+    reveal.final = false;
+    done?.();
+  }
+}
+
+function revealText(view, bubble, target, {final = false, done = null} = {}) {
+  let reveal = view.reveal;
+  if (!reveal || reveal.bubble !== bubble) {
+    if (reveal?.timer) clearInterval(reveal.timer);
+    reveal = view.reveal = {bubble, parts: [], shown: "", count: 0, timer: null, final: false, done: null, target: ""};
+    bubble.textContent = "";
+  }
+  if (!target.startsWith(reveal.shown)) {
+    if (reveal.timer) clearInterval(reveal.timer);
+    reveal.timer = null;
+    reveal.shown = "";
+    reveal.count = 0;
+    bubble.textContent = "";
+  }
+  reveal.target = target;
+  reveal.parts = splitGraphemes(target);
+  reveal.final = final;
+  reveal.done = done;
+  if (reducedMotion.matches) {
+    reveal.shown = target;
+    reveal.count = reveal.parts.length;
+    bubble.textContent = target;
+    if (reveal.timer) clearInterval(reveal.timer);
+    reveal.timer = null;
+    reveal.final = false;
+    reveal.done = null;
+    done?.();
+    return;
+  }
+  if (reveal.count >= reveal.parts.length) {
+    if (reveal.timer) clearInterval(reveal.timer);
+    reveal.timer = null;
+    reveal.final = false;
+    reveal.done = null;
+    done?.();
+    return;
+  }
+  // 始终沿用同一个固定节奏的计时器，延长目标文本时不会额外多打一个字。
+  if (!reveal.timer) reveal.timer = window.setInterval(() => revealTick(view), REVEAL_MS);
+}
+
+function activity(label, className) {
+  const status = element("p", label.replace(/…$/u, ""), "turn-status activity " + className);
+  const dots = element("span", "", "activity-dots");
+  dots.setAttribute("aria-hidden", "true");
+  for (let n = 0; n < 3; n++) dots.append(document.createElement("i"));
+  status.append(dots);
+  return status;
+}
+
 function assistantMessage(turn, isLast, animateRequestId) {
-  const safety = turn.reply_kind === "referral" || turn.reply_kind === "clarify";
-  const boundary = turn.reply_kind === "boundary";
   const row = element("div", "", "message-row assistant-row");
   const card = element("div", "", "assistant-card");
-  if (safety) card.classList.add("safety-card");
-  if (boundary) card.classList.add("boundary-card");
   row.append(icon("brand-mark"), card);
-  if (turn.memory_receipt) card.append(element("p", turn.memory_receipt, "turn-status"));
+  if (turn.status === "pending" && turn.stage === 2) {
+    card.append(activity(pendingMessage(turn), "retry-progress"));
+    return {row};
+  }
+  if (turn.status === "pending" && turn.approved_text) {
+    const bubble = element("div", "", "bubble assistant approved-preview");
+    card.append(bubble);
+    return {row, bubble, animate:false};
+  }
 
   if (turn.reply_text) {
-    if (safety) card.append(element("span", "安全支持", "turn-status safety-label"));
-    if (boundary) card.append(element("span", "边界提醒", "turn-status boundary-label"));
-    const animate = turn.client_request_id === animateRequestId && turn.reply_kind === "normal" &&
-      !reducedMotion.matches;
+    const animate = !previewEnabled && turn.client_request_id === animateRequestId && turn.reply_kind === "normal" &&
+      !turn.published && !reducedMotion.matches;
     const bubble = element("div", animate ? "" : turn.reply_text, "bubble assistant");
     card.append(bubble);
     return {row, bubble, animate};
   } else if (turn.status === "failed") {
-    const line = element("p", "未收到回复。", "turn-status");
+    const line = element("p", turn.error_code === "REPLY_INCOMPLETE" ? "这次回复没有完整生成，请点击重试。" : "未收到回复，请重试。", "turn-status");
     if (isLast) {
       const retry = element("button", "重试", "retry-button");
       const session = activeSession;
@@ -263,6 +364,8 @@ function assistantMessage(turn, isLast, animateRequestId) {
       line.append(retry);
     }
     card.append(line);
+  } else if (previewEnabled) {
+    card.append(activity("正在思考", "thinking-status"));
   } else {
     const waiting = element("p", "小伴正在回复", "turn-status waiting");
     const dots = icon("waiting-dots");
@@ -278,16 +381,17 @@ function renderChat(animateRequestId = null, jumpToLatest = false, startedAt = n
   const top = messages.scrollTop;
   const pending = inFlight.get(activeSession);
   const displayed = [...turns];
-  const local = pending ? {...pending, status: "pending"} : failedRequests.get(activeSession);
+  const local = pending?.final ?? (pending ? {...pending, status: "pending"} : failedRequests.get(activeSession));
   if (local) {
     const index = displayed.findIndex((turn) => turn.client_request_id === local.client_request_id);
     if (index === -1) displayed.push(local);
-    else if (pending || displayed[index].status === "failed") displayed[index] = local;
+    else if ((pending && displayed[index].status !== "completed") || displayed[index].status === "failed") displayed[index] = local;
   }
   byId("chat-body").classList.toggle("is-empty", displayed.length === 0);
   const live = new Set(displayed.map((turn) => turn.client_request_id));
   for (const [id, view] of views) {
     if (!live.has(id)) {
+      stopReveal(view);
       view.pair.remove();
       views.delete(id);
     }
@@ -306,11 +410,40 @@ function renderChat(animateRequestId = null, jumpToLatest = false, startedAt = n
     }
     if (turn.id) view.pair.dataset.turnId = turn.id;
     const isLast = index === displayed.length - 1;
-    const revision = JSON.stringify([turn.reply_text, turn.memory_receipt, turn.status, turn.reply_kind, turn.status === "failed" && isLast]);
+    const revision = JSON.stringify([turn.epoch, turn.stage, turn.invalidated, turn.error_code, turn.approved_text, turn.published, turn.reply_text, turn.status, turn.reply_kind, turn.status === "failed" && isLast]);
     if (revision !== view.revision) {
-      const next = assistantMessage(turn, isLast, animateRequestId);
-      if (view.row) view.row.replaceWith(next.row);
-      else view.pair.append(next.row);
+      const shown = view.row?.querySelector(".approved-preview");
+      let next;
+      if (shown && turn.status === "pending" && turn.approved_text &&
+          view.epoch === turn.epoch && view.reveal?.bubble === shown) {
+        // Extend the audited target without replacing the partially revealed bubble.
+        revealText(view, shown, turn.approved_text);
+        next = {row: view.row, bubble: shown, animate: false};
+      } else if (shown && turn.status === "completed" &&
+          view.epoch === turn.epoch &&
+          turn.reply_text?.startsWith(view.reveal?.target ?? shown.textContent)) {
+        // Keep the already painted text node and reveal the final tail at the same speed.
+        revealText(view, shown, turn.reply_text, {
+          final: true,
+          done: () => {
+            shown.classList.remove("approved-preview");
+          },
+        });
+        next = {row: view.row, bubble: shown, animate: false};
+      } else {
+        stopReveal(view);
+        next = assistantMessage(turn, isLast, animateRequestId);
+        if (view.row) view.row.replaceWith(next.row);
+        else view.pair.append(next.row);
+        if (turn.status === "pending" && turn.approved_text && next.bubble) {
+          revealText(view, next.bubble, turn.approved_text);
+        } else if (previewEnabled && turn.status === "completed" && turn.reply_kind === "normal" &&
+                   turn.reply_text && next.bubble && id === animateRequestId) {
+          revealText(view, next.bubble, turn.reply_text);
+          next.animate = false;
+        }
+      }
+      view.epoch = turn.epoch;
       view.row = next.row;
       view.revision = revision;
       if (id === animateRequestId && next.bubble) arrival = {...next, turn};
@@ -322,7 +455,7 @@ function renderChat(animateRequestId = null, jumpToLatest = false, startedAt = n
   messages.scrollTop = follow ? messages.scrollHeight : top;
   if (arrival) {
     completeTyping?.();
-    byId("reply-announcement").textContent = arrival.turn.reply_text;
+    byId("reply-announcement").textContent = arrival.turn.approved_text ?? arrival.turn.reply_text ?? "";
     if (arrival.animate) typeReply(arrival.bubble, arrival.turn.reply_text);
     if (startedAt !== null) {
       requestAnimationFrame((now) => {
@@ -338,29 +471,54 @@ function renderChat(animateRequestId = null, jumpToLatest = false, startedAt = n
 }
 
 async function refreshSessions() {
-  ({sessions} = await api("/sessions"));
+  const revision = ++listLoad;
+  const data = await api("/sessions");
+  if (revision !== listLoad) return;
+  sessions = data.sessions;
   renderSessions();
 }
 
-function pollPending(id, revision) {
-  if (id !== activeSession || inFlight.has(id) || !turns.some((turn) => turn.status === "pending")) return;
-  window.setTimeout(() => {
-    if (id === activeSession && revision === chatLoad && !inFlight.has(id)) {
-      loadChat(id).catch((error) => {
-        if (id === activeSession) notice(error.message, true);
-      });
+// Only re-read a pending turn. An uncertain result must never submit a second POST.
+const STATUS_RETRY_MS = [350, 700, 1400];
+
+function pollPending(id, revision, failures = 0) {
+  const current = (version) => id === activeSession && version === chatLoad && !inFlight.has(id);
+  if (!current(revision) || !turns.some((turn) => turn.status === "pending")) return;
+  const delay = failures ? STATUS_RETRY_MS[failures - 1] : (previewEnabled ? 100 : 800);
+  window.setTimeout(async () => {
+    if (!current(revision) || !connected) return;
+    const loading = loadChat(id);
+    const version = chatLoad;
+    try {
+      await loading;
+      if (failures && current(version)) notice();
+    } catch (error) {
+      if (!current(version)) return;
+      for (const turn of turns) if (turn.status === "pending") delete turn.approved_text;
+      byId("reply-announcement").textContent = "";
+      renderChat();
+      if (!connected) {
+        // Transport errors already use the page's reconnect flow.
+        notice(error.message, true);
+      } else if (failures < STATUS_RETRY_MS.length) {
+        notice("暂时查不到回复，正在重新查询。");
+        pollPending(id, version, failures + 1);
+      } else {
+        notice("暂时无法确认回复状态，请点击“重新连接”查询原消息。", true);
+        byId("reconnect").hidden = false;
+      }
     }
-  }, 800);
+  }, delay);
 }
 
 async function loadChat(id, animateRequestId = null, jumpToLatest = false) {
   const revision = ++chatLoad;
-  const data = await api("/sessions/" + id);
+  const data = await api("/sessions/" + id, "GET", undefined, {}, AbortSignal.timeout(STATUS_WAIT_MS));
   if (id !== activeSession || revision !== chatLoad) return;
   const latest = new Map(turns.map((turn) => [turn.client_request_id, turn]));
   for (const turn of data.turns) {
     const current = latest.get(turn.client_request_id);
-    if (!current || current.updated_at <= turn.updated_at) latest.set(turn.client_request_id, turn);
+    if (!current || (versionOf(turn) >= versionOf(current) && current.updated_at <= turn.updated_at && !(current.status === "completed" && turn.status === "pending"))) latest.set(turn.client_request_id, turn);
   }
   turns = Array.from(latest.values()).sort((left, right) => left.seq - right.seq);
   const failed = failedRequests.get(id);
@@ -369,6 +527,11 @@ async function loadChat(id, animateRequestId = null, jumpToLatest = false) {
     ? sessions.find((session) => session.id === id)?.title ?? data.session.title
     : data.session.title);
   renderChat(animateRequestId, jumpToLatest);
+  if (previewEnabled && !inFlight.has(id)) {
+    const last = turns.at(-1);
+    byId("reply-announcement").textContent = last?.approved_text ?? last?.reply_text ??
+      (last?.status === "pending" ? pendingMessage(last) : "");
+  }
   pollPending(id, revision);
 }
 
@@ -378,13 +541,15 @@ async function selectSession(id, throwOnFailure = false) {
   completeTyping?.();
   thread.replaceChildren();
   views.clear();
+  byId("reply-announcement").textContent = "";
+  if (connected) byId("reconnect").hidden = true;
   const change = ++sessionChange;
   activeSession = id;
   loadingChat = true;
   turns = [];
   chatInput.value = drafts.get(id) ?? "";
   resizeComposer();
-  remember("companion-session", id);
+  remember(sessionStorageKey(), id);
   setTitle(sessions.find((session) => session.id === id)?.title);
   notice();
   renderSessions();
@@ -408,20 +573,88 @@ async function newSession(throwOnFailure = false) {
     chatInput.focus();
     return;
   }
+  const epoch = accountEpoch;
   starting = true;
   byId("new-session").disabled = true;
   syncComposer();
   try {
     const {session} = await api("/sessions", "POST", {});
-    sessions.unshift(session);
+    if (epoch !== accountEpoch) return;
+    listLoad += 1;
+    sessions = [session, ...sessions.filter((item) => item.id !== session.id)];
     await selectSession(session.id, throwOnFailure);
   } catch (error) {
+    if (epoch !== accountEpoch) return;
     if (throwOnFailure) throw error;
     notice(error.message, true);
   } finally {
-    starting = false;
-    byId("new-session").disabled = !connected;
-    syncComposer();
+    if (epoch === accountEpoch) {
+      starting = false;
+      byId("new-session").disabled = !connected;
+      syncComposer();
+    }
+  }
+}
+
+function versionOf(turn) {
+  return (turn.epoch || 0) * 4 + (turn.stage ?? turn.revision ?? 0);
+}
+
+// Limits the browser wait, not model generation. Never resend on this timer.
+const POST_WAIT_MS = 60000;
+const STATUS_WAIT_MS = 4000;
+
+function matchingTurn(turn, pending) {
+  return turn?.client_request_id === pending.client_request_id &&
+    (turn.epoch ?? 1) >= pending.epoch;
+}
+
+async function watchProgress(id, pending, startedAt, controller) {
+  const accountId = activeAccount;
+  const rid = pending.client_request_id;
+  const current = () => inFlight.get(id) === pending && !controller.signal.aborted;
+  while (current()) {
+    await new Promise(resolve => setTimeout(resolve, 90));
+    if (!current()) break;
+    let update;
+    try {
+      const response = await fetch("/api/sessions/" + id + "/turns/" + rid + "/progress",
+        {cache:"no-store", headers: {"X-Account-Id": accountId}, signal:AbortSignal.timeout(1100)});
+      if (response.ok) update = (await response.json()).data;
+    } catch {}
+    if (!current()) break;
+    if (!update) {
+      if (pending.approved_text) {
+        delete pending.approved_text;
+        if (id === activeSession) {
+          byId("reply-announcement").textContent = pendingMessage(pending);
+          renderChat();
+        }
+      }
+      continue;
+    }
+    if (!update.epoch || versionOf(update) < versionOf(pending)) continue;
+    if (update.revision === 3) {
+      if (!matchingTurn(update.turn, pending) || update.turn.epoch !== update.epoch ||
+          !["completed", "failed"].includes(update.turn.status)) continue;
+      // Settle through sendTurn exactly once, even if POST never delivers.
+      pending.final = update.turn;
+      controller.abort();
+      return;
+    }
+    const lastStage = pending.stage;
+    pending.epoch = update.epoch;
+    pending.stage = update.revision;
+    pending.invalidated = update.invalidated;
+    const part = update?.revision === 1 ? update.approved_text : null;
+    if (lastStage === pending.stage && part === pending.approved_text) continue;
+    pending.approved_text = part;
+    if (part) pending.published = true;
+    if (id !== activeSession) continue;
+    if (!part) byId("reply-announcement").textContent =
+      pendingMessage(pending);
+    renderChat(part ? rid : null, false, pending.measured ? null : startedAt);
+    if (part) pending.measured = true;
   }
 }
 
@@ -429,21 +662,53 @@ async function sendTurn(id, body, startedAt = performance.now()) {
   if (!connected || !id || inFlight.has(id)) return;
   completeTyping?.();
   failedRequests.delete(id);
-  inFlight.set(id, body);
+  const prior = turns.find(t => t.client_request_id === body.client_request_id);
+  const pending = {...body,epoch: prior?.status === "failed" ? (prior.epoch || 0)+1 : 1,stage:0};
+  inFlight.set(id, pending);
+  const controller = new AbortController();
+  if (previewEnabled) void watchProgress(id, pending, startedAt, controller);
   if (id === activeSession) {
     notice();
-    byId("reply-announcement").textContent = "小伴正在回复。";
+    byId("reply-announcement").textContent = previewEnabled ? pendingMessage(pending) : "小伴正在回复。";
     renderChat(null, true);
   }
 
   let failure;
   let savedTurn;
+  let timedOut = false;
+  const timer = window.setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, POST_WAIT_MS);
   try {
-    ({turn: savedTurn} = await api("/sessions/" + id + "/turns", "POST", body));
+    ({turn: savedTurn} = await api("/sessions/" + id + "/turns", "POST", body, {}, controller.signal));
     if (!savedTurn) throw new Error("小伴暂未收到这轮回复，可以重试。");
   } catch (error) {
-    failure = error;
+    failure = controller.signal.aborted
+      ? new Error("等待回复超时，正在确认原请求状态。") : error;
+  } finally {
+    clearTimeout(timer);
+    controller.abort(); // Stop accepting progress from this attempt.
   }
+  if (inFlight.get(id) !== pending) return;
+  if (pending.final) {
+    savedTurn = pending.final;
+    failure = null;
+  } else if (failure && connected) {
+    // The progress endpoint may be stalled too. Reconcile against the stored
+    // session, including pending turns, before offering a manual retry.
+    try {
+      const data = await api("/sessions/" + id, "GET", undefined, {}, AbortSignal.timeout(STATUS_WAIT_MS));
+      savedTurn = data.turns.find(turn => matchingTurn(turn, pending));
+      if (savedTurn) failure = null;
+      else if (timedOut) {
+        failure = new Error("未查到这条消息的处理结果，请确认后重试。");
+      }
+    } catch (error) {
+      failure = error;
+    }
+  }
+  if (inFlight.get(id) !== pending) return;
   inFlight.delete(id);
   if (failure) {
     failedRequests.set(id, {...body, status: "failed"});
@@ -455,11 +720,15 @@ async function sendTurn(id, body, startedAt = performance.now()) {
   }
   if (id === activeSession) {
     if (savedTurn) {
+      if (savedTurn.status === "failed") byId("reply-announcement").textContent = "";
       turns = [...turns.filter((turn) => turn.client_request_id !== body.client_request_id), savedTurn]
         .sort((left, right) => left.seq - right.seq);
       if (savedTurn.seq === 1) setTitle(Array.from(savedTurn.user_text).slice(0, 20).join(""));
-      renderChat(savedTurn.client_request_id, false, startedAt);
+      renderChat(savedTurn.client_request_id, false, pending.measured ? null : startedAt);
+      if (savedTurn.status === "pending") pollPending(id, chatLoad);
     } else {
+      byId("reply-announcement").textContent = "";
+      for (const t of turns) if (t.client_request_id === body.client_request_id) delete t.approved_text;
       notice(failure.message, true);
       renderChat();
       if (connected) loadChat(id).catch(() => {});
@@ -468,224 +737,13 @@ async function sendTurn(id, body, startedAt = performance.now()) {
   if (connected) refreshSessions().catch(() => {});
 }
 
-const strategyLabels = {listen: "先听我说", reflect: "帮我梳理感受", next_step: "一起想下一步"};
-const dimensions = {style: "交流风格", interests: "兴趣", personality_traits: "性格倾向"};
-
-function memoryNotice(text = "", error = false) {
-  const status = byId("memory-status");
-  status.textContent = text;
-  status.hidden = !text;
-  status.dataset.error = String(error);
-}
-
-function memoryButton(label, action) {
-  const button = element("button", label, "quiet-button");
-  button.type = "button";
-  button.addEventListener("click", action);
-  return button;
-}
-
-function memoryOptions(values, selected, label) {
-  const select = element("select");
-  select.setAttribute("aria-label", label);
-  for (const [value, text] of Object.entries(values)) select.add(new Option(text, value, false, value === selected));
-  return select;
-}
-
-async function changeMemory(path, method, body, message, headers) {
-  if (memoryBusy) return;
-  memoryBusy = true;
-  const content = byId("memory-content");
-  content.inert = true;
-  try {
-    await api(path, method, body, headers);
-    await loadMemories(message);
-  } catch (error) {
-    memoryNotice(error.message, true);
-  } finally {
-    memoryBusy = false;
-    content.inert = false;
-  }
-}
-
-function appendSource(container, entry) {
-  if (!entry.source_session_id || !entry.source_turn_id) return;
-  container.append(memoryButton("查看来源", async () => {
-    memoryDrawer.close();
-    await selectSession(entry.source_session_id);
-    const origin = views.size && thread.querySelector(`[data-turn-id="${entry.source_turn_id}"]`);
-    if (!origin) return;
-    origin.tabIndex = -1;
-    origin.focus({preventScroll: true});
-    origin.scrollIntoView({block: "center"});
-  }));
-}
-
-function appendDelete(container, path, label = "删除", headers) {
-  const button = memoryButton(label, () => {
-    const remove = memoryButton("确认删除", () => changeMemory(path, "DELETE", undefined, "已删除。", headers));
-    const cancel = memoryButton("取消", () => {
-      prompt.replaceWith(button);
-      button.focus();
-    });
-    const prompt = element("span", "", "delete-confirm");
-    prompt.append(remove, cancel);
-    button.replaceWith(prompt);
-    remove.focus();
-  });
-  container.append(button);
-}
-
-const memoryTypes = {
-  user_profile: ["用户画像", "value"],
-  companionship_preference: ["陪伴偏好", "preference_value"],
-  personal_fact: ["个人事实", "fact_value"],
-  interaction_boundary: ["互动边界", "boundary_value"],
-};
-
-function appendStructuredMemories(groups, items, extractions, labels = {}) {
-  const extractionLabels = {
-    waiting: "等待整理", running: "正在整理",
-    accumulated: "已自动整理，候选会按证据积累并自动生效",
-    empty: "没有找到可保存的内容", interrupted: "整理未完成",
-  };
-  if (extractions.length) {
-    const progress = element("section", "", "memory-group");
-    progress.append(element("h3", "记忆整理进度"));
-    for (const task of extractions) {
-      progress.append(element("p", extractionLabels[task.status] ?? "整理未完成", "memory-meta"));
-    }
-    progress.append(memoryButton("刷新进度", () => loadMemories()));
-    groups.push(progress);
-  }
-  const states = {
-    active: "已生效记忆",
-    pending: "积累中的候选记忆（达到阈值自动生效）",
-    conflict_pending: "竞争中的候选记忆（分数更高时自动切换）",
-  };
-  for (const [state, title] of Object.entries(states)) {
-    const visible = items.filter((item) => item.status === state && memoryTypes[item.kind]);
-    if (!visible.length) continue;
-    const group = element("section", "", "memory-group");
-    group.append(element("h3", title));
-    for (const item of visible) {
-      const [type, valueField] = memoryTypes[item.kind];
-      const row = element("div", "", "memory-entry");
-      const actions = element("div", "", "memory-actions");
-      const path = "/memory-items/" + item.id;
-      if (item.controls_storage) {
-        row.append(element("p", item.payload[valueField]));
-        appendSource(actions, item);
-        appendDelete(actions, path, "解除限制", {"If-Match": String(item.revision)});
-        row.append(actions);
-        group.append(row);
-        continue;
-      }
-      const scopedLength = item.kind === "companionship_preference"
-        && item.payload.preference_type === "communication_style"
-        && item.scope_key !== "global";
-      const scopedLabel = item.scope_key === "technical" ? "技术话题的回复篇幅" : "倾诉时的回复篇幅";
-      const profileLabels = item.kind === "user_profile" ? labels[item.payload.dimension] : null;
-      const optionValues = profileLabels ?? (scopedLength ? {brief: "简短", detailed: "详细"} : null);
-      const title = scopedLength ? scopedLabel
-        : item.kind === "user_profile" ? (dimensions[item.payload.dimension] ?? (labels && Object.keys(profileLabels ?? {}).length ? type : type))
-        : type;
-      row.append(element("p", title));
-      if (typeof item.confidence === "number") {
-        row.append(element("p", `当前可信度 ${item.confidence.toFixed(2)}`, "memory-meta"));
-      }
-      if (state !== "active") {
-        row.append(element("p", item.payload[valueField]));
-        appendSource(actions, item);
-        appendDelete(actions, path, "丢弃", {"If-Match": String(item.revision)});
-        row.append(actions);
-        group.append(row);
-        continue;
-      }
-      const value = optionValues ? memoryOptions(optionValues, item.payload[valueField], "更正" + title) : element("input");
-      if (!optionValues) {
-        value.type = "text";
-        value.value = item.payload[valueField];
-        value.maxLength = item.semantic ? 16 : 80;
-        value.setAttribute("aria-label", "更正" + title);
-      }
-      actions.append(value);
-      actions.append(memoryButton("更新", () => {
-        const text = value.value.trim();
-        const changed = text !== item.payload[valueField];
-        const body = {action: changed ? "correct" : "confirm", revision: item.revision};
-        if (changed) body.payload = {...item.payload, [valueField]: text};
-        return changeMemory(path, "PATCH", body, "已保存。");
-      }));
-      appendSource(actions, item);
-      appendDelete(actions, path, "删除", {"If-Match": String(item.revision)});
-      row.append(actions);
-      group.append(row);
-    }
-    groups.push(group);
-  }
-}
-
-async function loadMemories(message) {
-  const revision = ++memoryLoad;
-  const content = byId("memory-content");
-  memoryNotice("正在读取记忆…");
-  try {
-    const [{preferences}, {items = [], labels = {}, extractions = []}] =
-      await Promise.all([api("/preferences"), api("/memory-items")]);
-    if (!memoryDrawer.open || revision !== memoryLoad) return;
-    const preference = preferences.preferred_strategy;
-    const strategy = element("section", "", "memory-group");
-    strategy.append(element("h3", "陪伴方式"));
-    const row = element("div", "", "memory-entry");
-    if (!preference) row.append(element("p", "还没有保存长期陪伴偏好。", "memory-meta"));
-    const select = memoryOptions(strategyLabels, preference?.value ?? "listen", "长期陪伴方式");
-    const actions = element("div", "", "memory-actions");
-    const path = "/preferences/preferred_strategy";
-    actions.append(select, memoryButton(preference ? "更新" : "保存", () => changeMemory(
-      path, "PUT", {value: select.value},
-      "已保存。下一轮对话将使用更新后的偏好。",
-    )));
-    if (preference) {
-      appendSource(actions, preference);
-      appendDelete(actions, path);
-    }
-    row.append(actions);
-    strategy.append(row);
-
-    const groups = [strategy];
-    appendStructuredMemories(groups, items, extractions, labels);
-    content.replaceChildren(...groups);
-    memoryNotice(message);
-  } catch (error) {
-    if (memoryDrawer.open && revision === memoryLoad) {
-      content.replaceChildren(memoryButton("重新读取", () => loadMemories()));
-      memoryNotice(error.message, true);
-    }
-  }
-}
-
-byId("open-memory").addEventListener("click", () => {
-  if (memoryDrawer.open) return;
-  byId("memory-content").replaceChildren();
-  memoryDrawer.showModal();
-  loadMemories();
-});
-memoryDrawer.addEventListener("click", (event) => {
-  if (event.target !== memoryDrawer) return;
-  const box = memoryDrawer.getBoundingClientRect();
-  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) {
-    memoryDrawer.close();
-  }
-});
-
 byId("sidebar-toggle").addEventListener("click", () => setSidebar(!sidebarCollapsed(), true));
 byId("sidebar-scrim").addEventListener("click", () => setSidebar(true, true));
 narrowScreen.addEventListener("change", (event) => {
   if (event.matches) setSidebar(true);
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !memoryDrawer.open && narrowScreen.matches && !sidebarCollapsed()) {
+  if (event.key === "Escape" && narrowScreen.matches && !sidebarCollapsed()) {
     setSidebar(true, true);
     byId("sidebar-toggle").focus();
   }
@@ -693,13 +751,6 @@ document.addEventListener("keydown", (event) => {
 byId("new-session").addEventListener("click", () => {
   if (narrowScreen.matches) setSidebar(true, true);
   newSession();
-});
-byId("starter-list").addEventListener("click", (event) => {
-  const starter = event.target.closest("[data-prompt]");
-  if (!starter) return;
-  chatInput.value = starter.dataset.prompt;
-  resizeComposer();
-  chatInput.focus();
 });
 byId("strategy-choice").addEventListener("click", (event) => {
   const option = event.target.closest("[data-strategy]");
@@ -732,33 +783,110 @@ byId("composer").addEventListener("submit", (event) => {
   sendTurn(activeSession, body, startedAt);
 });
 
+async function refreshAccounts() {
+  const epoch = accountEpoch;
+  const {accounts = []} = await api("/accounts");
+  if (epoch !== accountEpoch) return;
+  if (!accounts.some((account) => account.id === activeAccount)) {
+    return switchAccount(accounts[0]?.id ?? "default");
+  }
+  const select = byId("account-select");
+  select.replaceChildren(...accounts.map((account) => new Option(account.name, account.id, false, account.id === activeAccount)));
+  select.value = activeAccount;
+}
+
+function clearChatState() {
+  accountEpoch += 1;
+  listLoad += 1;
+  loadingChat = false;
+  starting = false;
+  setStrategyChoice("auto");
+  chatLoad += 1;
+  sessionChange += 1;
+  completeTyping?.();
+  completeTyping = null;
+  inFlight.clear();
+  failedRequests.clear();
+  views.clear();
+  drafts.clear();
+  activeSession = null;
+  sessions = [];
+  turns = [];
+  thread.replaceChildren();
+  chatInput.value = "";
+  resizeComposer();
+  setTitle("");
+  byId("reply-announcement").textContent = "";
+  notice();
+  renderSessions();
+  renderChat();
+}
+
+async function switchAccount(accountId) {
+  if (!accountId || accountId === activeAccount) return;
+  activeAccount = accountId;
+  remember("companion-account", accountId);
+  clearChatState();
+  connected = false;
+  reconnecting = false;
+  await connect();
+}
+
+async function createAccount() {
+  const input = window.prompt("给新账号起个名字（例如：演示新账号）", "");
+  if (input === null) return;
+  const name = input.trim();
+  if (!name) {
+    notice("请输入账号名称。", true);
+    return;
+  }
+  const epoch = accountEpoch;
+  try {
+    const {account} = await api("/accounts", "POST", {name});
+    if (epoch === accountEpoch) await switchAccount(account.id);
+  } catch (error) {
+    if (epoch === accountEpoch) notice(error.message, true);
+  }
+}
+
 async function connect() {
   if (reconnecting) return;
+  const epoch = accountEpoch;
   reconnecting = true;
   clearTimeout(reconnectTimer);
   reconnectTimer = undefined;
   setConnection("connecting");
   try {
+    await refreshAccounts();
+    if (epoch !== accountEpoch) return;
     const health = await api("/health");
+    if (epoch !== accountEpoch) return;
+    previewEnabled = health.segment_preview === true;
     healthMode = health.model_provider === "mock" ? "本地模拟" : "本地模型";
     inputLimit = health.max_user_text_chars ?? inputLimit;
     await refreshSessions();
-    const previous = stored("companion-session");
+    if (epoch !== accountEpoch) return;
+    const previous = stored(sessionStorageKey());
     const first = sessions.find((session) => session.id === previous) ?? sessions[0];
     notice();
     if (first && first.id === activeSession) await loadChat(first.id);
     else if (first) await selectSession(first.id, true);
+    if (epoch !== accountEpoch) return;
     setConnection("ok");
     if (!first) await newSession(true);
+    if (epoch !== accountEpoch) return;
     reconnectAttempts = 0;
     resizeComposer();
   } catch (error) {
+    if (epoch !== accountEpoch) return;
     setConnection("offline");
     notice(error.message, true);
   } finally {
-    reconnecting = false;
-    if (!connected) queueReconnect();
-    renderChat();
+    if (epoch === accountEpoch) {
+      reconnecting = false;
+      if (!connected) queueReconnect();
+      renderChat();
+    }
   }
 }
 
@@ -766,6 +894,10 @@ byId("reconnect").addEventListener("click", () => {
   reconnectAttempts = 0;
   connect();
 });
+byId("account-select").addEventListener("change", (event) => {
+  switchAccount(event.target.value);
+});
+byId("new-account").addEventListener("click", createAccount);
 const savedSidebar = stored("companion-sidebar");
 setSidebar(savedSidebar === null ? compactScreen.matches : savedSidebar === "collapsed");
 connect();

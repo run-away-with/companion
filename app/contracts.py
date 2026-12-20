@@ -65,13 +65,13 @@ class ModelRequest:
     conversation_recall: tuple[dict, ...] = ()
     recall_for_history: Callable[[ModelRequest], ModelRequest] | None = None
     strategy_source: str = "default"
+    current_constraints: tuple[str, ...] = ()
+    elastic_context: dict | None = None
 
 
 @dataclass(frozen=True)
 class ModelResult:
     reply_text: str
-    emotion_label: str | None = None
-    profile_candidates: tuple[str, ...] = ()
     accessed_memory_ids: tuple[str, ...] = ()
 
 
@@ -92,8 +92,9 @@ class ModelFailure(Exception):
 
 
 class AppError(Exception):
-    def __init__(self, status: int, code: str, message: str):
+    def __init__(self, status: int, code: str, message: str, *, upstream_category: str | None = None):
         super().__init__(message)
         self.status = status
         self.code = code
         self.message = message
+        self.upstream_category = upstream_category

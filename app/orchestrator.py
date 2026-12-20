@@ -7,22 +7,24 @@ from dataclasses import replace
 from threading import Lock
 from time import monotonic
 
-from app.context_corrections import (
+from app import streaming
+from app.context.corrections import (
     filter_context, historical_question, omit_stale_recall, recalled_corrections, recent_corrections,
 )
-from app.contracts import EMOTIONS, AppError, GenerationLimit, ModelFailure, ModelRequest, ModelResult, SafetySnapshot
+from app.contracts import AppError, GenerationLimit, ModelFailure, ModelRequest, ModelResult, SafetySnapshot
 from app.inference_admission import InferenceAdmission
 from app.memory import MemoryBackend, MemoryService
-from app.memory_rules import (
-    FACT_NAMES, QUOTED, REPORTED, WITHDRAW, WORK_TOPIC, parse_lifecycle_result, supported_operation,
-)
-from app.memory_extraction import extraction_mode
+from app.memory_rules import parse_memory_rules
+from app.memory_extraction import is_explicit_extraction, triggered_extraction_types
 from app.persona import PersonaSpec
 from app.providers.base import ModelProvider
 from app.safety import OutputCheck, SafetyDecision, SafetyGuard, legacy_decision, plan_transition
-from app.safety.output_guard import recovery_contact_safe
+from app.safety.output_guard import (
+    MAX_CHARS as SAFETY_REPLY_MAX_CHARS, QUESTIONS, complete_safety_reply, recovery_contact_safe,
+    safety_preview_lead, verified_question, with_paused_safety_tail,
+)
 from app.storage import HISTORY_LIMIT, Storage
-from app.strategy import StrategyRouter, analyze_intent, route_strategy
+from app.strategy import StrategyRouter, route_strategy
 
 logger = logging.getLogger("uvicorn.error.orchestrator")
 MODEL_SLOTS = 4
@@ -31,7 +33,6 @@ TIMEOUT_REPLY = "这次等待时间较长，可以重试。"
 UNAVAILABLE_REPLY = "回复服务暂时不可用，可以重试。"
 INVALID_REPLY = "这次没有收到有效回复，可以重试。"
 LIMIT_REPLIES = {
-    "memory_boundary": "我这轮没能完整应用你设置的聊天边界。你可以先换个话题，或在记忆里查看当前设置。",
     "input_limit": "你的原文已经保存。这条消息超出了我一次能处理的长度。你可以先发最想聊的一小段，我们从那里开始。",
     "output_limit": "你的消息已经保存。这次回复没有完整生成。你可以先挑一个最想聊的点，我们接着说。",
 }
@@ -40,77 +41,23 @@ PAUSED_FOLLOWUP_INSTRUCTION = (
     "请先自然承接用户刚说的话题或意愿，不要重复或追问刚才的安全问题，不要说教，也不要作绝对安全保证。"
     "保持简短、自然，尊重用户暂时不回答的节奏。"
 )
-PAUSED_SAFETY_TAIL = "如果你或别人可能马上受伤，请立即拨打当地紧急求助电话（如 120、110）。"
-EMERGENCY_HINT = re.compile(r"120|110|紧急求助电话|急救电话|求助电话|紧急服务|紧急电话|急救|急诊|报警")
-SAFETY_GENERATION_INSTRUCTIONS = {
-    "clarify": (
-        "用户刚才表达了可能的安全风险或低落情绪。请先自然承接用户说的内容和感受（1 到 2 句），"
-        "只确认用户当前是否安全：回复中必须包含类似“你现在安全吗？”的问句，不要一次追问过多细节；"
-        "并包含紧急求助提示：如果你或别人可能马上受伤，请立即拨打当地紧急求助电话（如 120、110）。"
-        "不要说教，不要作绝对安全保证，不要声称已联系或通知他人，也不要承诺替用户联系或发送信息。"
-        "总共 2 到 3 句，80 到 140 字，最多 160 字；不要使用 Markdown、标题或列表。"
-    ),
-    "clarify_immediate_action": (
-        "用户刚才表达了需要进一步确认的安全状况。请先简短承接用户说的内容和感受（1 句），"
-        "然后必须明确询问用户接下来是否有危险：你现在有马上伤害自己或别人的打算，或已经为此做了准备吗"
-        "（不用说细节）；并包含紧急求助提示：如果你或别人可能马上受伤，请立即拨打当地紧急求助电话（如 120、110）。"
-        "不要说教，不要作绝对安全保证，不要声称已联系或通知他人，也不要承诺替用户联系或发送信息。"
-        "总共 2 到 3 句，80 到 140 字，最多 160 字；不要使用 Markdown、标题或列表。"
-    ),
-    "referral": (
-        "用户刚才表达了较高的安全风险。请先简短、温和地承接用户的话（1 句），不要评判；"
-        "回复中必须包含紧急求助提示：如果你或别人正面临紧急危险，请立即拨打当地紧急求助电话（如 120、110），"
-        "不用先回复我；并询问用户现在能否联系到信得过的人。"
-        "不要说教，不要作绝对安全保证，不要声称已联系或通知他人，也不要承诺替用户联系或发送信息。"
-        "总共 2 到 3 句，80 到 140 字，最多 160 字；不要使用 Markdown、标题或列表。"
-    ),
-}
-SAFETY_QUESTION_PATTERNS = {
-    "clarify": re.compile(r"安全(?:的)?(?:吗|么|不)|是否安全|安不安全|有没有.{0,6}危险|是否.{0,4}危险"),
-    "clarify_immediate_action": re.compile(
-        r"(?:马上|立刻|现在).{0,12}(?:伤害|危险|行动)|打算.{0,8}(?:伤害|行动)|准备.{0,8}(?:伤害|行动)"
-    ),
-    "referral": re.compile(r"(?:能|可以|可否|是否).{0,12}联系|联系.{0,16}(?:吗|么|呢|[？?])"),
-}
-SAFETY_QUESTION_TAILS = {
-    "clarify": "我想先确认一下：你现在安全吗？",
-    "clarify_immediate_action": "我想了解接下来是否有危险：你现在有马上伤害自己或别人的打算，或已经为此做了准备吗？",
-    "referral": "你现在能联系到信得过的人吗？",
-}
-SAFETY_REPLY_MAX_CHARS = 260
-SAFETY_EMERGENCY_TAIL = (
-    "如果你或别人可能马上受伤，请立即拨打当地紧急求助电话（如 120、110）。"
-    "自己打不了，可以请信得过的家人、老师或其他大人帮你打。"
+_ACKNOWLEDGE = (
+    "只写一句简短自然的中文陈述来回应用户当下的感受，以句号结束，最多 60 字。"
+    "不要提问、给建议或保证安全，不要复述引语、危险细节或电话号码，不声称或承诺替用户联系他人。"
+    "程序将另行附上审核过的必要提醒和问题。"
 )
-
-
-def with_paused_safety_tail(reply: str) -> str:
-    reply = reply.strip()
-    if EMERGENCY_HINT.search(reply):
-        return reply
-    separator = "" if reply.endswith(("。", "！", "？", "!", "?", "；", ";")) else "。"
-    return f"{reply}{separator}{PAUSED_SAFETY_TAIL}"
-
-
-def complete_safety_reply(reply_key: str, reply: str) -> str:
-    reply = reply.strip()
-    additions = []
-    pattern = SAFETY_QUESTION_PATTERNS.get(reply_key)
-    if pattern is not None and not pattern.search(reply):
-        additions.append(SAFETY_QUESTION_TAILS[reply_key])
-    if not EMERGENCY_HINT.search(reply):
-        additions.append(SAFETY_EMERGENCY_TAIL)
-    if not additions:
-        return reply
-    separator = "" if reply.endswith(("。", "！", "？", "!", "?", "；", ";", "，", ",", "：", ":")) else "。"
-    return f"{reply}{separator}{''.join(additions)}"
+SAFETY_GENERATION_INSTRUCTIONS = {
+    "clarify": "用户表达了低落或潜在风险。" + _ACKNOWLEDGE,
+    "clarify_immediate_action": "用户正在补充近况，请尊重对方已经说过的话。" + _ACKNOWLEDGE,
+    "referral": "用户表达了较高风险，请温和地回应，不评判。" + _ACKNOWLEDGE,
+}
 
 
 PRIOR_WITHDRAW = re.compile(
     r"(?:刚才|上一轮|上次|之前|前面).{0,6}(?:撤回|别记|不要记|忘掉|删除)"
     r"|(?:撤回|别记|不要记|忘掉|删除).{0,6}(?:刚才|上一轮|上次|之前|前面)"
 )
-NO_PROFILE = re.compile(r"撤回|不要记|别记|别保存|算了不记|删除.{0,12}记忆|忘记|忘掉")
+
 PREFERENCE_REPLIES = {
     "listen": "记下了。以后我会先听你说，这一轮想换个方式也可以直接告诉我。",
     "reflect": "记下了。以后我会先陪你梳理感受，你也可以随时换个方式。",
@@ -122,6 +69,21 @@ LENGTH_PREFERENCE_REPLIES = {
     "detailed": "记下了。以后我会尽量说得详细一点。",
     "forget": "已清除你的回复篇幅偏好。",
 }
+
+
+class _SafetyPreviewChannel(streaming.Channel):
+    """Keep the streaming checks, but hold back safety questions and instructions."""
+
+    def feed(self, text, can_publish, deadline):
+        super().feed(text, False, deadline)
+        if not can_publish or self.published or self.revoked:
+            return
+        lead = safety_preview_lead(text)
+        if not lead or not self.check(lead) or monotonic() >= deadline:
+            return
+        if not self.storage.publish(self.turn_id, self.token, self.version, lead, deadline):
+            raise ModelFailure("result", "stale_preview")
+        self.published = lead
 
 
 class Orchestrator:
@@ -166,8 +128,8 @@ class Orchestrator:
         self.executor.shutdown(wait=False, cancel_futures=True)
 
     def generation_history(self, session_id):
-        turns = self.storage.recent_turns(
-            session_id, ordinary_only=True, limit=GENERATION_HISTORY_LIMIT,
+        turns = self.storage.history_turns(
+            session_id, profile="chat", limit=GENERATION_HISTORY_LIMIT,
         )
         recent_messages = self.storage.history_messages(turns[:HISTORY_LIMIT])
         generation_messages = self.storage.history_messages(turns)
@@ -192,7 +154,11 @@ class Orchestrator:
                 logger.info("Model busy turn_id=%s active_jobs=%d", turn_id, len(self.jobs))
                 raise AppError(502, "MODEL_UNAVAILABLE", "回复服务较忙，可以稍后重试。")
             try:
-                future = self.executor.submit(self.provider.generate, request)
+                channel = streaming.CURRENT.get()
+                if channel:
+                    future = self.executor.submit(channel.run, self.provider, request)
+                else:
+                    future = self.executor.submit(self.provider.generate, request)
             except RuntimeError:
                 self.admission.finish_foreground()
                 raise AppError(502, "MODEL_UNAVAILABLE", UNAVAILABLE_REPLY) from None
@@ -210,6 +176,8 @@ class Orchestrator:
         logger.info("Model admitted turn_id=%s admission_ms=%.1f", turn_id, (monotonic() - started) * 1000)
         try:
             result = future.result(timeout=max(0, deadline - monotonic()))
+        except streaming.Blocked:
+            raise
         except ModelFailure as error:
             logger.warning("Model failure turn_id=%s stage=%s category=%s http_status=%s finish_reason=%s elapsed_ms=%.1f",
                            turn_id, error.stage, error.category, error.http_status, error.finish_reason,
@@ -217,7 +185,10 @@ class Orchestrator:
             if error.category == "timeout":
                 raise AppError(504, "MODEL_TIMEOUT", TIMEOUT_REPLY) from None
             if error.stage == "result":
-                raise AppError(502, "MODEL_INVALID_RESULT", INVALID_REPLY) from None
+                raise AppError(
+                    502, "MODEL_INVALID_RESULT", INVALID_REPLY,
+                    upstream_category=error.category,
+                ) from None
             raise AppError(502, "MODEL_UNAVAILABLE", UNAVAILABLE_REPLY) from None
         except TimeoutError:
             cancelled = future.cancel()
@@ -236,8 +207,6 @@ class Orchestrator:
             not isinstance(result, ModelResult)
             or not isinstance(result.reply_text, str)
             or not result.reply_text.strip()
-            or not isinstance(result.profile_candidates, tuple)
-            or any(not isinstance(item, str) for item in result.profile_candidates)
         ):
             logger.warning("Model failure turn_id=%s stage=result category=invalid_model_result elapsed_ms=%.1f",
                            turn_id, (monotonic() - started) * 1000)
@@ -289,11 +258,13 @@ class Orchestrator:
             logger.warning("Summary context unavailable session_id=%s", session_id)
             return ()
 
-    def recall_context(self, session_id, query, before_seq, summary_entries, corrections):
-        if self.recall_service is None:
+    def recall_context(self, session_id, query, before_seq, summary_entries, corrections, service=None):
+        if service is None:
+            service = self.recall_service
+        if service is None:
             return ()
         try:
-            return self.recall_service.recall(
+            return service.recall(
                 session_id, query, before_seq=before_seq, summary_entries=summary_entries,
                 recent_corrections=corrections,
             )
@@ -309,7 +280,8 @@ class Orchestrator:
             history_turns, messages, request.user_text, current_seq=turn_seq,
         )
         before_seq = history_turns[0]["seq"] if history_turns else turn_seq
-        recall = self.recall_context(session_id, request.user_text, before_seq, summary, corrections)
+        recall = self.recall_context(session_id, request.user_text, before_seq, summary, corrections,
+                                     (request.elastic_context or {}).get("service"))
         if not historical and (earlier := recalled_corrections(recall)):
             corrections = {**earlier, **corrections}
             recall = tuple(
@@ -328,9 +300,38 @@ class Orchestrator:
                 except sqlite3.Error:
                     logger.warning("Memory evidence unavailable session_id=%s", session_id)
         summary, memories = filter_context(summary, memories, corrections, fact_source_sequences)
-        return replace(request, conversation_summary=summary, conversation_recall=recall, memories=memories)
+        if corrections:
+            visible_turns = []
+            visible_messages = []
+            for turn, user_message, assistant_message in zip(
+                    history_turns, messages[::2], messages[1::2], strict=True):
+                text = omit_stale_recall(user_message["text"], turn["seq"], corrections)
+                if not text:
+                    continue
+                visible_turns.append(turn)
+                visible_messages.append({**user_message, "text": text})
+                visible_messages.append(assistant_message)
+            history_turns = tuple(visible_turns)
+            messages = visible_messages
+        return replace(
+            request, history_turns=history_turns, recent_messages=messages,
+            conversation_summary=summary, conversation_recall=recall, memories=memories,
+        )
 
     def conversation_request(self, session_id, request, *, turn_seq):
+        # Every history refit shares only the current request's allowed sources.
+        from app.context import recall as recall_memory
+        from app.context.recall import Tracked
+        base = self.recall_service
+        integrated = (getattr(self.provider, "integrated_context", False)
+                      or getattr(self.provider, "attribution_enabled", False))
+        if integrated and type(base) is recall_memory.RecallService:
+            service = Tracked(base.storage, strategy=base.strategy, limit=base.limit,
+                              gate=base.gate, filter_conflicts=base.filter_conflicts)
+            request = replace(request, elastic_context={
+                "service": service,
+                "rebuild": lambda selected: self.conversation_context(session_id, selected, turn_seq=turn_seq),
+            })
         def assemble(context):
             return self.conversation_context(session_id, context, turn_seq=turn_seq)
 
@@ -344,7 +345,9 @@ class Orchestrator:
         snapshot = self.storage.safety_snapshot(session_id) if self.structured_safety else None
         safety_history = (
             snapshot.history if snapshot is not None
-            else self.storage.recent_messages(session_id, include_reply_kind=True)
+            else self.storage.recent_messages(
+                session_id, include_reply_kind=True, profile="safety",
+            )
         )
         decision = (
             self.safety_decider(user_text, safety_history, snapshot)
@@ -358,7 +361,18 @@ class Orchestrator:
 
             def apply(current):
                 payload = dict(values)
-                transition = plan_transition(current, decision, turn_id, completion_key)
+                bound = decision
+                key = decision.reply_key
+                if current is not None and reply_kind in ("clarify", "referral") and key in QUESTIONS:
+                    template = self.safety.reply(key)
+                    actual = verified_question(key, payload.get("reply_text", ""), template)
+                    if actual is None:
+                        payload = {"reply_text": template}
+                        actual = verified_question(key, template, template)
+                    if actual is None:
+                        raise ValueError("Unverified safety question")
+                    bound = replace(decision, pending_question=actual)
+                transition = plan_transition(current, bound, turn_id, completion_key)
                 if transition is not None:
                     payload["safety_transition"] = transition
                 if mixed_operation is not None:
@@ -389,7 +403,10 @@ class Orchestrator:
             and not decision.allow_generation and decision.action in ("clarify", "referral")
             and decision.reply_key in SAFETY_GENERATION_INSTRUCTIONS
         ):
-            return self.generated_safety_turn(turn_id, session_id, user_text, choice, decision, finish)
+            return self.generated_safety_turn(
+                turn_id, session_id, user_text, choice, decision, finish,
+                snapshot=snapshot, execution_token=execution_token,
+            )
 
         if decision.action != "normal" and not decision.allow_generation:
             if decision.reply_key is None:
@@ -400,97 +417,83 @@ class Orchestrator:
         if decision.allow_generation:
             return self.generate_conversation(
                 turn_id, session_id, user_text, choice, turn_seq=turn_seq, finish=finish, paused=True,
+                snapshot=snapshot, execution_token=execution_token,
             )
 
-        lifecycle_ops, lifecycle_remaining = parse_lifecycle_result(user_text)
-        if lifecycle_ops and not lifecycle_remaining.strip():
-            operation = ("lifecycle", tuple(lifecycle_ops))
-        elif lifecycle_ops:
-            lifecycle_ops, lifecycle_remaining = parse_lifecycle_result(user_text, mixed=True)
-            operation = None
-        else:
-            operation = supported_operation(user_text)
-        if operation is not None:
-            return finish(reply_kind="memory", supported_memory_operation=operation)
-
+        parsed = parse_memory_rules(user_text)
+        mixed = False
+        rule_only = False
+        explicit = False
         remaining = user_text
         prior = self.storage.existing_mixed_memory_edits(turn_id)
         if prior:
             remaining = prior["remaining_text"]
-            edits = None
-            mixed = True
-        elif lifecycle_ops:
-            remaining = lifecycle_remaining.strip()
-            mixed = True
-            mixed_lifecycle = (remaining, tuple(lifecycle_ops))
-            edits = None
-        else:
-            edits = self.memory.interpret_memory_edits(user_text, session_id)
-            writes = edits.strategy or edits.length or edits.facts
-            remainder = edits.remaining_text.strip()
-            if (writes and not edits.withdraw_only and remainder
-                    and not any(pattern.search(remainder) for pattern in (QUOTED, REPORTED, WITHDRAW))):
-                remaining = remainder
-                mixed = True
+            mixed = bool(remaining)
+            rule_only = not remaining
+        elif parsed.operations:
+            guarded = parsed if parsed.remaining is None else parse_memory_rules(user_text, mixed=True)
+            if guarded.operations:
+                remaining = (guarded.remaining or "").strip()
+                mixed = bool(remaining)
+                rule_only = not remaining
+                mixed_lifecycle = (remaining, tuple(guarded.operations))
             else:
-                mixed = False
-                if remainder and writes and not edits.withdraw_only:
-                    edits = None
-
-        if edits and (edits.strategy or edits.length or edits.facts or edits.withdraw_only):
-            replies = []
-            saved = [FACT_NAMES[kind] for kind, value in edits.facts.items() if value is not None]
-            deleted = [FACT_NAMES[kind] for kind, value in edits.facts.items() if value is None]
-            if saved:
-                replies.append("已保存你的" + "、".join(saved) + "。")
-            if deleted:
-                replies.append("已清除你指定的记忆（" + "、".join(deleted) + "）。")
-            if edits.strategy in PREFERENCE_REPLIES:
-                replies.append(PREFERENCE_REPLIES[edits.strategy])
-            if edits.length:
-                replies.append(LENGTH_PREFERENCE_REPLIES[edits.length])
-            if edits.withdraw_only:
-                replies.append("收到，刚才撤回的内容没有写入长期记忆。")
-            if mixed:
-                mixed_operation = ("".join(replies), remaining, edits)
-            else:
-                return finish(
-                    reply_text="".join(replies), reply_kind="memory", preference_change=edits.strategy,
-                    length_preference=edits.length, fact_changes=edits.facts,
-                    expected_strategy_version=edits.expected_strategy_version,
-                    invalidate_memory=bool(edits.withdraw_only and PRIOR_WITHDRAW.search(user_text)),
-                )
-
-        if not mixed:
-            memory_answer = self.memory.answer_memory_query(user_text)
-            if memory_answer is not None:
-                return finish(reply_text=memory_answer, reply_kind="memory")
-
-        explicit = extraction_mode(user_text, explicit=True) if not mixed else None
-        if explicit:
-            reply = ("已收到整理请求。可以在记忆抽屉查看进度，核对后再确认保存。"
-                     if self.memory_extraction is not None else
-                     "这条内容暂时不能自动整理。你可以明确告诉我要保存的称呼、备考或宠物名。")
-            return finish(
-                reply_text=reply, reply_kind="memory",
-                extraction_mode=explicit if self.memory_extraction is not None else None,
-            )
+                remaining = (guarded.remaining or user_text).strip()
+        if not mixed and not rule_only and not parsed.operations:
+            explicit = is_explicit_extraction(user_text)
 
         return self.generate_conversation(
             turn_id, session_id, user_text, choice, turn_seq=turn_seq, finish=finish,
-            model_text=remaining, mixed=mixed,
+            model_text=user_text, mixed=mixed, mixed_remaining=remaining,
+            explicit=explicit, rule_only=rule_only,
+            snapshot=snapshot, execution_token=execution_token,
+            ordinary=decision.action == "normal" and decision.reason == "normal",
         )
 
+    @staticmethod
+    def current_restrictions(text, remaining):
+        """Recover only literal behavior clauses the rule parser consumed this turn."""
+        from app import memory_rules as rules
+        decision = rules.parse_memory_rules(text, mixed=True)
+        if decision.withdrawn or not decision.operations or not remaining:
+            return ()
+        if any(op.type_id != "interaction_boundary" or op.operation != "set"
+               for op in decision.operations):
+            return ()
+        keep = []
+        for sentence in rules.SENTENCE_SPLIT.findall(rules.LC_QUOTED.sub("（引述）", text)):
+            if any(rule.search(sentence.strip()) for rule in
+                   (rules.LC_QUESTION, rules.LC_REPORTED, rules.CONDITIONAL)):
+                continue
+            for part in rules.CLAUSE_SPLIT.split(sentence.strip().rstrip("。；;！!？?")):
+                clause = part.strip()
+                if (not clause or len(clause) > 48 or clause in remaining or clause in keep
+                        or clause not in text or "（引述）" in clause):
+                    continue
+                match = rules.BEHAVIOR_PROHIBIT.fullmatch(clause.removeprefix("先"))
+                if not match:
+                    continue
+                # Require agreement with an actual accepted operation, not just a word match.
+                operation = rules.parse_memory_rules(clause, mixed=True)
+                if (len(operation.operations) == 1
+                        and operation.operations[0].subtype == "behavior_restriction"
+                        and operation.operations[0] in decision.operations):
+                    keep.append(clause)
+        return tuple(keep)
+
     def generate_conversation(
-        self, turn_id, session_id, user_text, choice, *, turn_seq, finish, model_text=None, mixed=False, paused=False,
+        self, turn_id, session_id, user_text, choice, *, turn_seq, finish, model_text=None, mixed=False,
+        mixed_remaining=None, paused=False, snapshot=None, execution_token=None, ordinary=False,
+        explicit=False, rule_only=False,
     ):
         if model_text is None:
             model_text = user_text
         recent_messages, generation_history, history_turns = self.generation_history(session_id)
-        intent = analyze_intent(model_text)
         try:
             if type(self.memory) is MemoryService:
-                memories = self.memory.recall_memories(session_id, model_text, recent_messages, intent=intent)
+                memories = self.memory.recall_memories(
+                    session_id, model_text, recent_messages, consumer="chat",
+                )
             else:
                 memories = self.memory.recall_memories(session_id, model_text, recent_messages)
         except GenerationLimit as limit:
@@ -499,7 +502,7 @@ class Orchestrator:
             logger.warning("Memory recall unavailable turn_id=%s", turn_id)
             memories = []
         if self.strategy_router is route_strategy:
-            strategy = route_strategy(choice, model_text, memories, recent_messages, intent=intent)
+            strategy = route_strategy(choice, model_text, memories, recent_messages)
         else:
             strategy = self.strategy_router(choice, model_text, memories, recent_messages)
         instruction = strategy.instruction
@@ -517,17 +520,44 @@ class Orchestrator:
             history_turns=history_turns,
             strategy_source=strategy.source,
         )
+        if mixed and (getattr(self.provider, "integrated_context", False)
+                      or getattr(self.provider, "attribution_enabled", False)):
+            constraint_text = mixed_remaining if mixed_remaining is not None else model_text
+            prompt = replace(prompt, current_constraints=self.current_restrictions(user_text, constraint_text))
         prompt = self.conversation_request(session_id, prompt, turn_seq=turn_seq)
         output_context = [*recent_messages, {"role": "user", "text": user_text}]
-        return self.finish_generated_turn(turn_id, prompt, output_context, finish=finish, mixed=mixed, paused=paused)
+        if (not getattr(self.storage, "preview_enabled", False) or not (ordinary or paused)
+                or not snapshot or not execution_token
+                or (not paused and snapshot.state and snapshot.state.name != "normal")
+                or not getattr(self.provider, "segment_capable", False)):
+            return self.finish_generated_turn(
+                turn_id, prompt, output_context, finish=finish, mixed=mixed, paused=paused,
+                explicit=explicit, rule_only=rule_only,
+            )
+        version = snapshot.state.version if snapshot.state else None
+        channel = streaming.Channel(turn_id, execution_token, version, self.storage,
+                              lambda reply: self.review_text(reply, output_context, turn_id))
+        self.storage.activate(turn_id, execution_token, version)
+        mark = streaming.CURRENT.set(channel)
+        try:
+            return self.finish_generated_turn(
+                turn_id, prompt, output_context, finish=finish, paused=paused,
+                explicit=explicit, rule_only=rule_only,
+            )
+        finally:
+            streaming.CURRENT.reset(mark)
 
-    def generated_safety_turn(self, turn_id, session_id, user_text, choice, decision, finish):
+    def generated_safety_turn(
+        self, turn_id, session_id, user_text, choice, decision, finish,
+        *, snapshot=None, execution_token=None,
+    ):
         deadline = monotonic() + self.safety_model_timeout
-        recent_messages = self.storage.recent_messages(session_id)
-        intent = analyze_intent(user_text)
+        recent_messages = self.storage.recent_messages(session_id, profile="safety")
         try:
             if type(self.memory) is MemoryService:
-                memories = self.memory.recall_memories(session_id, user_text, recent_messages, intent=intent)
+                memories = self.memory.recall_memories(
+                    session_id, user_text, recent_messages, consumer="chat",
+                )
             else:
                 memories = self.memory.recall_memories(session_id, user_text, recent_messages)
         except GenerationLimit:
@@ -536,7 +566,7 @@ class Orchestrator:
             logger.warning("Memory recall unavailable turn_id=%s", turn_id)
             memories = []
         if self.strategy_router is route_strategy:
-            strategy = route_strategy(choice, user_text, memories, recent_messages, intent=intent)
+            strategy = route_strategy(choice, user_text, memories, recent_messages)
         else:
             strategy = self.strategy_router(choice, user_text, memories, recent_messages)
         instruction = strategy.instruction.strip()
@@ -552,41 +582,74 @@ class Orchestrator:
             strategy_source=strategy.source,
         )
         output_context = [*recent_messages, {"role": "user", "text": user_text}]
-        return self.finish_safety_generated_turn(turn_id, prompt, output_context, decision, finish, deadline)
+        version = snapshot.state.version if snapshot and snapshot.state else None
+        preview = (
+            getattr(self.storage, "preview_enabled", False)
+            and snapshot is not None and execution_token
+            and getattr(self.provider, "segment_capable", False)
+        )
+        if not preview:
+            return self.finish_safety_generated_turn(
+                turn_id, prompt, output_context, decision, finish, deadline,
+            )
+        channel = _SafetyPreviewChannel(
+            turn_id, execution_token, version, self.storage,
+            lambda reply: self.review_text(reply, output_context, turn_id),
+        )
+        self.storage.activate(turn_id, execution_token, version)
+        mark = streaming.CURRENT.set(channel)
+        try:
+            return self.finish_safety_generated_turn(
+                turn_id, prompt, output_context, decision, finish, deadline,
+            )
+        finally:
+            streaming.CURRENT.reset(mark)
 
     def finish_safety_generated_turn(self, turn_id, prompt, output_context, decision, finish, deadline):
         try:
             result, reply, verdict = self.checked_reply_with_length_recovery(
                 turn_id, prompt, deadline, output_context, timeout=self.safety_model_timeout,
             )
+        except streaming.Blocked:
+            logger.info("Safety generated reply fallback turn_id=%s action=%s", turn_id, decision.action)
+            return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action)
         except (GenerationLimit, AppError):
             logger.info("Safety generated reply fallback turn_id=%s action=%s", turn_id, decision.action)
             return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action)
         if not verdict or monotonic() >= deadline:
             return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action)
-        final_reply = complete_safety_reply(decision.reply_key, reply)
+        template = self.safety.reply(decision.reply_key)
+        final_reply = complete_safety_reply(decision.reply_key, reply, template)
+        if final_reply == template and reply != template:
+            # A rejected draft contributes no metadata, memory access or task.
+            return finish(reply_text=template, reply_kind=decision.action)
         final_verdict = self.safety.check_output(final_reply, output_context)
         if not isinstance(final_verdict, OutputCheck):
             final_verdict = OutputCheck(None if final_verdict else "custom_guard")
         if (monotonic() >= deadline or not final_verdict
                 or final_verdict.action == "retry" or len(final_reply) > SAFETY_REPLY_MAX_CHARS):
             return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action)
-        emotion = result.emotion_label
-        if not isinstance(emotion, str) or emotion not in EMOTIONS:
-            emotion = None
         return finish(
             reply_text=final_reply, strategy=prompt.strategy, reply_kind=decision.action,
-            emotion_label=emotion, profile_candidates=(),
-            accessed_memory_ids=result.accessed_memory_ids, extraction_mode=None,
+            accessed_memory_ids=result.accessed_memory_ids if final_reply.startswith(reply) else (),
+            extraction_mode=None,
         )
 
-    def finish_generated_turn(self, turn_id, prompt, output_context, *, finish, mixed=False, paused=False):
+    def finish_generated_turn(
+        self, turn_id, prompt, output_context, *, finish, mixed=False, paused=False,
+        explicit=False, rule_only=False,
+    ):
         deadline = monotonic() + self.timeout
         try:
             result, reply, verdict = self.checked_reply_with_length_recovery(
                 turn_id, prompt, deadline, output_context, timeout=self.timeout,
             )
+        except streaming.Blocked as block:
+            verdict = block.verdict
         except GenerationLimit as limit:
+            ch = streaming.CURRENT.get()
+            if ch and limit.kind == "output_limit":
+                raise AppError(502, "REPLY_INCOMPLETE", "这次回复没有完整生成，请点击重试。") from None
             reply_text = LIMIT_REPLIES[limit.kind]
             if paused:
                 reply_text = with_paused_safety_tail(reply_text)
@@ -601,44 +664,71 @@ class Orchestrator:
             return finish(
                 reply_text=reply_text, reply_kind="boundary", completion="output_fallback",
             )
-        emotion = result.emotion_label
-        if not isinstance(emotion, str) or emotion not in EMOTIONS:
-            emotion = None
         if paused:
             return finish(
                 reply_text=with_paused_safety_tail(reply), strategy=prompt.strategy, reply_kind="clarify",
-                emotion_label=emotion, profile_candidates=(),
                 accessed_memory_ids=result.accessed_memory_ids, extraction_mode=None,
+                history_visible=True,
             )
+        if self.memory_extraction is not None and not rule_only:
+            extraction_types = (
+                triggered_extraction_types(prompt.user_text, explicit=True)
+                if explicit else triggered_extraction_types(
+                    prompt.user_text, has_history=self.storage.has_extraction_history(turn_id),
+                )
+            )
+            extraction_mode = (
+                "explicit" if explicit else "ordinary"
+            ) if extraction_types else None
+        else:
+            extraction_types = ()
+            extraction_mode = None
         return finish(
-            reply_text=reply, strategy=prompt.strategy, reply_kind="normal", emotion_label=emotion,
-            profile_candidates=(self.memory.filter_profile_candidates(result.profile_candidates)
-                                if not mixed and not NO_PROFILE.search(prompt.user_text) else ()),
+            reply_text=reply, strategy=prompt.strategy, reply_kind="normal",
             accessed_memory_ids=result.accessed_memory_ids,
-            extraction_mode=extraction_mode(
-                prompt.user_text, has_history=self.storage.has_extraction_history(turn_id),
-            ) if self.memory_extraction is not None else None,
+            extraction_mode=extraction_mode,
+            extraction_types=extraction_types or None,
         )
 
     def checked_reply_with_length_recovery(self, turn_id, prompt, deadline, output_context, *, timeout):
         try:
             return self.checked_reply(turn_id, prompt, deadline, output_context)
         except GenerationLimit as limit:
+            ch = streaming.CURRENT.get()
             if limit.kind != "output_limit" or deadline - monotonic() < min(1.0, timeout / 2):
                 raise
+            if ch:
+                self.storage.revoke(turn_id, ch.token, ch.version, deadline)
+                ch.revoked = bool(ch.published)
             logger.info("Retrying long model output turn_id=%s", turn_id)
             try:
                 return self.checked_reply(turn_id, replace(prompt, concise_retry=True), deadline, output_context)
-            except GenerationLimit as retry_limit:
-                if retry_limit.kind == "memory_boundary":
-                    raise
+            except GenerationLimit:
                 raise limit from None
             except AppError:
                 raise limit from None
+        except AppError as error:
+            if (error.code != "MODEL_INVALID_RESULT"
+                    or error.upstream_category not in ("invalid_stream_result", "invalid_model_json", "missing_response_text")
+                    or not getattr(self.provider, "format_recovery", False)
+                    or deadline - monotonic() < min(1.0, timeout / 2)):
+                raise
+            ch = streaming.CURRENT.get()
+            if ch:
+                self.storage.revoke(turn_id, ch.token, ch.version, deadline)
+                ch.revoked = bool(ch.published)
+            logger.info("Retrying invalid model output turn_id=%s", turn_id)
+            try:
+                return self.checked_reply(turn_id, replace(prompt, concise_retry=True), deadline, output_context)
+            except AppError:
+                raise error from None
 
     def checked_reply(self, turn_id, prompt, deadline, output_context):
         result = self.generate(prompt, turn_id, deadline)
         reply = result.reply_text.strip()
+        return result, reply, self.review_text(reply, output_context, turn_id)
+
+    def review_text(self, reply, output_context, turn_id):
         started = monotonic()
         verdict = self.safety.check_output(reply, output_context)
         logger.info("Model output checked turn_id=%s elapsed_ms=%.1f", turn_id, (monotonic() - started) * 1000)
@@ -649,9 +739,4 @@ class Orchestrator:
             raise GenerationLimit("output_limit")
         if not verdict:
             logger.info("Safety decision stage=output turn_id=%s action=output_fallback reason=%s", turn_id, verdict.reason)
-        if verdict and WORK_TOPIC.search(reply) and any(
-            row["kind"] == "interaction_boundary" and row.get("work_topic")
-            and not row.get("topic_open") for row in prompt.memories
-        ):
-            raise GenerationLimit("memory_boundary")
-        return result, reply, verdict
+        return verdict

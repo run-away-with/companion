@@ -1,6 +1,7 @@
 from collections.abc import Callable
 from contextlib import asynccontextmanager
 import logging
+from threading import Lock
 from time import monotonic
 from uuid import uuid4
 
@@ -10,6 +11,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from app.accounts import AccountDirectory, DEFAULT_ACCOUNT_ID
 from app.api import MAX_USER_TEXT_CHARS, router
 from app.config import ROOT, Settings
 from app.contracts import AppError
@@ -20,13 +22,57 @@ from app.persona import PersonaLoader, load_persona
 from app.providers.base import ModelProvider
 from app.providers.exp029 import Exp029Provider, load_memory_tokenizer
 from app.providers.mock import MockProvider
-from app.recall_memory import RecallService
+from app.context.recall import RecallService
+from app.context.summary import SummaryService, SummaryWorker
 from app.safety import Safety, SafetyGuard
 from app.storage import Storage
 from app.strategy import StrategyRouter, route_strategy
-from app.summary_memory import SummaryService, SummaryWorker
 
 logger = logging.getLogger("uvicorn.error")
+
+
+class AccountRuntime:
+    def __init__(self, storage, orchestrator, extraction=None, summary_worker=None):
+        self.storage = storage
+        self.orchestrator = orchestrator
+        self.extraction = extraction
+        self.summary_worker = summary_worker
+
+    def close(self):
+        self.orchestrator.admission.close()
+        try:
+            if self.summary_worker is not None:
+                self.summary_worker.close()
+        finally:
+            try:
+                if self.extraction is not None:
+                    self.extraction.close()
+            finally:
+                self.orchestrator.close()
+
+
+class RuntimeManager:
+    def __init__(self, directory: AccountDirectory, builder):
+        self.directory = directory
+        self._builder = builder
+        self._lock = Lock()
+        self._runtimes: dict[str, AccountRuntime] = {}
+
+    def get(self, account_id: str) -> AccountRuntime:
+        path = self.directory.database_for(account_id)
+        with self._lock:
+            runtime = self._runtimes.get(account_id)
+            if runtime is None:
+                runtime = self._builder(path)
+                self._runtimes[account_id] = runtime
+            return runtime
+
+    def close_all(self):
+        with self._lock:
+            runtimes = list(self._runtimes.values())
+            self._runtimes.clear()
+        for runtime in reversed(runtimes):
+            runtime.close()
 
 
 def error_response(request: Request, status: int, code: str, message: str):
@@ -64,9 +110,6 @@ def create_app(
             safety_decider = safety.decide
         else:
             safety = safety_factory()
-        storage = Storage(settings.database_path)
-        storage.initialize(structured_safety=structured_safety)
-        memory = memory_factory(storage)
         persona = persona_loader()
         owned_provider = None
         active_provider = provider
@@ -81,54 +124,67 @@ def create_app(
                 active_provider = owned_provider
             else:
                 active_provider = MockProvider()
-        orchestrator = Orchestrator(
-            storage, memory, active_provider, settings.model_timeout_seconds,
-            safety=safety, persona=persona, strategy_router=strategy_router,
-            safety_decider=safety_decider, structured_safety=structured_safety,
-            safety_reply_generation=settings.safety_reply_generation,
-            safety_model_timeout=settings.safety_model_timeout_seconds,
+        preview_enabled = (
+            settings.segmented_preview_enabled and structured_safety
+            and settings.model_provider == "exp029"
+            and getattr(active_provider, "segment_capable", False)
         )
-        extraction = None
-        if settings.memory_extraction_enabled and settings.model_provider == "exp029" and isinstance(active_provider, Exp029Provider):
-            extraction = ExtractionWorker(
-                storage, active_provider, orchestrator.model_busy, admission=orchestrator.admission,
+
+        def build_runtime(database_path):
+            storage = Storage(database_path)
+            storage.initialize(structured_safety=structured_safety)
+            storage.preview_enabled = preview_enabled
+            memory = memory_factory(storage)
+            orchestrator = Orchestrator(
+                storage, memory, active_provider, settings.model_timeout_seconds,
+                safety=safety, persona=persona, strategy_router=strategy_router,
+                safety_decider=safety_decider, structured_safety=structured_safety,
+                safety_reply_generation=settings.safety_reply_generation,
+                safety_model_timeout=settings.safety_model_timeout_seconds,
             )
-            orchestrator.memory_extraction = extraction
-        summary_worker = None
-        if settings.summary_enabled and settings.model_provider == "exp029" and isinstance(active_provider, Exp029Provider):
-            try:
-                summary_service = SummaryService(
-                    storage, active_provider, strategy=settings.summary_strategy, admission=orchestrator.admission,
+            extraction = None
+            if (settings.memory_extraction_enabled and settings.model_provider == "exp029"
+                    and isinstance(active_provider, Exp029Provider)):
+                extraction = ExtractionWorker(
+                    storage, active_provider, orchestrator.model_busy, admission=orchestrator.admission,
                 )
-                summary_worker = SummaryWorker(summary_service, orchestrator.model_busy)
-                summary_service.worker = summary_worker
-                orchestrator.summary_service = summary_service
-            except ValueError:
-                logger.warning("Unknown SUMMARY_STRATEGY=%s, summary worker disabled", settings.summary_strategy)
-        if settings.recall_enabled and settings.model_provider == "exp029" and isinstance(active_provider, Exp029Provider):
-            try:
-                orchestrator.recall_service = RecallService(storage, strategy=settings.recall_strategy)
-            except ValueError:
-                logger.warning("Unknown RECALL_STRATEGY=%s, recall disabled", settings.recall_strategy)
-        application.state.storage = storage
-        application.state.memory = memory
-        application.state.orchestrator = orchestrator
+                orchestrator.memory_extraction = extraction
+            summary_worker = None
+            if (settings.summary_enabled and settings.model_provider == "exp029"
+                    and isinstance(active_provider, Exp029Provider)):
+                try:
+                    summary_service = SummaryService(
+                        storage, active_provider, strategy=settings.summary_strategy, admission=orchestrator.admission,
+                    )
+                    summary_worker = SummaryWorker(summary_service, orchestrator.model_busy)
+                    summary_service.worker = summary_worker
+                    orchestrator.summary_service = summary_service
+                except ValueError:
+                    logger.warning("Unknown SUMMARY_STRATEGY=%s, summary worker disabled", settings.summary_strategy)
+            if (settings.recall_enabled and settings.model_provider == "exp029"
+                    and isinstance(active_provider, Exp029Provider)):
+                try:
+                    orchestrator.recall_service = RecallService(storage, strategy=settings.recall_strategy)
+                except ValueError:
+                    logger.warning("Unknown RECALL_STRATEGY=%s, recall disabled", settings.recall_strategy)
+            return AccountRuntime(storage, orchestrator, extraction, summary_worker)
+
+        accounts = AccountDirectory(settings.database_path)
+        runtimes = RuntimeManager(accounts, build_runtime)
+        default_runtime = runtimes.get(DEFAULT_ACCOUNT_ID)
+        application.state.storage = default_runtime.storage
+        application.state.orchestrator = default_runtime.orchestrator
+        application.state.accounts = accounts
+        application.state.runtimes = runtimes
         application.state.provider_name = settings.model_provider
         try:
             yield
         finally:
-            orchestrator.admission.close()
             try:
-                if summary_worker is not None:
-                    summary_worker.close()
+                runtimes.close_all()
             finally:
-                try:
-                    if extraction is not None:
-                        extraction.close()
-                finally:
-                    orchestrator.close()
-                    if owned_provider is not None:
-                        owned_provider.close()
+                if owned_provider is not None:
+                    owned_provider.close()
 
     app = FastAPI(title="情感陪伴网页", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])

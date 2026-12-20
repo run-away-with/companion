@@ -7,8 +7,8 @@ from app.contracts import SafetyRoute, SafetySnapshot
 from .contracts import SafetyDecision, input_decision
 from .decision import legacy_route, structured_decision
 from .detector import boundary_reason, detect
-from .output_guard import OutputCheck, check_output
-from .state import QUESTIONS, context, plan_transition
+from .output_guard import QUESTIONS, OutputCheck, check_output, validate_templates
+from .state import context, plan_transition
 
 __all__ = ["OutputCheck", "Safety", "SafetyGuard", "SafetyDecision", "legacy_decision", "plan_transition"]
 
@@ -44,6 +44,8 @@ class Safety:
             for key in required:
                 if question_types.get(key) != QUESTIONS.get(key):
                     raise ValueError(f"Invalid safety question type for {key}")
+        if structured:
+            validate_templates(self.replies)
 
     def decide(
         self,

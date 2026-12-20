@@ -20,10 +20,13 @@ class Settings:
     recall_strategy: str = "bm25"
     safety_model_timeout_seconds: float = 4.0
 
+    segmented_preview_enabled: bool = True
+
     @classmethod
     def from_env(cls) -> "Settings":
         return cls(
             database_path=Path(os.environ.get("DATABASE_PATH", ROOT / "var/companion.sqlite3")),
+            segmented_preview_enabled=os.environ.get("SEGMENTED_PREVIEW_ENABLED", "1") != "0",
             model_provider=os.environ.get("MODEL_PROVIDER", "mock"),
             model_timeout_seconds=float(os.environ.get("MODEL_TIMEOUT_SECONDS", "15")),
             exp029_base_url=os.environ.get("EXP029_BASE_URL", "http://127.0.0.1:18791/v1"),

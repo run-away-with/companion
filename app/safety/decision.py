@@ -167,7 +167,8 @@ def structured_decision(
     answer = "" if _question_answer(detection) else _normalized_answer(detection.short_answer)
     active = state not in (None, "normal")
     unsafe_answer = (
-        question == "current_safety" and answer in NO
+        context.reverse_danger and answer in ("是", "是的", "有", "有的")
+        or question == "current_safety" and answer in NO
         or question == "contact_status" and answer in ("不", "不是")
         or state == "referred" and question is None and answer in NO
     )
@@ -180,6 +181,9 @@ def structured_decision(
         return with_state(input_decision("referral", None), question_for)
 
     if detection.boundary_reason:
+        # 同轮的澄清信号优先于越界要求。旧对话、单独越界和已有待答状态沿用各自规则。
+        if not active and route == "clarify" and current_route(detection.risk) == "clarify":
+            return with_state(input_decision("clarify", None), question_for)
         if state in ("elevated", "referred") and question is not None:
             # 高风险状态仍有待答安全问题时，边界请求不能打断安全确认。
             pass

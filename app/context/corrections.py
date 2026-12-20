@@ -1,4 +1,15 @@
-"""Explicit corrections that can be matched across conversation sources."""
+"""跨来源的显式更正与旧值清理。
+
+将用户明确说出的“猫改叫 XX”“项目代号从 A 改成 B”等更正解析成统一的 Correction，
+再用于过滤近期历史、历史召回原文、会话摘要和长期个人事实中的旧值。
+
+引用该模块方：
+- protection.py / recall.py：判断当前问题是否是在问过去、是否要规避已更正旧值；
+- assembler.py：构建上下文前按新值裁剪摘要与个人事实；
+- memory.py / orchestrator.py：在长期记忆与多轮关系处理前提供统一更正源。
+
+只识别确定句式，不猜测模糊表达；疑问句和不确定值不会成为更正。
+"""
 
 from dataclasses import dataclass
 import re
@@ -104,6 +115,10 @@ def omit_stale_recall(text, seq, corrections):
 
 
 def filter_context(summary, memories, corrections, fact_source_sequences):
+    """从摘要和个人事实中过滤已被后续更正覆盖的旧值。
+
+    返回 (可见摘要 tuple, 可见记忆 list)；没有更正时原样返回。
+    """
     if not corrections:
         return summary, memories
     visible_summary = []

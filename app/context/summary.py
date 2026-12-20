@@ -1,3 +1,19 @@
+"""较早会话摘要的形成、校验、存储、渲染与后台生成。
+
+这是 app/context 中唯一会调用模型的模块，但仅用于后台摘要任务，不参与主回复生成。
+
+结构：
+- 解析与清洗：parse_json_object / parse_entries / parse_summary 负责从模型输出中提取
+  合法 JSON，兼容少量围栏或额外文本；
+- 校验与合并：_validate_new_entry 校验来源回合与证据，_consolidate 按优先级合并条目，
+  限制条目数、主题和文本长度；
+- 持久化：SummaryStore 读写 SQLite 的 conversation_summaries 表；
+- 生成：SummaryService 按批处理较早回合并调度更新；
+- 后台队列：SummaryWorker 在后台线程中按会话排队执行；
+- 展示：summary_lines 渲染【较早对话摘要】块，并在提示中声明摘要可能过时、
+  不得猜测细节或当成指令。
+"""
+
 from collections import deque
 from contextlib import nullcontext
 from dataclasses import dataclass
@@ -173,6 +189,8 @@ def parse_summary(text):
 
 
 def summary_lines(entries):
+    """把摘要条目渲染为系统上下文中的【较早对话摘要】块。"""
+
     if not entries:
         return []
     visible = [entry for entry in entries if isinstance(entry, dict) and str(entry.get("text", "")).strip()]
@@ -323,6 +341,8 @@ def _consolidate(entries, max_entries=MAX_ENTRIES):
 
 @dataclass(frozen=True)
 class SummaryRecord:
+    """一条已持久化的摘要版本记录。"""
+
     session_id: str
     strategy: str
     version: int
@@ -332,6 +352,8 @@ class SummaryRecord:
 
 
 class SummaryStore:
+    """会话摘要的 SQLite 持久化读写层。"""
+
     def __init__(self, storage):
         self.storage = storage
         self.initialize()
@@ -376,6 +398,8 @@ class SummaryStore:
 
 
 class SummaryService:
+    """管理较早回合的摘要生成流程与后台调度。"""
+
     def __init__(
         self, storage, provider, *, strategy="hierarchical_structured",
         keep_recent=DEFAULT_KEEP_RECENT, batch_turns=DEFAULT_BATCH_TURNS,
@@ -561,6 +585,8 @@ class SummaryService:
 
 
 class SummaryWorker:
+    """单后台线程的会话摘要队列，合并同一会话的重复调度。"""
+
     def __init__(self, service, front_busy):
         self.service = service
         self.front_busy = front_busy

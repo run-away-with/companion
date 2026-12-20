@@ -14,12 +14,18 @@ from app.persona import PersonaSpec, load_persona
 from app.providers.exp029 import Exp029Provider
 from app.providers.exp029_prompt import build_exp029_messages, render_messages
 from app.safety import Safety
-from app.strategy import StrategyDecision, route_strategy
+from app.strategy import StrategyDecision, analyze_intent, route_strategy
 
 
 class ComponentWiringTests(TestCase):
+    def test_intent_analysis_only_outputs_strategy_routing_fields(self):
+        for text in ("我今天好难过", "这个函数可以怎么调试？", "这次回答详细一点。", "先听我说"):
+            with self.subTest(text=text):
+                intent = analyze_intent(text)
+                self.assertEqual(set(intent.__dataclass_fields__), {"strategies", "rejected_guidance"})
+
     def test_strategy_resolves_current_intent_then_explicit_continuation(self):
-        preference = [{"kind": "preferred_strategy", "value": "next_step"}]
+        preference = [{"kind": "strategy_preference", "value": "next_step"}]
         history = [
             {"role": "user", "text": "请帮我理一理这件事。"},
             {"role": "assistant", "text": "可以。也可以给你建议。"},
@@ -46,7 +52,7 @@ class ComponentWiringTests(TestCase):
                 self.assertEqual((outcome.name, outcome.source), (name, source))
 
     def test_strategy_resolves_refusals_and_order_before_long_term_preferences(self):
-        preference = [{"kind": "preferred_strategy", "value": "next_step"}]
+        preference = [{"kind": "strategy_preference", "value": "next_step"}]
         cases = (
             ("我想听建议，但今天先别给建议。", "listen", "current"),
             ("我又不是来听建议的。", "listen", "current"),
@@ -119,12 +125,12 @@ class ComponentWiringTests(TestCase):
         )
         for text, preference, strategy, source in cases:
             with self.subTest(text=text):
-                memories = [{"kind": "preferred_strategy", "value": value} for value in preference]
+                memories = [{"kind": "strategy_preference", "value": value} for value in preference]
                 result = route_strategy("auto", text, memories, [])
                 self.assertEqual((result.name, result.source), (strategy, source))
 
     def test_contextual_strategy_handles_refusal_and_renewed_requests(self):
-        preference = [{"kind": "preferred_strategy", "value": "next_step"}]
+        preference = [{"kind": "strategy_preference", "value": "next_step"}]
         cases = (
             ("不用帮我想个招，我现在有点烦。", "listen", "current"),
             ("能不能别帮我想个招？", "listen", "current"),
@@ -151,7 +157,7 @@ class ComponentWiringTests(TestCase):
             {"role": "user", "text": "先听我说完，先别给建议。"},
             {"role": "assistant", "text": "我们可以先一起区分事实和猜测。"},
         ]
-        preference = [{"kind": "preferred_strategy", "value": "next_step"}]
+        preference = [{"kind": "strategy_preference", "value": "next_step"}]
         cases = (
             ("那就按你说的来。", history, "reflect", "continuation"),
             ("那行，照你刚才说的办吧。", history, "reflect", "continuation"),
@@ -190,8 +196,9 @@ class ComponentWiringTests(TestCase):
                     self.assertEqual(response.status_code, 200)
                     return response.json()["data"]["turn"]
 
-                self.assertEqual(send("以后给我建议")["reply_kind"], "memory")
-                provider.generate.assert_not_called()
+                self.assertEqual(send("以后给我建议")["reply_kind"], "normal")
+                self.assertEqual(provider.generate.call_count, 1)
+                provider.generate.reset_mock()
                 self.assertEqual(send("今天的会上被人当众打断。我只想说说，先别给我建议。")["strategy"], "listen")
                 request = provider.generate.call_args.args[0]
                 self.assertEqual(request.strategy, "listen")
@@ -215,7 +222,7 @@ class ComponentWiringTests(TestCase):
 
     def test_prompt_only_includes_the_long_term_strategy_when_it_matches(self):
         memories = [
-            {"kind": "preferred_strategy", "value": "next_step"},
+            {"kind": "strategy_preference", "value": "next_step"},
             {"kind": "profile", "dimension": "style", "value": "brief"},
         ]
         for strategy, expected in (("listen", False), ("next_step", True)):
@@ -225,25 +232,24 @@ class ComponentWiringTests(TestCase):
                 self.assertEqual("已确认的陪伴偏好：讨论下一步" in system, expected)
                 self.assertIn("已确认的交流风格（按本轮语境酌情使用）：简洁", system)
 
-    def test_second_class_companionship_style_only_rendered_when_strategy_falls_back(self):
+    def test_communication_style_and_advice_style_are_rendered_separately(self):
         memories = [
-            {"kind": "companionship_preference", "preference_type": "companionship_style",
-             "preference_value": "先听我说完，不要急着给建议。"},
-            {"kind": "companionship_preference", "preference_type": "advice_style",
-             "preference_value": "直接给结论。"},
+            {"kind": "communication_style", "preference_value": "brief"},
+            {"kind": "advice_style", "preference_value": "直接给结论。"},
+            {"kind": "emotional_support", "preference_value": "先安慰情绪，多共情。"},
         ]
-        for source, expected in (
-            ("default", True), ("preference", False), ("explicit", False),
-            ("current", False), ("continuation", False),
-        ):
+        for source in ("default", "preference", "explicit", "current", "continuation"):
             with self.subTest(source=source):
                 request = ModelRequest(
                     load_persona(), "listen", [], "测试输入。", memories, "本轮策略。",
                     strategy_source=source,
                 )
                 system = build_exp029_messages(request)[0]["content"]
-                self.assertEqual("先听我说完，不要急着给建议。" in system, expected)
+                self.assertIn("已确认的回复篇幅偏好：简短", system)
+                self.assertIn("【建议方式偏好】", system)
+                self.assertIn("【情绪支持偏好】", system)
                 self.assertIn("直接给结论。", system)
+                self.assertIn("先安慰情绪，多共情。", system)
 
     def test_router_source_reaches_model_request(self):
         provider = Mock()
@@ -269,7 +275,7 @@ class ComponentWiringTests(TestCase):
 
     def test_safety_instruction_precedes_strategy_and_memory(self):
         memories = [
-            {"kind": "preferred_strategy", "value": "listen"},
+            {"kind": "strategy_preference", "value": "listen"},
             {"kind": "profile", "dimension": "style", "value": "brief"},
         ]
         request = ModelRequest(
@@ -287,7 +293,7 @@ class ComponentWiringTests(TestCase):
         history_seen = []
         output_contexts = []
         memory_calls = []
-        confirmed = [{"kind": "preferred_strategy", "value": "reflect"}]
+        confirmed = [{"kind": "strategy_preference", "value": "reflect"}]
 
         class CustomSafety(Safety):
             def check_input(self, user_text, recent_messages):

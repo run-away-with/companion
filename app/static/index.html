@@ -36,7 +36,11 @@
           <span id="chat-title" class="chat-title" hidden></span>
         </div>
         <div class="top-actions">
-          <button id="open-memory" class="quiet-button" type="button" aria-haspopup="dialog">记忆</button>
+          <label class="account-picker">
+            <span class="account-label">账号</span>
+            <select id="account-select" class="account-select" aria-label="切换账号"></select>
+          </label>
+          <button id="new-account" class="quiet-button" type="button">新建账号</button>
           <span id="mode" class="mode" data-state="connecting" role="status">正在连接</span>
           <button id="reconnect" class="quiet-button" type="button" hidden>重新连接</button>
         </div>
@@ -54,7 +58,7 @@
 
         <div class="compose-area">
           <div id="strategy-choice" class="strategy-choice" role="group" aria-label="本轮回应方式">
-            <span class="strategy-label">本轮</span>
+            <span class="strategy-label">回应方式</span>
             <button type="button" data-strategy="auto" aria-pressed="true">自动</button>
             <button type="button" data-strategy="listen" aria-pressed="false">先听我说</button>
             <button type="button" data-strategy="reflect" aria-pressed="false">帮我梳理感受</button>
@@ -70,23 +74,10 @@
           </form>
           <p id="input-help" class="input-help">Enter 发送 · Shift + Enter 换行</p>
           <p id="input-count" class="input-count" hidden></p>
-          <div id="starter-list" class="starter-list" aria-label="对话开场建议">
-            <button type="button" data-prompt="我只想说说今天的事，你先听我说。">先听我说</button>
-            <button type="button" data-prompt="我有些感受说不清楚，能帮我理一理吗？">帮我理一理</button>
-            <button type="button" data-prompt="我遇到一件难处理的事，想和你一起想办法。">一起想个办法</button>
-          </div>
           <p id="chat-status" class="notice" role="status" hidden></p>
         </div>
       </div>
     </main>
   </div>
-  <dialog id="memory-drawer" class="memory-drawer" aria-labelledby="memory-title">
-    <header class="drawer-header">
-      <h2 id="memory-title">记忆与画像</h2>
-      <form method="dialog"><button class="quiet-button" aria-label="关闭记忆抽屉" autofocus>关闭</button></form>
-    </header>
-    <div id="memory-content" class="memory-content"></div>
-    <p id="memory-status" class="notice" role="status" hidden></p>
-  </dialog>
 </body>
 </html>
