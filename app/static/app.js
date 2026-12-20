@@ -204,22 +204,84 @@ function nearBottom() {
   return messages.scrollHeight - messages.clientHeight - messages.scrollTop < 64;
 }
 
+function appendReplyInline(node, text, partial) {
+  let offset = 0;
+  for (const match of text.matchAll(/`([^`\n]+)`|\*\*([^*\n]+)\*\*/gu)) {
+    node.append(text.slice(offset, match.index));
+    node.append(match[1] !== undefined ? element("code", match[1]) : element("strong", match[2]));
+    offset = match.index + match[0].length;
+  }
+  const tail = text.slice(offset);
+  // While typing, a bold delimiter may arrive before its closing delimiter.
+  const openBold = partial ? /\*\*([^*\n]*)\*?$/u.exec(tail) : null;
+  if (openBold) {
+    node.append(tail.slice(0, openBold.index));
+    if (openBold[1]) node.append(element("strong", openBold[1]));
+  } else {
+    node.append(partial ? tail.replace(/\*$/u, "") : tail);
+  }
+}
+
+function renderReplyText(bubble, text, partial = false) {
+  const content = document.createDocumentFragment();
+  const lines = text.split(/\r?\n/u);
+  let paragraph = null;
+  let list = null;
+  for (const [index, line] of lines.entries()) {
+    if (!line.trim()) {
+      paragraph = null;
+      list = null;
+      continue;
+    }
+    const unfinished = partial && index === lines.length - 1;
+    const marker = /^ {0,3}(?:(\d{1,9})[.)]|[-+*])[ \t]+(.+)$/u.exec(line);
+    if (marker) {
+      paragraph = null;
+      const tag = marker[1] === undefined ? "ul" : "ol";
+      if (list?.localName !== tag) {
+        list = element(tag);
+        if (tag === "ol") list.start = Number(marker[1]);
+        content.append(list);
+      }
+      const item = element("li");
+      appendReplyInline(item, marker[2], unfinished);
+      list.append(item);
+      continue;
+    }
+    list = null;
+    if (paragraph) {
+      paragraph.append("\n");
+    } else {
+      paragraph = element("p");
+      content.append(paragraph);
+    }
+    appendReplyInline(paragraph, line, unfinished);
+  }
+  bubble.replaceChildren(content);
+}
+
 function typeReply(bubble, reply) {
   const parts = graphemes ? Array.from(graphemes.segment(reply), (part) => part.segment) : Array.from(reply);
   const duration = Math.min(2600, parts.length * 26);
-  const visual = element("span");
+  const visual = element("div");
   visual.setAttribute("aria-hidden", "true");
   const caret = icon("typing-caret");
   const reveal = element("button", "显示全文", "quiet-button reveal");
   reveal.type = "button";
   bubble.after(reveal);
-  bubble.append(visual, caret);
-  visual.textContent = parts[0];
+  bubble.append(visual);
+  const paint = (text) => {
+    renderReplyText(visual, text, true);
+    const last = visual.lastElementChild;
+    const caretHost = last?.matches("ol, ul") ? last.lastElementChild : (last ?? visual);
+    caretHost.append(caret);
+  };
+  paint(parts[0]);
   const start = performance.now();
   let frame;
   const finish = () => {
     cancelAnimationFrame(frame);
-    bubble.textContent = reply;
+    renderReplyText(bubble, reply);
     if (document.activeElement === reveal) {
       bubble.tabIndex = -1;
       bubble.focus({preventScroll: true});
@@ -236,7 +298,7 @@ function typeReply(bubble, reply) {
     if (offset >= parts.length) {
       finish();
     } else {
-      visual.textContent = parts.slice(0, offset).join("");
+      paint(parts.slice(0, offset).join(""));
       frame = requestAnimationFrame(advance);
     }
     if (follow) messages.scrollTop = messages.scrollHeight;
@@ -266,7 +328,7 @@ function revealTick(view) {
   if (reveal.count < reveal.parts.length) {
     reveal.shown += reveal.parts[reveal.count];
     reveal.count += 1;
-    reveal.bubble.textContent = reveal.shown;
+    renderReplyText(reveal.bubble, reveal.shown, !(reveal.final && reveal.count === reveal.parts.length));
     if (follow) messages.scrollTop = messages.scrollHeight;
   }
   if (reveal.count < reveal.parts.length) return;
@@ -301,7 +363,7 @@ function revealText(view, bubble, target, {final = false, done = null} = {}) {
   if (reducedMotion.matches) {
     reveal.shown = target;
     reveal.count = reveal.parts.length;
-    bubble.textContent = target;
+    renderReplyText(bubble, target, !final);
     if (reveal.timer) clearInterval(reveal.timer);
     reveal.timer = null;
     reveal.final = false;
@@ -310,6 +372,7 @@ function revealText(view, bubble, target, {final = false, done = null} = {}) {
     return;
   }
   if (reveal.count >= reveal.parts.length) {
+    if (final) renderReplyText(bubble, target);
     if (reveal.timer) clearInterval(reveal.timer);
     reveal.timer = null;
     reveal.final = false;
@@ -347,7 +410,8 @@ function assistantMessage(turn, isLast, animateRequestId) {
   if (turn.reply_text) {
     const animate = !previewEnabled && turn.client_request_id === animateRequestId && turn.reply_kind === "normal" &&
       !turn.published && !reducedMotion.matches;
-    const bubble = element("div", animate ? "" : turn.reply_text, "bubble assistant");
+    const bubble = element("div", "", "bubble assistant");
+    if (!animate) renderReplyText(bubble, turn.reply_text);
     card.append(bubble);
     return {row, bubble, animate};
   } else if (turn.status === "failed") {
@@ -421,8 +485,8 @@ function renderChat(animateRequestId = null, jumpToLatest = false, startedAt = n
         next = {row: view.row, bubble: shown, animate: false};
       } else if (shown && turn.status === "completed" &&
           view.epoch === turn.epoch &&
-          turn.reply_text?.startsWith(view.reveal?.target ?? shown.textContent)) {
-        // Keep the already painted text node and reveal the final tail at the same speed.
+          turn.reply_text?.startsWith(view.reveal?.target ?? "")) {
+        // Match the raw prefix and keep the same bubble for the final tail.
         revealText(view, shown, turn.reply_text, {
           final: true,
           done: () => {
@@ -439,7 +503,7 @@ function renderChat(animateRequestId = null, jumpToLatest = false, startedAt = n
           revealText(view, next.bubble, turn.approved_text);
         } else if (previewEnabled && turn.status === "completed" && turn.reply_kind === "normal" &&
                    turn.reply_text && next.bubble && id === animateRequestId) {
-          revealText(view, next.bubble, turn.reply_text);
+          revealText(view, next.bubble, turn.reply_text, {final: true});
           next.animate = false;
         }
       }

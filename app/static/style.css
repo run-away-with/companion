@@ -338,6 +338,11 @@ button:focus-visible, textarea:focus-visible {
   background: var(--surface);
   box-shadow: 0 3px 12px #2d37201a;
 }
+.assistant :is(p, ol, ul) { margin: 0; }
+.assistant :is(p, ol, ul) + :is(p, ol, ul) { margin-top: .55em; }
+.assistant :is(ol, ul) { padding-inline-start: 1.55em; }
+.assistant li + li { margin-top: .18em; }
+.assistant strong { font-weight: 700; }
 .assistant-card { flex: 1; min-width: 0; padding-top: 2px; }
 .assistant-row .brand-mark { margin-top: 2px; }
 .turn-status, .notice { color: var(--muted); font-size: .83rem; line-height: 1.55; }
