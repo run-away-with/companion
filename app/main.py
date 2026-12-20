@@ -1,6 +1,8 @@
 from collections.abc import Callable
 from contextlib import asynccontextmanager
 import logging
+import os
+import socket
 from threading import Lock
 from time import monotonic
 from uuid import uuid4
@@ -29,6 +31,30 @@ from app.storage import Storage
 from app.strategy import StrategyRouter, route_strategy
 
 logger = logging.getLogger("uvicorn.error")
+
+
+def _allowed_hosts() -> list[str]:
+    override = os.environ.get("ALLOWED_HOSTS")
+    if override is not None:
+        hosts = [item.strip() for item in override.split(",") if item.strip()]
+        if hosts:
+            return hosts
+    hosts = ["127.0.0.1", "localhost", "testserver"]
+    try:
+        for item in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            if item[4][0] not in hosts:
+                hosts.append(item[4][0])
+    except OSError:
+        pass
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+            probe.connect(("10.255.255.255", 1))
+            address = probe.getsockname()[0]
+            if address and address not in hosts:
+                hosts.append(address)
+    except OSError:
+        pass
+    return hosts
 
 
 class AccountRuntime:
@@ -187,7 +213,7 @@ def create_app(
                     owned_provider.close()
 
     app = FastAPI(title="情感陪伴网页", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=_allowed_hosts())
 
     @app.middleware("http")
     async def log_api(request: Request, call_next):
@@ -200,6 +226,10 @@ def create_app(
             try:
                 response = await call_next(request)
             except Exception:
+                logger.exception(
+                    "Unhandled API error request_id=%s path=%s",
+                    request.state.request_id, request.url.path,
+                )
                 response = error_response(request, 500, "INTERNAL_ERROR", "本地服务暂时无法完成请求。")
         if request.url.path.startswith("/api/"):
             response.headers["Cache-Control"] = "no-store"

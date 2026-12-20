@@ -8,7 +8,6 @@ from fastapi.testclient import TestClient
 
 from app.config import Settings
 from app.main import create_app
-from app.memory import MemoryService
 from app.memory_content import validate_payload
 from app.memory_rules import parse_memory_rules
 from app.providers.exp029 import Exp029Provider
@@ -84,24 +83,6 @@ class AssistantNameTests(TestCase):
         self.assertEqual(forgotten["memory_receipt"], "已清除你对助手的称呼。")
         self.assertEqual(storage.read_facts("assistant_name"), [])
         self.assertEqual(storage.read_facts("nickname"), ["小林"])
-
-    def test_memory_query_returns_saved_assistant_name(self):
-        storage = self.client.app.state.storage
-        service = MemoryService(storage)
-        self.assertEqual(service.answer_memory_query("我叫你什么？"), "你还没有给我设置其他称呼。")
-        self.send("以后你就叫小星。")
-        self.assertEqual(storage.read_facts("assistant_name"), ["小星"])
-        refreshed = MemoryService(storage)
-        self.assertEqual(refreshed.answer_memory_query("我叫你什么？"), "你给我的称呼是「小星」。")
-
-    def test_memory_query_returns_saved_user_nickname(self):
-        storage = self.client.app.state.storage
-        service = MemoryService(storage)
-        self.assertEqual(service.answer_memory_query("你以后叫我什么？"), "我没有查到已保存的称呼。")
-        self.send("以后叫我阿林。")
-        refreshed = MemoryService(storage)
-        for text in ("你以后叫我什么？", "你叫我什么？", "你还记得我的名字吗？", "你以后怎么称呼我？"):
-            self.assertEqual(refreshed.answer_memory_query(text), "你保存的称呼是「阿林」。", text)
 
     def test_assistant_name_validation_and_single_selection(self):
         with self.assertRaises(Exception):

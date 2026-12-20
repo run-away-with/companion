@@ -73,6 +73,29 @@ def omit_covered_summary(request):
     return tuple(kept)
 
 
+def omit_summary_visible_sources(summary, history_turns):
+    """Exclude structured summary entries whose source turn is still in visible history."""
+    if not summary or not history_turns:
+        return tuple(summary)
+    visible = {
+        turn["turn_id"]: turn.get("seq")
+        for turn in history_turns if turn.get("turn_id")
+    }
+    kept = []
+    for entry in summary:
+        if not isinstance(entry, dict) or entry.get("kind") == "overview":
+            kept.append(entry)
+            continue
+        source_id = entry.get("source_turn_id")
+        if source_id in visible:
+            source_seq = entry.get("source_seq")
+            visible_seq = visible[source_id]
+            if source_seq is None or visible_seq is None or source_seq == visible_seq:
+                continue
+        kept.append(entry)
+    return tuple(kept)
+
+
 def choose_removal(req, ordinary):
     """Pick the lowest-cost removable item based on evidence in this request."""
     history = req.recent_messages
@@ -186,14 +209,18 @@ class ContextAssembler:
                     len(request.conversation_summary) - len(summary))
         return (candidate, messages, count, limit), 1
 
-    def fit_recalled_window(self, fitted, observer):
+    def fit_recalled_window(self, fitted, observer, summary_source=None):
         provider = self.provider
+        if summary_source is None:
+            summary_source = fitted.conversation_summary
         tokenize_calls = 0
         attempts = 2 if len(fitted.history_turns) > 1 else 1
         for removed in range(attempts):
+            history_turns = fitted.history_turns[removed:]
             window = replace(
                 fitted, recent_messages=fitted.recent_messages[removed * 2:],
-                history_turns=fitted.history_turns[removed:],
+                history_turns=history_turns,
+                conversation_summary=omit_summary_visible_sources(summary_source, history_turns),
             )
             refreshed = fitted.recall_for_history(window)
             if not refreshed.conversation_recall:
@@ -225,7 +252,8 @@ class ContextAssembler:
         history = list(request.recent_messages)
         uses_default_builder = provider.prompt_builder is build_exp029_messages
         memories = list(request.memories)
-        summary = tuple(request.conversation_summary)
+        original_summary = tuple(request.conversation_summary)
+        summary_enabled = True
         recall = tuple(request.conversation_recall)
         candidate_turns = len(request.recent_messages) // 2
         history_meta = request.history_turns if len(request.history_turns) == candidate_turns else ()
@@ -234,6 +262,8 @@ class ContextAssembler:
             selected_turns = len(history) // 2
             removed_turns = candidate_turns - selected_turns
             selected_meta = history_meta[removed_turns:] if history_meta else ()
+            summary = (omit_summary_visible_sources(original_summary, selected_meta)
+                       if summary_enabled else ())
             fact_history = observer.fact_history(history) if observer and provider.attribution_enabled else history
             visible = omit_covered_facts(memories, fact_history) if uses_default_builder else memories
             selected = self.select_memories(
@@ -258,7 +288,9 @@ class ContextAssembler:
             if available >= MAX_TOKENS:
                 # A second attempt can trade one oldest pair for the requested evidence.
                 if uses_default_builder and request.recall_for_history and removed_turns and history_meta:
-                    recalled, extra_calls = self.fit_recalled_window(fitted, observer)
+                    recalled, extra_calls = self.fit_recalled_window(
+                        fitted, observer, original_summary if summary_enabled else (),
+                    )
                     tokenize_calls += extra_calls
                     if recalled and (not observer or observer.allow(
                             messages, recalled[1], (count, limit), recalled[2:], cap)):
@@ -300,6 +332,7 @@ class ContextAssembler:
                         recall = ()
                     elif which == "summary":
                         summary = ()
+                        summary_enabled = False
                     else:
                         history = history[2:]
                     continue
@@ -319,6 +352,7 @@ class ContextAssembler:
                 logger.info("exp029_summary_dropped summary_entries=%d prompt_tokens=%d context_tokens=%d",
                             len(summary), count, limit)
                 summary = ()
+                summary_enabled = False
                 continue
             if not history:
                 logger.info(

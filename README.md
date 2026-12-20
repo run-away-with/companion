@@ -9,8 +9,8 @@ cd /mnt/storage/companion_web
 ./scripts/start.sh -d
 ```
 
-- 默认同时启动本地 EXP-029 模型服务（`127.0.0.1:18791`）和网页服务（`127.0.0.1:8000`）；前端静态页面由网页服务直接提供。
-- 后台启动完成后，在运行服务的电脑上打开 [小伴网页](http://127.0.0.1:8000)。停止服务执行：
+- 默认同时启动本地 EXP-029 模型服务（`127.0.0.1:18791`，仅本机可连）和网页服务（默认监听 `0.0.0.0:8000`）；前端静态页面由网页服务直接提供。
+- 后台启动完成后，终端会打印本机地址和局域网地址。在运行服务的电脑上打开 [小伴网页](http://127.0.0.1:8000)；在同一局域网的另一台电脑上，使用启动输出里的 `http://<本机局域网IP>:8000`。停止服务执行：
 
 ```bash
 cd /mnt/storage/companion_web
@@ -19,8 +19,100 @@ cd /mnt/storage/companion_web
 
 - 需要在前台查看日志时执行 `./scripts/start.sh`，按 `Ctrl+C` 会同时停止本次启动的模型和网页服务。
 - 后台日志位于 `var/logs/vllm.log` 和 `var/logs/web.log`。
-- 默认使用正式库 `var/companion.sqlite3` 和 `MODEL_PROVIDER=exp029`。仅使用本地模拟回复时执行 `MODEL_PROVIDER=mock ./scripts/start.sh -d`；修改网页端口可执行 `PORT=8001 ./scripts/start.sh -d`。
-- 如果模型服务已经在 `18791` 端口运行，启动脚本会直接复用；重复启动网页前请先执行 `./scripts/stop.sh`。
+- 默认使用正式库 `var/companion.sqlite3` 和 `MODEL_PROVIDER=exp029`。仅使用本地模拟回复时执行 `MODEL_PROVIDER=mock ./scripts/start.sh -d`；修改网页端口可执行 `PORT=8001 ./scripts/start.sh -d`；如果只想让本机访问，执行 `HOST=127.0.0.1 ./scripts/start.sh -d`。
+- 如果模型服务已经在 `18791` 端口运行，启动脚本会直接复用；重复启动网页前请先执行 `./scripts/stop.sh`。`stop.sh` 也会清理工作目录在本项目下、但之前手动启动而没有 PID 文件的网页/模型进程。
+
+## 断网演示怎么用（本机和另一台电脑）
+
+演示当天没有外网也能运行：模型权重、网页资源和数据库都在本机，页面不加载外部 CDN，也不需要登录。但远程 IDE 的端口转发、在线预览链接和在线助手在断网后会失效，所以现场请直接使用下面的地址。
+
+### 演示前准备（还没断网时）
+
+1. 在运行服务的电脑上先停止旧进程，再启动并预热一次：
+
+```bash
+cd /mnt/storage/companion_web
+./scripts/stop.sh
+./scripts/start.sh -d
+```
+
+启动脚本会等模型和网页都就绪后再返回，并打印类似下面的地址（IP 以实际输出为准）：
+
+```
+服务已启动：
+  本机浏览器打开： http://127.0.0.1:8000
+  同一局域网的其他电脑打开： http://10.244.253.195:8000
+```
+
+2. 在这台电脑浏览器打开 `http://127.0.0.1:8000`，进入「演示记忆账号」发一条消息，确认能正常回复并完成模型预热。之后可以直接断网，已启动的服务会继续运行，刷新页面也不需要外网。
+3. 如果准备用另一台电脑演示：让两台设备连接同一个 Wi-Fi、局域网或手机热点，在另一台电脑浏览器打开启动输出中的局域网地址（例如 `http://10.244.253.195:8000`），提前确认能打开页面。另一台电脑如果开了代理/VPN，请先关闭，避免局域网地址被代理拦截。
+4. 提前在服务机上放行 `8000` 端口（见下方“防火墙放行”）。
+
+### 断网当天怎么用
+
+- **服务已提前启动**：不要执行 `stop.sh` 或重启，直接在演示电脑浏览器输入上面的地址即可。
+- **当天才启动**（断网也能启动，但模型首次加载需要等待一段时间）：
+
+```bash
+cd /mnt/storage/companion_web
+./scripts/start.sh -d
+```
+
+- 停止服务：`./scripts/stop.sh`。
+
+| 演示方式 | 浏览器打开 | 说明 |
+| --- | --- | --- |
+| 用运行服务的这台电脑演示 | `http://127.0.0.1:8000` | 最稳妥，不依赖网络和防火墙，建议作为保底方案。 |
+| 用另一台电脑或笔记本演示 | `http://<服务机局域网IP>:8000` | 两台设备必须在同一局域网或手机热点；服务机必须监听 `0.0.0.0:8000` 且防火墙放行 `8000`。 |
+
+注意：
+
+- `127.0.0.1` 只代表浏览器所在的那台电脑。在另一台电脑输入 `127.0.0.1:8000` 会去访问它自己，必然打不开；必须填服务机的局域网 IP。
+- 换 Wi-Fi 或热点后 IP 可能变化。以启动脚本输出为准，也可以在服务机上执行 `hostname -I` 查看。
+- 只开放网页端口 `8000`，不要对外开放模型端口 `18791`。模型始终在服务机上运行，另一台电脑只访问网页。
+- 另一台没有 GPU 和模型权重的电脑不能自己运行 `start.sh` 提供模型服务，直接访问服务机即可。
+- 如果启动时提示网页服务已在运行，先执行 `./scripts/stop.sh`，再执行 `./scripts/start.sh -d` 重新启动，确保监听地址是 `0.0.0.0:8000`。
+- 后台模式使用独立会话启动，关闭 SSH 或终端窗口后服务仍会继续运行；现场演示时不要误关服务机电源或休眠。
+
+### 防火墙放行（提前在服务机上执行一次）
+
+Ubuntu / Debian：
+
+```bash
+sudo ufw status
+sudo ufw allow 8000/tcp
+```
+
+CentOS / RHEL：
+
+```bash
+sudo firewall-cmd --permanent --add-port=8000/tcp
+sudo firewall-cmd --reload
+```
+
+如果服务器在云平台或有安全组，还需放行同一局域网/热点网段访问 `8000/tcp` 的入站规则。服务机本机访问 `127.0.0.1:8000` 不受防火墙影响。
+
+### 网页打不开时的排查顺序
+
+1. 在服务机上确认网页和模型都健康：
+
+```bash
+curl -fsS http://127.0.0.1:8000/api/health
+curl -fsS http://127.0.0.1:18791/v1/models
+```
+
+2. 确认网页监听的是 `0.0.0.0:8000`，而不是 `127.0.0.1:8000`：
+
+```bash
+ss -ltnp | grep -E ':(8000|18791)\b'
+```
+
+如果显示 `127.0.0.1:8000`，执行 `./scripts/stop.sh && ./scripts/start.sh -d` 重新启动。
+
+3. 确认地址和设备匹配：服务机本机用 `127.0.0.1`，另一台电脑用服务机局域网 IP。再看一眼 `hostname -I` 是否因为换了网络导致 IP 改变。
+4. 在另一台电脑上执行 `ping <服务机IP>`。如果现场 Wi-Fi 开启“客户端隔离”导致设备之间无法互访，改用手机热点连接两台设备、网线直连，或直接用服务机本机浏览器演示。
+5. 如果之前手动启动过多个网页进程（例如同时有 8000 和 8001），先执行 `./scripts/stop.sh` 清理本项目的残留进程，再执行 `./scripts/start.sh -d`，只保留一个网页服务进程访问正式库。
+6. 页面能打开但回复慢或报错：确认上面两条 `curl` 都返回成功；模型刚启动时需要预热，演示前先发一条消息测试。
 
 ## 首次安装依赖（一般不需要）
 
@@ -34,7 +126,7 @@ python3.12 -m venv .venv
 
 如果提示找不到 `python3.12`，第一行可以改为 `/opt/conda/envs/conda_env/bin/python -m venv .venv`，第二行照常执行。
 
-安装命令会一次装齐启动网页和运行本项目测试所需的包。从旧版升级时，在现有虚拟环境重新执行第二行，以安装计算记忆预算用的分词器。也可以不使用脚本，手动执行 `.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000` 启动网页服务；需要停止时按 `Ctrl+C`。
+安装命令会一次装齐启动网页和运行本项目测试所需的包。从旧版升级时，在现有虚拟环境重新执行第二行，以安装计算记忆预算用的分词器。也可以不使用脚本，手动执行 `.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000` 启动网页服务；需要停止时按 `Ctrl+C`。手动启动默认只监听本机，需要其他电脑访问时把 `--host 127.0.0.1` 改为 `--host 0.0.0.0`，并确保模型服务已经在 `127.0.0.1:18791` 运行。
 
 ## 当前的聊天回复从哪来
 
@@ -122,7 +214,7 @@ DATABASE_PATH=var/companion.sqlite3 .venv/bin/python -m uvicorn app.main:app --h
 
 ## 答辩演示
 
-打开正式网页 [小伴](http://127.0.0.1:8000)，右上角选择「演示记忆账号」。从左侧历史会话进入三个场景，每段各有八轮。对话由团队写用户输入，助手回复由本地 EXP-029 逐轮生成。现场可以从任一段末尾继续问。
+打开正式网页 [小伴](http://127.0.0.1:8000)，右上角选择「演示记忆账号」。用另一台电脑演示时，把地址换成启动输出里的 `http://<服务机局域网IP>:8000`；断网时的准备和排查见上文“断网演示怎么用”。从左侧历史会话进入三个场景，每段各有八轮。对话由团队写用户输入，助手回复由本地 EXP-029 逐轮生成。现场可以从任一段末尾继续问。
 
 | 场景 | 现场接着说 | 给评委看什么 |
 | --- | --- | --- |
@@ -289,7 +381,7 @@ main.py（组装入口、账号 RuntimeManager）
 | 安全护栏 | `SafetyGuard` (Protocol) | `Safety` | `safety_factory` | `decide(text, recent, snapshot) → SafetyDecision`；`check_output(reply, recent) → OutputCheck`；`reply(kind) → str` |
 | 人设 | `PersonaLoader` | `load_persona()` | `persona_loader` | `() → PersonaSpec` |
 | 策略路由 | `StrategyRouter` (Protocol) | `route_strategy()` | `strategy_router` | `(choice, text, memories, recent_messages) → StrategyDecision` |
-| 记忆服务 | `MemoryBackend` (Protocol) | `MemoryService` | `memory_factory` | `recall_memories(session_id, text, recent_messages, consumer="chat") → list[dict]`；`answer_memory_query(text) → str \| None` |
+| 记忆服务 | `MemoryBackend` (Protocol) | `MemoryService` | `memory_factory` | `recall_memories(session_id, text, recent_messages, consumer="chat") → list[dict]` |
 | 模型提供方 | `ModelProvider` (Protocol) | `Exp029Provider` / `MockProvider` | `provider` | `generate(ModelRequest) → ModelResult`；EXP-029 支持 `segment_capable` 与流式协议解析 |
 | 提示词与上下文 | Callable / `ContextAssembler` | `build_exp029_messages` | `Exp029Provider.prompt_builder` | 组装人设、策略、记忆、摘要、召回与历史 |
 

@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 
 from app.api import MAX_USER_TEXT_CHARS
 from app.config import Settings
+from dataclasses import replace
 from app.contracts import ModelFailure, ModelRequest
 from app.main import create_app
 from app.persona import load_persona
@@ -166,7 +167,7 @@ class ContextBudgetTests(TestCase):
     def test_budget_drops_only_summary_fully_covered_by_its_retained_source(self):
         fact = "周末整理书桌"
         entries = (
-            {"kind": "progress", "topic": "书桌", "text": fact, "source_seq": 3, "source_turn_id": "recent"},
+            {"kind": "progress", "topic": "书桌", "text": fact, "source_seq": 3},
             {"kind": "progress", "topic": "无来源匹配", "text": fact, "source_seq": 3, "source_turn_id": "other"},
             {"kind": "progress", "topic": "书桌", "text": fact + "并更换桌灯", "source_seq": 3},
             {"kind": "progress", "topic": "书桌", "text": fact, "source_seq": 2},
@@ -195,6 +196,100 @@ class ContextBudgetTests(TestCase):
         self.assertIn("替朋友安排", prompt)
         self.assertIn("无来源匹配", prompt)
         self.assertIn("B204", prompt)
+
+    def test_summary_overlap_follows_budget_trimmed_history(self):
+        messages = []
+        history_turns = []
+        for index in range(1, 5):
+            messages.extend([
+                {"role": "user", "text": f"第{index}轮原始对话" + "甲" * 180},
+                {"role": "assistant", "text": f"第{index}轮回复" + "乙" * 120},
+            ])
+            history_turns.append({"turn_id": f"turn-{index}", "seq": index})
+        entries = (
+            {"kind": "progress", "topic": "早期", "text": "早期摘要标记SECRET_EARLY",
+             "source_turn_id": "turn-0", "source_seq": 0},
+            {"kind": "progress", "topic": "第一轮", "text": "第一轮摘要标记TRIM_ME",
+             "source_turn_id": "turn-1", "source_seq": 1},
+            {"kind": "progress", "topic": "第二轮", "text": "第二轮摘要标记HIDE_2",
+             "source_turn_id": "turn-2", "source_seq": 2},
+            {"kind": "progress", "topic": "第四轮", "text": "第四轮摘要标记HIDE_4",
+             "source_turn_id": "turn-4", "source_seq": 4},
+            {"kind": "overview", "topic": "会话摘要", "text": "总览标记OVERVIEW_KEEP",
+             "source_turn_id": "", "source_seq": 4},
+        )
+        request = ModelRequest(
+            load_persona(), "listen", messages, "现在怎么办？", [], "先倾听。",
+            history_turns=tuple(history_turns), conversation_summary=entries,
+        )
+        first_limit = {}
+
+        def count(messages):
+            count = self.tokens(messages)
+            first_limit.setdefault("limit", count + 400)
+            return count, first_limit["limit"]
+
+        with (
+            patch.object(self.provider, "count_prompt_tokens", side_effect=count),
+            patch("app.context.assembler.choose_removal", return_value=("pair", 0)),
+        ):
+            self.assertEqual(self.provider.generate(request).reply_text, "我在听。")
+        sent = self.completions[-1]["messages"]
+        system = sent[0]["content"]
+        history = sent[-1]["content"]
+        self.assertIn("SECRET_EARLY", system)
+        self.assertIn("OVERVIEW_KEEP", system)
+        self.assertIn("TRIM_ME", system)
+        self.assertNotIn("HIDE_2", system)
+        self.assertNotIn("HIDE_4", system)
+        self.assertNotIn("第1轮原始对话", history)
+        self.assertIn("第2轮原始对话", history)
+        self.assertIn("第4轮原始对话", history)
+
+    def test_recalled_window_restores_summary_for_newly_trimmed_turn(self):
+        history_turns = tuple(
+            {"turn_id": f"turn-{index}", "seq": index} for index in range(2, 5)
+        )
+        pairs = []
+        for index in range(2, 5):
+            pairs.extend([
+                {"role": "user", "text": f"第{index}轮原始对话"},
+                {"role": "assistant", "text": f"第{index}轮回复"},
+            ])
+        summary = (
+            {"kind": "progress", "topic": "第一轮", "text": "第一轮摘要标记PREV",
+             "source_turn_id": "turn-1", "source_seq": 1},
+            {"kind": "progress", "topic": "第二轮", "text": "第二轮摘要标记RESTORED",
+             "source_turn_id": "turn-2", "source_seq": 2},
+            {"kind": "progress", "topic": "第三轮", "text": "第三轮摘要标记HIDDEN",
+             "source_turn_id": "turn-3", "source_seq": 3},
+        )
+        request = ModelRequest(
+            load_persona(), "listen", pairs, "现在怎么办？", [], "",
+            history_turns=history_turns, conversation_summary=summary,
+            recall_for_history=lambda window: replace(
+                window, conversation_recall=({"seq": 1, "user_text": "早期原话"},),
+            ),
+        )
+        rendered = self.tokens(build_exp029_messages(request))
+
+        def count(messages):
+            tokens = self.tokens(messages)
+            if "第2轮原始对话" in str(messages):
+                return rendered + 412, rendered + 512
+            return rendered + 0, rendered + 512
+
+        with patch.object(self.provider, "count_prompt_tokens", side_effect=count):
+            result, _ = self.provider.context_assembler.fit_recalled_window(
+                request, None, summary,
+            )
+        self.assertIsNotNone(result)
+        fitted = result[0]
+        texts = [entry["text"] for entry in fitted.conversation_summary]
+        self.assertIn("第一轮摘要标记PREV", texts)
+        self.assertIn("第二轮摘要标记RESTORED", texts)
+        self.assertNotIn("第三轮摘要标记HIDDEN", texts)
+        self.assertEqual([turn["seq"] for turn in fitted.history_turns], [3, 4])
 
     def test_reserves_output_at_the_exact_boundary(self):
         def build(request):

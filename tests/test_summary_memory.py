@@ -17,6 +17,7 @@ from app.storage import Storage
 from app.context.summary import (
     SummaryService, SummaryStore, _consolidate, parse_entries, parse_summary, summary_lines,
 )
+from app.context.assembler import omit_summary_visible_sources
 
 
 class FakeCompleteProvider:
@@ -252,6 +253,22 @@ class SummaryMemoryTests(TestCase):
         lines = summary_lines(record.entries)
         self.assertEqual(len(lines), 1)
         self.assertIn("青鸟计划", lines[0])
+
+    def test_summary_overlap_only_drops_entries_with_visible_source_turn(self):
+        entries = (
+            {"kind": "progress", "topic": "可见", "text": "可见摘要",
+             "source_turn_id": "t2", "source_seq": 2},
+            {"kind": "progress", "topic": "旧条目", "text": "旧摘要",
+             "source_turn_id": "t1", "source_seq": 1},
+            {"kind": "progress", "topic": "编号不符", "text": "编号不符摘要",
+             "source_turn_id": "t2", "source_seq": 9},
+            {"kind": "overview", "topic": "会话摘要", "text": "总览摘要",
+             "source_turn_id": "t2", "source_seq": 2},
+            {"kind": "progress", "topic": "无来源", "text": "无来源摘要"},
+        )
+        kept = omit_summary_visible_sources(entries, ({"turn_id": "t2", "seq": 2},))
+        texts = [entry["text"] for entry in kept]
+        self.assertEqual(texts, ["旧摘要", "编号不符摘要", "总览摘要", "无来源摘要"])
 
     def test_summary_store_rejects_stale_version(self):
         session, _ = make_turns(self.storage, ["你好。"])

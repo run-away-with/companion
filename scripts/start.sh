@@ -8,7 +8,7 @@ PYTHON="${PYTHON:-$ROOT/.venv/bin/python}"
 VLLM_BIN="${VLLM_BIN:-/opt/conda/envs/conda_env/bin/vllm}"
 MODEL_PATH="${MODEL_PATH:-/mnt/storage/models/Qwen3-8B-mixed-os}"
 
-HOST="${HOST:-127.0.0.1}"
+HOST="${HOST:-0.0.0.0}"
 PORT="${PORT:-8000}"
 MODEL_PROVIDER="${MODEL_PROVIDER:-exp029}"
 VLLM_HOST="${VLLM_HOST:-127.0.0.1}"
@@ -40,7 +40,7 @@ VLLM_LOG="$ROOT/var/logs/vllm.log"
 WEB_LOG="$ROOT/var/logs/web.log"
 VLLM_PID_FILE="$ROOT/var/run/vllm.pid"
 WEB_PID_FILE="$ROOT/var/run/web.pid"
-WEB_URL="http://${HOST}:${PORT}"
+WEB_HEALTH_URL="http://127.0.0.1:${PORT}"
 
 start_detached() {
     local logfile="$1" pidfile="$2"
@@ -78,6 +78,29 @@ wait_http() {
     return 1
 }
 
+print_web_urls() {
+    local label="$1"
+    echo "${label}："
+    echo "  本机浏览器打开： http://127.0.0.1:${PORT}"
+    if [[ "$HOST" == "0.0.0.0" || "$HOST" == "::" ]]; then
+        local ip found=0
+        for ip in $(hostname -I 2>/dev/null || true); do
+            if [[ "$ip" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ && "$ip" != 127.* ]]; then
+                echo "  同一局域网的其他电脑打开： http://${ip}:${PORT}"
+                found=1
+            fi
+        done
+        if [[ "$found" -eq 0 ]]; then
+            echo "  其他电脑请使用本机局域网 IP 加端口 ${PORT} 访问"
+        fi
+        echo "  提示：另一台电脑需与本机处于同一局域网或手机热点；打不开时请检查防火墙是否放行 ${PORT} 端口。"
+    elif [[ "$HOST" == "127.0.0.1" || "$HOST" == "localhost" ]]; then
+        echo "  当前仅监听本机（HOST=${HOST}），其他电脑无法访问。"
+    else
+        echo "  其他电脑打开： http://${HOST}:${PORT}"
+    fi
+}
+
 MODEL_PID=""
 WEB_PID=""
 STARTED_MODEL=0
@@ -100,8 +123,8 @@ stop_started_web() {
     rm -f "$WEB_PID_FILE"
 }
 
-if curl -fsS --max-time 2 "$WEB_URL/api/health" >/dev/null 2>&1; then
-    echo "网页服务已经在 $WEB_URL 运行。如需重启，请先执行 ./scripts/stop.sh" >&2
+if curl -fsS --max-time 2 "$WEB_HEALTH_URL/api/health" >/dev/null 2>&1; then
+    echo "网页服务已经在 http://127.0.0.1:${PORT} 运行。如需重启，请先执行 ./scripts/stop.sh" >&2
     exit 1
 fi
 
@@ -147,19 +170,20 @@ web_env=(
     "DATABASE_PATH=$DATABASE_PATH"
     "MODEL_TIMEOUT_SECONDS=$MODEL_TIMEOUT_SECONDS"
     "MEMORY_EXTRACTION_ENABLED=$MEMORY_EXTRACTION_ENABLED"
+    "ALLOWED_HOSTS=${ALLOWED_HOSTS:-*}"
 )
 
 if [[ "$BACKGROUND" -eq 1 ]]; then
     echo "后台启动网页服务（端口 ${PORT}）..."
     WEB_PID="$(start_detached "$WEB_LOG" "$WEB_PID_FILE" \
         "${web_env[@]}" "$PYTHON" -m uvicorn app.main:app --host "$HOST" --port "$PORT")"
-    if ! wait_http "$WEB_URL/api/health" "网页服务" 45 "$WEB_PID"; then
+    if ! wait_http "$WEB_HEALTH_URL/api/health" "网页服务" 45 "$WEB_PID"; then
         tail -n 30 "$WEB_LOG" >&2 || true
         stop_started_web
         stop_started_model
         exit 1
     fi
-    echo "服务已启动：$WEB_URL"
+    print_web_urls "服务已启动"
     echo "模型提供方：$MODEL_PROVIDER；正式库：$DATABASE_PATH"
     echo "日志：$VLLM_LOG ，$WEB_LOG"
 else
@@ -174,10 +198,10 @@ else
     "${web_env[@]}" "$PYTHON" -m uvicorn app.main:app --host "$HOST" --port "$PORT" &
     WEB_PID=$!
     echo "$WEB_PID" > "$WEB_PID_FILE"
-    if ! wait_http "$WEB_URL/api/health" "网页服务" 45 "$WEB_PID"; then
+    if ! wait_http "$WEB_HEALTH_URL/api/health" "网页服务" 45 "$WEB_PID"; then
         exit 1
     fi
-    echo "服务已启动：$WEB_URL（按 Ctrl+C 停止本次启动的服务）"
+    print_web_urls "服务已启动（按 Ctrl+C 停止本次启动的服务）"
     echo "模型提供方：$MODEL_PROVIDER；正式库：$DATABASE_PATH"
     wait "$WEB_PID"
 fi

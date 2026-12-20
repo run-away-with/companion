@@ -201,7 +201,7 @@ class Orchestrator:
             raise
         except Exception as error:
             logger.warning("Model failure turn_id=%s stage=provider category=%s elapsed_ms=%.1f",
-                           turn_id, type(error).__name__, (monotonic() - started) * 1000)
+                           turn_id, type(error).__name__, (monotonic() - started) * 1000, exc_info=True)
             raise AppError(502, "MODEL_UNAVAILABLE", UNAVAILABLE_REPLY) from None
         if (
             not isinstance(result, ModelResult)
@@ -232,7 +232,7 @@ class Orchestrator:
             raise
         except Exception:
             self.storage.finish_turn(turn["id"], error_code="INTERNAL_ERROR", execution_token=execution_token)
-            logger.error("Unable to complete turn id=%s", turn["id"])
+            logger.exception("Unable to complete turn id=%s", turn["id"])
             raise AppError(500, "INTERNAL_ERROR", "对话暂未完成，可以重试。") from None
         if self.memory_extraction is not None and response_hook is not None:
             try:
@@ -245,7 +245,7 @@ class Orchestrator:
             try:
                 self.summary_service.schedule(session_id)
             except Exception:
-                logger.warning("Summary scheduling unavailable turn_id=%s", turn["id"])
+                logger.warning("Summary scheduling unavailable turn_id=%s", turn["id"], exc_info=True)
         return completed
 
     def summary_context(self, session_id, history_turns):
@@ -255,7 +255,7 @@ class Orchestrator:
             oldest_seq = history_turns[0]["seq"] if history_turns else None
             return self.summary_service.context_entries(session_id, oldest_seq)
         except Exception:
-            logger.warning("Summary context unavailable session_id=%s", session_id)
+            logger.warning("Summary context unavailable session_id=%s", session_id, exc_info=True)
             return ()
 
     def recall_context(self, session_id, query, before_seq, summary_entries, corrections, service=None):
@@ -269,7 +269,7 @@ class Orchestrator:
                 recent_corrections=corrections,
             )
         except Exception:
-            logger.warning("Conversation recall unavailable session_id=%s", session_id)
+            logger.warning("Conversation recall unavailable session_id=%s", session_id, exc_info=True)
             return ()
 
     def conversation_context(self, session_id, request, *, turn_seq):

@@ -609,18 +609,19 @@ class ExtractionWorker:
             try:
                 self._execute(turn_id, mode, queued_at)
             except Exception as error:
-                logger.warning("memory_extraction_discarded turn_id=%s category=%s", turn_id, type(error).__name__)
+                logger.warning("memory_extraction_discarded turn_id=%s category=%s", turn_id, type(error).__name__,
+                               exc_info=True)
                 try:
                     self.storage.interrupt_turn_extraction(turn_id)
                 except Exception as storage_error:
                     logger.warning("memory_extraction_status_failed turn_id=%s category=%s",
-                                   turn_id, type(storage_error).__name__)
+                                   turn_id, type(storage_error).__name__, exc_info=True)
 
     def _interrupt_turn(self, turn_id):
         try:
             self.storage.interrupt_turn_extraction(turn_id)
         except Exception:
-            logger.warning("memory_extraction_status_failed turn_id=%s category=interrupt", turn_id)
+            logger.warning("memory_extraction_status_failed turn_id=%s category=interrupt", turn_id, exc_info=True)
 
     def _execute(self, turn_id, mode, queued_at):
         if monotonic() - queued_at >= QUEUE_SECONDS:
@@ -703,7 +704,7 @@ class ExtractionWorker:
             category = type(error).__name__
             self.storage.complete_memory_extraction(turn_id, type_id, None, error_category=category)
             logger.warning("memory_extraction_discarded turn_id=%s type_id=%s category=%s",
-                           turn_id, type_id, category)
+                           turn_id, type_id, category, exc_info=True)
             return
         finally:
             EXTRACTION_MEMORIES.reset(token)

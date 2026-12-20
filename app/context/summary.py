@@ -624,7 +624,7 @@ class SummaryWorker:
             try:
                 self.service.update_session(session_id)
             except Exception as error:
-                logger.warning("summary_discarded session_id=%s category=%s", session_id, type(error).__name__)
+                logger.warning("summary_discarded session_id=%s category=%s", session_id, type(error).__name__, exc_info=True)
             finally:
                 with self.condition:
                     self.pending.discard(session_id)

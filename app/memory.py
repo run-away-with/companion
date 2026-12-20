@@ -11,39 +11,6 @@ from app.memory_types.base import RecallContext, bigram_overlap
 from app.profile import interest_topics
 from app.storage import Storage
 
-MEMORY_QUERIES = {
-    "length": re.compile(
-        r"(?:你)?(?:还)?记(?:得|不记得)我(?:之前|以前)?(?:说过)?"
-        r"(?:希望你|想让你|让你)?(?:用)?(?:怎样|什么样|多长)的?篇幅(?:回复|回答|说话)?"
-        r"|我(?:的)?(?:长期|已保存的|已确认的)?(?:回复)?篇幅偏好(?:是|有)(?:什么|哪一种)"
-        r"|我(?:之前|以前)?有没有(?:保存|设置|确认)过?(?:回复)?篇幅偏好"
-    ),
-    "strategy": re.compile(
-        r"(?:你)?(?:还)?记(?:得|不记得)我(?:之前|以前)?(?:说过)?(?:希望你|想让你|让你)"
-        r"(?:怎么|怎样|如何)(?:陪我|陪伴我|跟我聊)"
-        r"|我(?:的)?(?:长期|已保存的|已确认的)?陪伴偏好(?:是|有)(?:什么|哪一种)"
-        r"|我(?:之前|以前)?有没有(?:保存|设置|确认)过?陪伴偏好"
-    ),
-}
-FACT_QUERIES = {
-    "nickname": re.compile(
-        r"(?:你)?(?:还)?记得我(?:想让你)?(?:叫什么|怎么称呼)"
-        r"|(?:你)?(?:还)?记得我(?:的)?名字"
-        r"|你(?:以后|平时|之前|一直)?(?:想|要|会)?叫我什么(?:名字)?"
-        r"|你(?:以后|平时|之前|一直)?(?:想|要|会)?怎么称呼我"
-        r"|我保存的称呼(?:是)?什么"
-    ),
-    "assistant_name": re.compile(
-        r"(?:你)?(?:还)?记得我(?:想)?叫你什么(?:名字)?|我叫你什么(?:名字)?"
-        r"|我保存的(?:助手称呼|对你的称呼)(?:是)?什么"
-    ),
-}
-FACT_QUERY_NAMES = {"nickname": "称呼", "assistant_name": "助手称呼"}
-SAVED_STRATEGY_NAMES = {
-    "listen": "先倾听，给你留出表达空间",
-    "reflect": "先陪你梳理感受",
-    "next_step": "一起讨论可行的下一步",
-}
 FOLLOW_UP = re.compile(
     r"^(?:那(?:个|件事)?呢|这个呢|它呢|(?:那个|这个|这件事|它)(?:该|要|有什么|怎么|可以|还能)"
     r"|刚才说的|接着说|继续说)"
@@ -69,7 +36,6 @@ class MemoryBackend(Protocol):
         self, session_id: str, user_text: str, recent_messages: list[dict[str, str]],
         *, consumer: str = "chat",
     ) -> list[dict]: ...
-    def answer_memory_query(self, text: str) -> str | None: ...
 
 
 class MemoryService:
@@ -152,50 +118,3 @@ class MemoryService:
             if len(result) >= 12:
                 break
         return [*(entry for entry, _ in boundaries), *result]
-
-    def answer_memory_query(self, text: str) -> str | None:
-        question = text.strip().rstrip("。?!？！.").strip()
-        variants = (question, question[:-1]) if question.endswith(("吗", "么", "呢")) else (question,)
-        rows = self.storage.active_recall_snapshot() if any(
-            any(pattern.fullmatch(variant) for variant in variants)
-            for pattern in (*MEMORY_QUERIES.values(), *FACT_QUERIES.values())
-        ) else []
-        if any(MEMORY_QUERIES["length"].fullmatch(variant) for variant in variants):
-            candidates = [
-                row for row in rows
-                if row["kind"] == "communication_style" and row["scope_key"] == "global"
-                and row["payload"].get("preference_value") in ("brief", "detailed")
-            ]
-            winner = max(candidates, key=lambda row: (row["confidence"], row["updated_at"]), default=None)
-            label = winner["payload"]["preference_value"] if winner else None
-            if label is None:
-                return "目前没有已确认的长期回复篇幅偏好。你可以告诉我这次想听简短一点，还是详细一点。"
-            preference = "简短" if label == "brief" else "详细"
-            return f"你已确认的长期偏好是回复{preference}一点。这一轮想换个篇幅也可以直接告诉我。"
-        if any(MEMORY_QUERIES["strategy"].fullmatch(variant) for variant in variants):
-            candidates = [
-                row for row in rows
-                if row["kind"] == "strategy_preference" and row["scope_key"] == "global"
-            ]
-            winner = max(candidates, key=lambda row: (row["confidence"], row["updated_at"]), default=None)
-            value = winner["payload"]["preference_value"] if winner else None
-            name = SAVED_STRATEGY_NAMES.get(value)
-            if name is None:
-                return "目前没有已确认的长期陪伴偏好。你可以告诉我这次希望我怎么陪你聊。"
-            return f"你已确认的长期偏好是{name}。这一轮想换个方式，也可以直接说。"
-        for kind, pattern in FACT_QUERIES.items():
-            if any(pattern.fullmatch(variant) for variant in variants):
-                name = FACT_QUERY_NAMES[kind]
-                candidates = [
-                    row for row in rows
-                    if row["kind"] == "personal_fact" and row["payload"].get("subtype") == kind
-                ]
-                winner = max(candidates, key=lambda row: (row["confidence"], row["updated_at"]), default=None)
-                if winner is None:
-                    if kind == "assistant_name":
-                        return "你还没有给我设置其他称呼。"
-                    return f"我没有查到已保存的{name}。"
-                if kind == "assistant_name":
-                    return f"你给我的称呼是「{winner['payload']['fact_value']}」。"
-                return f"你保存的{name}是「{winner['payload']['fact_value']}」。"
-        return None
