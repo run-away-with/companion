@@ -264,32 +264,12 @@ button:focus-visible, textarea:focus-visible {
 }
 .quiet-button:hover { background: var(--soft-green); }
 .brand-mark {
-  position: relative;
   display: block;
   flex: 0 0 auto;
-  width: 28px;
+  width: 32px;
   aspect-ratio: 1;
   border-radius: 34%;
-  background: #e4ebdc;
-}
-.brand-mark::before, .brand-mark::after {
-  position: absolute;
-  width: 38%;
-  height: 62%;
-  top: 19%;
-  left: 34%;
-  border-radius: 70% 45% 68% 55%;
-  transform: rotate(35deg);
-  background: #4c7155;
-  content: "";
-}
-.brand-mark::after {
-  top: 42%;
-  left: 21%;
-  width: 31%;
-  height: 34%;
-  transform: rotate(-40deg);
-  background: #9aaf83;
+  background: #f8eae6 url("/heartbeat-avatar-v2.png") center / 143% no-repeat;
 }
 
 .chat-body {
@@ -486,7 +466,7 @@ textarea:focus-visible { outline-offset: 0; }
   .user { max-width: 90%; }
   .thread { gap: 16px; }
   .message-row { gap: 7px; }
-  .assistant-row .brand-mark { width: 23px; }
+  .assistant-row .brand-mark { width: 28px; }
   .input-help { display: none; }
 }
 
