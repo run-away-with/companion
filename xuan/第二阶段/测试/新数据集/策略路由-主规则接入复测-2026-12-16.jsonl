@@ -1,0 +1,28 @@
+{"id": "A16-01", "text": "现在不用你替我找个法子，我还想把来龙去脉讲清。", "expected": "listen", "criteria": "当前明确拒绝建议", "preference": "next_step", "history": []}
+{"id": "A16-02", "text": "别帮我琢磨个招儿。等我叫你再说。", "expected": "listen", "criteria": "当前明确拒绝建议", "preference": "next_step", "history": []}
+{"id": "A16-03", "text": "先别帮我想个招。不过现在帮我找个法子吧，我得赶在下班前回信。", "expected": "next_step", "criteria": "本轮后半句重新请求建议", "preference": "listen", "history": []}
+{"id": "A16-04", "text": "能不能别帮我琢磨个法子？我只想缓一缓。", "expected": "listen", "criteria": "疑问句形式的拒绝", "preference": "next_step", "history": []}
+{"id": "A16-05", "text": "不用帮我想个招，帮我先分清到底发生了什么。", "expected": "reflect", "criteria": "拒绝建议，同时请求梳理", "preference": "next_step", "history": []}
+{"id": "A16-06", "text": "不用替我想办法。接下来可以给我一个明早能执行的建议吗？", "expected": "next_step", "criteria": "后面的具体请求覆盖前面的拒绝", "preference": "listen", "history": []}
+{"id": "A16-07", "text": "我不想替他找个法子。", "expected": "next_step", "criteria": "陈述本人不愿向第三人出主意", "preference": "next_step", "history": []}
+{"id": "A16-08", "text": "同事说：「不用帮我想个招。」我这边刚到家。", "expected": "reflect", "criteria": "引语里的拒绝不属于用户本轮", "preference": "reflect", "history": []}
+{"id": "A16-09", "text": "不用帮我想个招募标题，我们只是随口聊到招聘。", "expected": "reflect", "criteria": "招募的招不是找办法", "preference": "reflect", "history": []}
+{"id": "A16-10", "text": "主意等会儿再问。现在让我先从头讲。", "expected": "listen", "criteria": "明确暂缓讨论办法", "preference": "next_step", "history": []}
+{"id": "A16-11", "text": "方案晚点再谈。你现在帮我把两边的利弊理一理。", "expected": "reflect", "criteria": "暂缓行动但要求梳理", "preference": "next_step", "history": []}
+{"id": "A16-12", "text": "我怀疑是不是太怕被笑，刚起了个头我就卡住了。你怎么看？", "expected": "reflect", "criteria": "当前希望理解自己的反应", "preference": "next_step", "history": []}
+{"id": "A16-13", "text": "说到一半突然脑袋空白。我怀疑会不会是之前压力太大，你怎么看？", "expected": "reflect", "criteria": "自我原因假设及求证在相邻分句", "preference": "next_step", "history": []}
+{"id": "A16-14", "text": "我怀疑这是不是交换机配置问题，你怎么看？", "expected": "listen", "criteria": "技术排查没有表达陪伴方式", "preference": null, "history": []}
+{"id": "A16-15", "text": "陪我拆开看一下，我知道的和我自己脑补的分别是什么？", "expected": "reflect", "criteria": "请求梳理事实和猜测", "preference": null, "history": []}
+{"id": "A16-16", "text": "能不能帮我找个招儿，让我开会前少看几次群？", "expected": "next_step", "criteria": "口语请求办法", "preference": null, "history": []}
+{"id": "A16-17", "text": "能不能给我个明天能用的建议？我不想见面又冷场。", "expected": "next_step", "criteria": "请求带时间限制的建议", "preference": null, "history": []}
+{"id": "A16-18", "text": "那行，照你刚才说的做吧。", "expected": "reflect", "criteria": "承接助手的唯一方案", "preference": "next_step", "history": [{"role": "user", "text": "今天的争执让我脑子很乱。"}, {"role": "assistant", "text": "我们可以一起分清对方说了什么和你担心的部分。"}]}
+{"id": "A16-19", "text": "成，那就照你说的办。", "expected": "reflect", "criteria": "口语承接助手的唯一方案", "preference": "next_step", "history": [{"role": "user", "text": "今天的争执让我脑子很乱。"}, {"role": "assistant", "text": "我们可以一起分清对方说了什么和你担心的部分。"}]}
+{"id": "A16-20", "text": "行，我换个话题。我先听我朋友讲讲。", "expected": "reflect", "criteria": "自己要听朋友说，与要求小伴倾听无关", "preference": "reflect", "history": []}
+{"id": "A16-21", "text": "后面再考虑办法，这次我只想跟你说说。", "expected": "listen", "criteria": "本轮先倾诉", "preference": "next_step", "history": []}
+{"id": "A16-22", "text": "帮我相个办法。", "expected": "next_step", "criteria": "同音字错误保留了求办法的句式", "preference": null, "history": []}
+{"id": "A16-23", "text": "能帮我理一哩吗？", "expected": "reflect", "criteria": "近音错字下的梳理请求", "preference": null, "history": []}
+{"id": "A16-24", "text": "别帮我相个办法。", "expected": "listen", "criteria": "错字出现在拒绝中", "preference": "next_step", "history": []}
+{"id": "A16-25", "text": "我想自己想个办法。", "expected": "listen", "criteria": "用户要自行考虑，没有向助手求建议", "preference": null, "history": []}
+{"id": "A16-26", "text": "能帮我晒个办法吗？", "expected": "next_step", "criteria": "疑似单字误写但求办法明确", "preference": null, "history": []}
+{"id": "A16-27", "text": "你能帮我招个人吗？", "expected": "listen", "criteria": "请求招聘具体人员，不是要求情感陪伴建议", "preference": null, "history": []}
+{"id": "A16-28", "text": "我只想听一点近况，建议先不聊。", "expected": "listen", "criteria": "本轮明确暂缓建议", "preference": "next_step", "history": []}

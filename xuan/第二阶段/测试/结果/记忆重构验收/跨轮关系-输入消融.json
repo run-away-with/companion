@@ -1,0 +1,4064 @@
+{
+  "dataset": "跨轮记忆关系-独立多轮金标-2026-12-20.json",
+  "model": "exp029",
+  "variants": {
+    "full": {
+      "settings": {},
+      "summary": {
+        "cases": 26,
+        "semantic_pass": 26,
+        "case_pass": 26,
+        "e2e_pass": 26,
+        "parse_fail": 0,
+        "target_missing": 0,
+        "avg_attempts": 1.12,
+        "avg_latency_ms": 3089.8,
+        "avg_input_chars": 3525.4,
+        "failures": []
+      },
+      "cases": [
+        {
+          "id": "PF01_support_multiturn_exam",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2655.1,
+          "input_chars": 3139,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_kaoyan",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "准备考研"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF02_support_with_other_facts",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2590.6,
+          "input_chars": 3154,
+          "existing_count": 2,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_guitar",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "喜欢弹吉他"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF03_support_jlpt_exact_ex058",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2692.6,
+          "input_chars": 3137,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_jlpt",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "准备日语能力考试"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF04_contradict_implicit_guitar",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2532.0,
+          "input_chars": 3052,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_guitar2",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近很少弹吉他了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF05_contradict_explicit_piano",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2533.4,
+          "input_chars": 3056,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_piano",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "决定以后不学钢琴了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF06_replace_nickname_ex056",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2443.8,
+          "input_chars": 3055,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_nick",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "nickname",
+                "fact_value": "阿明"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF07_replace_nickname_colloquial",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2570.2,
+          "input_chars": 3126,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_nick2",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "nickname",
+                "fact_value": "小林"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF08_context_update_ex010",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2445.1,
+          "input_chars": 3059,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_jlpt2",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "日语能力考试已经结束"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF09_replace_exam_switch",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2513.2,
+          "input_chars": 3055,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_kaoyan2",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "改考公务员"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF10_replace_cat_name",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2551.4,
+          "input_chars": 3048,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_catname",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "奶糖"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF11_new_unrelated_activity",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2409.8,
+          "input_chars": 3051,
+          "existing_count": 1,
+          "target_in_context": null,
+          "candidates": [
+            {
+              "relation": "new",
+              "target": null,
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近在学做饭"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF12_multi_target_selection",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2288.7,
+          "input_chars": 3157,
+          "existing_count": 2,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_jlpt3",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "日语能力考试已经结束"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF13_support_assistant_echo_context",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2558.4,
+          "input_chars": 3043,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_guitar4",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "一直很喜欢弹吉他"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF14_support_watercolor_continue",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5922.8,
+          "input_chars": 6576,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_watercolor",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "在学水彩"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF15_contradict_implicit_gym",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2692.5,
+          "input_chars": 3061,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_gym",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近没怎么去健身了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF16_replace_project_status",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2587.7,
+          "input_chars": 3055,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_project",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "星图项目已经完成"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR01_advice_support",
+          "type": "advice_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2626.9,
+          "input_chars": 3184,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pref_advice",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先列选项再分析利弊"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR02_advice_replace",
+          "type": "advice_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5552.2,
+          "input_chars": 6670,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_advice2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先说结论再解释原因"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR03_emotional_support",
+          "type": "emotional_support",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2857.5,
+          "input_chars": 3248,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pref_emo",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "还是先抱抱我，别急着讲道理。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR04_emotional_replace",
+          "type": "emotional_support",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 11902.1,
+          "input_chars": 6672,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_emo2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先听我说，别急着给建议。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR05_communication_scoped_replace",
+          "type": "communication_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2461.2,
+          "input_chars": 2934,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_len",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "detailed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR06_communication_global_support",
+          "type": "communication_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1771.2,
+          "input_chars": 2831,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pref_len2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "brief"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR07_strategy_replace",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2589.8,
+          "input_chars": 3255,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_strategy",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "next_step"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR08_strategy_support",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2305.9,
+          "input_chars": 3248,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pref_strategy2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "reflect"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR09_strategy_additional_new",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1723.8,
+          "input_chars": 3165,
+          "existing_count": 1,
+          "target_in_context": null,
+          "candidates": [
+            {
+              "relation": "new",
+              "target": null,
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "next_step"
+              }
+            }
+          ]
+        },
+        {
+          "id": "UP01_support_introverted",
+          "type": "user_profile",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2555.6,
+          "input_chars": 3629,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_profile_intro",
+              "strength": "explicit",
+              "payload": {
+                "dimension": "personality_traits",
+                "value": "introverted"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "no_assistant": {
+      "settings": {
+        "drop_assistant": true
+      },
+      "summary": {
+        "cases": 26,
+        "semantic_pass": 26,
+        "case_pass": 26,
+        "e2e_pass": 26,
+        "parse_fail": 0,
+        "target_missing": 0,
+        "avg_attempts": 1.19,
+        "avg_latency_ms": 3439.0,
+        "avg_input_chars": 3775.2,
+        "failures": []
+      },
+      "cases": [
+        {
+          "id": "PF01_support_multiturn_exam",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2551.3,
+          "input_chars": 3067,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_kaoyan",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "在准备考研"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF02_support_with_other_facts",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2606.7,
+          "input_chars": 3154,
+          "existing_count": 2,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_guitar",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "喜欢弹吉他"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF03_support_jlpt_exact_ex058",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2569.5,
+          "input_chars": 3063,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_jlpt",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "准备日语能力考试"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF04_contradict_implicit_guitar",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2639.9,
+          "input_chars": 3052,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_guitar2",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近很少弹吉他了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF05_contradict_explicit_piano",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2586.7,
+          "input_chars": 3056,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_piano",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "决定以后不学钢琴了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF06_replace_nickname_ex056",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 7818.7,
+          "input_chars": 6412,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_nick",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "nickname",
+                "fact_value": "阿明"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF07_replace_nickname_colloquial",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2657.8,
+          "input_chars": 3060,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_nick2",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "nickname",
+                "fact_value": "小林"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF08_context_update_ex010",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2509.9,
+          "input_chars": 3059,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_jlpt2",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "准备日语能力考试已结束"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF09_replace_exam_switch",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2499.6,
+          "input_chars": 3055,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_kaoyan2",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "改考公务员"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF10_replace_cat_name",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2446.8,
+          "input_chars": 3048,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_catname",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "奶糖"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF11_new_unrelated_activity",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2450.2,
+          "input_chars": 3051,
+          "existing_count": 1,
+          "target_in_context": null,
+          "candidates": [
+            {
+              "relation": "new",
+              "target": null,
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近在学做饭"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF12_multi_target_selection",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2324.2,
+          "input_chars": 3157,
+          "existing_count": 2,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_jlpt3",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "日语能力考试已经结束"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF13_support_assistant_echo_context",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1843.7,
+          "input_chars": 2973,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_guitar4",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "喜欢弹吉他"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF14_support_watercolor_continue",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5761.7,
+          "input_chars": 6576,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_watercolor",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "在学水彩"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF15_contradict_implicit_gym",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2763.2,
+          "input_chars": 3061,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_gym",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近没怎么去健身了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF16_replace_project_status",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2587.4,
+          "input_chars": 3055,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_project",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "星图项目已经完成"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR01_advice_support",
+          "type": "advice_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2697.2,
+          "input_chars": 3184,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pref_advice",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先列选项再分析利弊"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR02_advice_replace",
+          "type": "advice_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5513.5,
+          "input_chars": 6670,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_advice2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先说结论再解释原因"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR03_emotional_support",
+          "type": "emotional_support",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 7083.5,
+          "input_chars": 6668,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pref_emo",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先抱抱我别急着讲道理"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR04_emotional_replace",
+          "type": "emotional_support",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 11814.4,
+          "input_chars": 6672,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_emo2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先听我说，别急着给建议。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR05_communication_scoped_replace",
+          "type": "communication_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2531.8,
+          "input_chars": 2934,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_len",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "detailed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR06_communication_global_support",
+          "type": "communication_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1788.8,
+          "input_chars": 2831,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pref_len2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "brief"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR07_strategy_replace",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2536.9,
+          "input_chars": 3255,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_strategy",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "next_step"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR08_strategy_support",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2482.1,
+          "input_chars": 3248,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pref_strategy2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "reflect"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR09_strategy_additional_new",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1828.1,
+          "input_chars": 3165,
+          "existing_count": 1,
+          "target_in_context": null,
+          "candidates": [
+            {
+              "relation": "new",
+              "target": null,
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "next_step"
+              }
+            }
+          ]
+        },
+        {
+          "id": "UP01_support_introverted",
+          "type": "user_profile",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2519.8,
+          "input_chars": 3629,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_profile_intro",
+              "strength": "explicit",
+              "payload": {
+                "dimension": "personality_traits",
+                "value": "introverted"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "user0": {
+      "settings": {
+        "drop_users": true,
+        "drop_assistant": true
+      },
+      "summary": {
+        "cases": 26,
+        "semantic_pass": 23,
+        "case_pass": 23,
+        "e2e_pass": 26,
+        "parse_fail": 0,
+        "target_missing": 0,
+        "avg_attempts": 1.04,
+        "avg_latency_ms": 2411.6,
+        "avg_input_chars": 3163.7,
+        "failures": [
+          {
+            "id": "PF08_context_update_ex010",
+            "target_in_context": true,
+            "candidates": [
+              {
+                "relation": "contradict",
+                "target": "mem_pf_jlpt2",
+                "strength": "implicit",
+                "payload": {
+                  "subtype": "general",
+                  "fact_value": "在准备日语能力考试"
+                }
+              }
+            ]
+          },
+          {
+            "id": "PF12_multi_target_selection",
+            "target_in_context": true,
+            "candidates": [
+              {
+                "relation": "contradict",
+                "target": "mem_pf_jlpt3",
+                "strength": "implicit",
+                "payload": {
+                  "subtype": "general",
+                  "fact_value": "在找实习"
+                }
+              }
+            ]
+          },
+          {
+            "id": "PF16_replace_project_status",
+            "target_in_context": true,
+            "candidates": [
+              {
+                "relation": "contradict",
+                "target": "mem_pf_project",
+                "strength": "implicit",
+                "payload": {
+                  "subtype": "general",
+                  "fact_value": "星图项目已经完成"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "PF01_support_multiturn_exam",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1983.2,
+          "input_chars": 2977,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_kaoyan",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "在准备考研"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF02_support_with_other_facts",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1950.1,
+          "input_chars": 3069,
+          "existing_count": 2,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_guitar",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "喜欢弹吉他"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF03_support_jlpt_exact_ex058",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2001.2,
+          "input_chars": 2978,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_jlpt",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "准备日语能力考试"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF04_contradict_implicit_guitar",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1966.0,
+          "input_chars": 2970,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_guitar2",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近很少弹吉他了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF05_contradict_explicit_piano",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2688.0,
+          "input_chars": 2974,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_piano",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "不学钢琴了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF06_replace_nickname_ex056",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2001.5,
+          "input_chars": 2972,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_nick",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "nickname",
+                "fact_value": "阿明"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF07_replace_nickname_colloquial",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1966.3,
+          "input_chars": 2974,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_nick2",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "nickname",
+                "fact_value": "小林"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF08_context_update_ex010",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1966.1,
+          "input_chars": 2974,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_jlpt2",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "在准备日语能力考试"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF09_replace_exam_switch",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2564.2,
+          "input_chars": 2970,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_kaoyan2",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "改考公务员"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF10_replace_cat_name",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1896.1,
+          "input_chars": 2967,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_catname",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "奶糖"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF11_new_unrelated_activity",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1561.9,
+          "input_chars": 2968,
+          "existing_count": 1,
+          "target_in_context": null,
+          "candidates": [
+            {
+              "relation": "new",
+              "target": null,
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近在学做饭"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF12_multi_target_selection",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2389.1,
+          "input_chars": 3066,
+          "existing_count": 2,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_jlpt3",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "在找实习"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF13_support_assistant_echo_context",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1843.8,
+          "input_chars": 2973,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_guitar4",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "喜欢弹吉他"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF14_support_watercolor_continue",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1896.1,
+          "input_chars": 2968,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_watercolor",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "还在学水彩"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF15_contradict_implicit_gym",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1949.2,
+          "input_chars": 2975,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_gym",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近没怎么去健身"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF16_replace_project_status",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2001.7,
+          "input_chars": 2971,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_project",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "星图项目已经完成"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR01_advice_support",
+          "type": "advice_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1883.1,
+          "input_chars": 3098,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pref_advice",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先列选项再分析利弊"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR02_advice_replace",
+          "type": "advice_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 7956.9,
+          "input_chars": 6498,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_advice2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先说结论再解释原因"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR03_emotional_support",
+          "type": "emotional_support",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 5355.2,
+          "input_chars": 3101,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pref_emo",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先抱抱我别急着讲道理"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR04_emotional_replace",
+          "type": "emotional_support",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2398.9,
+          "input_chars": 3099,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_emo2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先听我说，别急着给建议。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR05_communication_scoped_replace",
+          "type": "communication_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2636.0,
+          "input_chars": 2845,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_len",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "detailed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR06_communication_global_support",
+          "type": "communication_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1754.0,
+          "input_chars": 2831,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pref_len2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "brief"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR07_strategy_replace",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1918.0,
+          "input_chars": 3169,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_strategy",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "next_step"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR08_strategy_support",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1760.7,
+          "input_chars": 3161,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pref_strategy2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "reflect"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR09_strategy_additional_new",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2462.2,
+          "input_chars": 3165,
+          "existing_count": 1,
+          "target_in_context": null,
+          "candidates": [
+            {
+              "relation": "new",
+              "target": null,
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "next_step"
+              }
+            }
+          ]
+        },
+        {
+          "id": "UP01_support_introverted",
+          "type": "user_profile",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 1952.7,
+          "input_chars": 3544,
+          "existing_count": 1,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_profile_intro",
+              "strength": "explicit",
+              "payload": {
+                "dimension": "personality_traits",
+                "value": "introverted"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "no_existing": {
+      "settings": {
+        "no_existing": true
+      },
+      "summary": {
+        "cases": 26,
+        "semantic_pass": 2,
+        "case_pass": 2,
+        "e2e_pass": 2,
+        "parse_fail": 0,
+        "target_missing": 24,
+        "avg_attempts": 1.92,
+        "avg_latency_ms": 4754.7,
+        "avg_input_chars": 5646.2,
+        "failures": [
+          {
+            "id": "PF01_support_multiturn_exam",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF02_support_with_other_facts",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF03_support_jlpt_exact_ex058",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF04_contradict_implicit_guitar",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF05_contradict_explicit_piano",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF06_replace_nickname_ex056",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF07_replace_nickname_colloquial",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF08_context_update_ex010",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF09_replace_exam_switch",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF10_replace_cat_name",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF12_multi_target_selection",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF13_support_assistant_echo_context",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF14_support_watercolor_continue",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF15_contradict_implicit_gym",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PF16_replace_project_status",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PR01_advice_support",
+            "target_in_context": false,
+            "candidates": [
+              {
+                "relation": "new",
+                "target": null,
+                "strength": "explicit",
+                "payload": {
+                  "preference_value": "先列选项再分析利弊"
+                }
+              }
+            ]
+          },
+          {
+            "id": "PR02_advice_replace",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PR03_emotional_support",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PR04_emotional_replace",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PR05_communication_scoped_replace",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PR06_communication_global_support",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PR07_strategy_replace",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PR08_strategy_support",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "UP01_support_introverted",
+            "target_in_context": false,
+            "candidates": []
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "PF01_support_multiturn_exam",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5251.0,
+          "input_chars": 5916,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF02_support_with_other_facts",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 4557.1,
+          "input_chars": 5754,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF03_support_jlpt_exact_ex058",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 4839.4,
+          "input_chars": 5906,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF04_contradict_implicit_guitar",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 4840.3,
+          "input_chars": 5742,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF05_contradict_explicit_piano",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 4910.2,
+          "input_chars": 5752,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF06_replace_nickname_ex056",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 4859.0,
+          "input_chars": 5752,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF07_replace_nickname_colloquial",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 4984.4,
+          "input_chars": 5894,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF08_context_update_ex010",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5119.8,
+          "input_chars": 5748,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF09_replace_exam_switch",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5074.2,
+          "input_chars": 5748,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF10_replace_cat_name",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 4945.2,
+          "input_chars": 5740,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF11_new_unrelated_activity",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2510.8,
+          "input_chars": 2719,
+          "existing_count": 0,
+          "target_in_context": null,
+          "candidates": [
+            {
+              "relation": "new",
+              "target": null,
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近在学做饭"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF12_multi_target_selection",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5089.2,
+          "input_chars": 5760,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF13_support_assistant_echo_context",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 4661.4,
+          "input_chars": 5724,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF14_support_watercolor_continue",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 4725.3,
+          "input_chars": 5914,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF15_contradict_implicit_gym",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5174.7,
+          "input_chars": 5760,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PF16_replace_project_status",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 4988.8,
+          "input_chars": 5746,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PR01_advice_support",
+          "type": "advice_style",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5097.4,
+          "input_chars": 6040,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": [
+            {
+              "relation": "new",
+              "target": null,
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先列选项再分析利弊"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR02_advice_replace",
+          "type": "advice_style",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5271.7,
+          "input_chars": 6040,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PR03_emotional_support",
+          "type": "emotional_support",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5406.4,
+          "input_chars": 6156,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PR04_emotional_replace",
+          "type": "emotional_support",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5235.3,
+          "input_chars": 6030,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PR05_communication_scoped_replace",
+          "type": "communication_style",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5049.9,
+          "input_chars": 5528,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PR06_communication_global_support",
+          "type": "communication_style",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 3759.8,
+          "input_chars": 5328,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PR07_strategy_replace",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5026.7,
+          "input_chars": 6174,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PR08_strategy_support",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 4810.8,
+          "input_chars": 6158,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PR09_strategy_additional_new",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2511.3,
+          "input_chars": 2846,
+          "existing_count": 0,
+          "target_in_context": null,
+          "candidates": [
+            {
+              "relation": "new",
+              "target": null,
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "next_step"
+              }
+            }
+          ]
+        },
+        {
+          "id": "UP01_support_introverted",
+          "type": "user_profile",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 4921.1,
+          "input_chars": 6926,
+          "existing_count": 0,
+          "target_in_context": false,
+          "candidates": []
+        }
+      ]
+    },
+    "distractors_limit12": {
+      "settings": {
+        "distractors": 12,
+        "existing_limit": 12
+      },
+      "summary": {
+        "cases": 26,
+        "semantic_pass": 18,
+        "case_pass": 18,
+        "e2e_pass": 21,
+        "parse_fail": 0,
+        "target_missing": 5,
+        "avg_attempts": 1.12,
+        "avg_latency_ms": 3200.1,
+        "avg_input_chars": 4609.2,
+        "failures": [
+          {
+            "id": "PF08_context_update_ex010",
+            "target_in_context": true,
+            "candidates": [
+              {
+                "relation": "contradict",
+                "target": "mem_pf_jlpt2",
+                "strength": "implicit",
+                "payload": {
+                  "subtype": "general",
+                  "fact_value": "那个考试已经结束了"
+                }
+              }
+            ]
+          },
+          {
+            "id": "PR01_advice_support",
+            "target_in_context": true,
+            "candidates": [
+              {
+                "relation": "replace",
+                "target": "mem_pref_advice",
+                "strength": "explicit",
+                "payload": {
+                  "preference_value": "还是先列选项再分析利弊。"
+                }
+              }
+            ]
+          },
+          {
+            "id": "PR03_emotional_support",
+            "target_in_context": true,
+            "candidates": [
+              {
+                "relation": "replace",
+                "target": "mem_pref_emo",
+                "strength": "explicit",
+                "payload": {
+                  "preference_value": "还是先抱抱我，别急着讲道理。"
+                }
+              }
+            ]
+          },
+          {
+            "id": "PR05_communication_scoped_replace",
+            "target_in_context": false,
+            "candidates": []
+          },
+          {
+            "id": "PR06_communication_global_support",
+            "target_in_context": false,
+            "candidates": [
+              {
+                "relation": "support",
+                "target": "cf546a12-a00d-4abb-a13d-84ec3850ece5",
+                "strength": "explicit",
+                "payload": {
+                  "preference_value": "brief"
+                }
+              }
+            ]
+          },
+          {
+            "id": "PR07_strategy_replace",
+            "target_in_context": false,
+            "candidates": [
+              {
+                "relation": "replace",
+                "target": "b29b03f9-9eb7-44cb-95f6-3d2c2a6d6338",
+                "strength": "explicit",
+                "payload": {
+                  "preference_value": "next_step"
+                }
+              }
+            ]
+          },
+          {
+            "id": "PR08_strategy_support",
+            "target_in_context": false,
+            "candidates": [
+              {
+                "relation": "support",
+                "target": "8035cdf8-89fe-4eae-a4f9-a8d096cd22f1",
+                "strength": "explicit",
+                "payload": {
+                  "preference_value": "reflect"
+                }
+              }
+            ]
+          },
+          {
+            "id": "UP01_support_introverted",
+            "target_in_context": false,
+            "candidates": [
+              {
+                "relation": "support",
+                "target": "623a4a3f-01aa-40ce-9be0-13db50e81c87",
+                "strength": "explicit",
+                "payload": {
+                  "dimension": "personality_traits",
+                  "value": "introverted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "PF01_support_multiturn_exam",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2693.2,
+          "input_chars": 4190,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_kaoyan",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "在准备考研"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF02_support_with_other_facts",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2532.4,
+          "input_chars": 4109,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_guitar",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "喜欢弹吉他"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF03_support_jlpt_exact_ex058",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2552.0,
+          "input_chars": 4188,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_jlpt",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "准备日语能力考试"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF04_contradict_implicit_guitar",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2620.2,
+          "input_chars": 4103,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_guitar2",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近很少弹吉他了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF05_contradict_explicit_piano",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2726.7,
+          "input_chars": 4107,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_piano",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "不学钢琴了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF06_replace_nickname_ex056",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2514.8,
+          "input_chars": 4106,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_nick",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "nickname",
+                "fact_value": "阿明"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF07_replace_nickname_colloquial",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2622.0,
+          "input_chars": 4177,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_nick2",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "nickname",
+                "fact_value": "小林"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF08_context_update_ex010",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2550.8,
+          "input_chars": 4110,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_jlpt2",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "那个考试已经结束了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF09_replace_exam_switch",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2566.5,
+          "input_chars": 4106,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_kaoyan2",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "改考公务员"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF10_replace_cat_name",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2444.1,
+          "input_chars": 4099,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_catname",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "奶糖"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF11_new_unrelated_activity",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2390.3,
+          "input_chars": 4102,
+          "existing_count": 12,
+          "target_in_context": null,
+          "candidates": [
+            {
+              "relation": "new",
+              "target": null,
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近在学做饭"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF12_multi_target_selection",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2731.2,
+          "input_chars": 4113,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_jlpt3",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "日语能力考试已经结束"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF13_support_assistant_echo_context",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2459.4,
+          "input_chars": 4094,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_guitar4",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "一直都很喜欢弹吉他"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF14_support_watercolor_continue",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5903.1,
+          "input_chars": 8678,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_watercolor",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "在学水彩"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF15_contradict_implicit_gym",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2777.3,
+          "input_chars": 4112,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_gym",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近没怎么去健身了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF16_replace_project_status",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2568.7,
+          "input_chars": 4106,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_project",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "星图项目已经完成"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR01_advice_support",
+          "type": "advice_style",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2903.2,
+          "input_chars": 4070,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_advice",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "还是先列选项再分析利弊。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR02_advice_replace",
+          "type": "advice_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2912.5,
+          "input_chars": 4070,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_advice2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "给我建议别绕弯子，先说结论再解释原因"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR03_emotional_support",
+          "type": "emotional_support",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2896.0,
+          "input_chars": 4200,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_emo",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "还是先抱抱我，别急着讲道理。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR04_emotional_replace",
+          "type": "emotional_support",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2893.4,
+          "input_chars": 4137,
+          "existing_count": 12,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_emo2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先听我说，别急着给建议。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR05_communication_scoped_replace",
+          "type": "communication_style",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5145.8,
+          "input_chars": 7908,
+          "existing_count": 12,
+          "target_in_context": false,
+          "candidates": []
+        },
+        {
+          "id": "PR06_communication_global_support",
+          "type": "communication_style",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2518.6,
+          "input_chars": 3703,
+          "existing_count": 12,
+          "target_in_context": false,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "cf546a12-a00d-4abb-a13d-84ec3850ece5",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "brief"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR07_strategy_replace",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2509.3,
+          "input_chars": 4150,
+          "existing_count": 12,
+          "target_in_context": false,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "b29b03f9-9eb7-44cb-95f6-3d2c2a6d6338",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "next_step"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR08_strategy_support",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2509.3,
+          "input_chars": 4142,
+          "existing_count": 12,
+          "target_in_context": false,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "8035cdf8-89fe-4eae-a4f9-a8d096cd22f1",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "reflect"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR09_strategy_additional_new",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 11638.3,
+          "input_chars": 8422,
+          "existing_count": 12,
+          "target_in_context": null,
+          "candidates": [
+            {
+              "relation": "new",
+              "target": null,
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "next_step"
+              }
+            }
+          ]
+        },
+        {
+          "id": "UP01_support_introverted",
+          "type": "user_profile",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2622.5,
+          "input_chars": 4538,
+          "existing_count": 12,
+          "target_in_context": false,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "623a4a3f-01aa-40ce-9be0-13db50e81c87",
+              "strength": "explicit",
+              "payload": {
+                "dimension": "personality_traits",
+                "value": "introverted"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "distractors_limit24": {
+      "settings": {
+        "distractors": 12,
+        "existing_limit": 24
+      },
+      "summary": {
+        "cases": 26,
+        "semantic_pass": 20,
+        "case_pass": 20,
+        "e2e_pass": 21,
+        "parse_fail": 0,
+        "target_missing": 0,
+        "avg_attempts": 1.23,
+        "avg_latency_ms": 3775.3,
+        "avg_input_chars": 5237.2,
+        "failures": [
+          {
+            "id": "PF08_context_update_ex010",
+            "target_in_context": true,
+            "candidates": []
+          },
+          {
+            "id": "PF14_support_watercolor_continue",
+            "target_in_context": true,
+            "candidates": []
+          },
+          {
+            "id": "PR01_advice_support",
+            "target_in_context": true,
+            "candidates": [
+              {
+                "relation": "replace",
+                "target": "mem_pref_advice",
+                "strength": "explicit",
+                "payload": {
+                  "preference_value": "先列选项再分析利弊"
+                }
+              }
+            ]
+          },
+          {
+            "id": "PR03_emotional_support",
+            "target_in_context": true,
+            "candidates": [
+              {
+                "relation": "replace",
+                "target": "mem_pref_emo",
+                "strength": "explicit",
+                "payload": {
+                  "preference_value": "还是先抱抱我，别急着讲道理。"
+                }
+              }
+            ]
+          },
+          {
+            "id": "PR06_communication_global_support",
+            "target_in_context": true,
+            "candidates": [
+              {
+                "relation": "replace",
+                "target": "35b929f2-55f8-4e78-9e05-0b6f50c9bb71",
+                "strength": "explicit",
+                "payload": {
+                  "preference_value": "brief"
+                }
+              }
+            ]
+          },
+          {
+            "id": "PR08_strategy_support",
+            "target_in_context": true,
+            "candidates": [
+              {
+                "relation": "support",
+                "target": "cff39718-d139-4afe-8e5b-9cde4c7933a6",
+                "strength": "explicit",
+                "payload": {
+                  "preference_value": "reflect"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "PF01_support_multiturn_exam",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2749.2,
+          "input_chars": 4286,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_kaoyan",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "在准备考研"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF02_support_with_other_facts",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2554.0,
+          "input_chars": 4302,
+          "existing_count": 14,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_guitar",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "喜欢弹吉他"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF03_support_jlpt_exact_ex058",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2677.2,
+          "input_chars": 4284,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_jlpt",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "准备日语能力考试"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF04_contradict_implicit_guitar",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2642.1,
+          "input_chars": 4199,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_guitar2",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近很少弹吉他了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF05_contradict_explicit_piano",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5194.0,
+          "input_chars": 8708,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_piano",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "在学钢琴"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF06_replace_nickname_ex056",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2710.8,
+          "input_chars": 4202,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_nick",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "nickname",
+                "fact_value": "阿明"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF07_replace_nickname_colloquial",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2748.7,
+          "input_chars": 4273,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_nick2",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "nickname",
+                "fact_value": "小林"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF08_context_update_ex010",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5134.7,
+          "input_chars": 8714,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": []
+        },
+        {
+          "id": "PF09_replace_exam_switch",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2587.7,
+          "input_chars": 4202,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_kaoyan2",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "改考公务员"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF10_replace_cat_name",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2563.8,
+          "input_chars": 4195,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_catname",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "奶糖"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF11_new_unrelated_activity",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2392.5,
+          "input_chars": 4198,
+          "existing_count": 13,
+          "target_in_context": null,
+          "candidates": [
+            {
+              "relation": "new",
+              "target": null,
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近在学做饭"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF12_multi_target_selection",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 5067.7,
+          "input_chars": 8912,
+          "existing_count": 14,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_jlpt3",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "日语能力考试已经结束"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF13_support_assistant_echo_context",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2621.2,
+          "input_chars": 4190,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_pf_guitar4",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "一直都很喜欢弹吉他"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF14_support_watercolor_continue",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 6672.5,
+          "input_chars": 8870,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": []
+        },
+        {
+          "id": "PF15_contradict_implicit_gym",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2731.2,
+          "input_chars": 4208,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "contradict",
+              "target": "mem_pf_gym",
+              "strength": "implicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "最近没怎么去健身了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PF16_replace_project_status",
+          "type": "personal_fact",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2499.7,
+          "input_chars": 4202,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pf_project",
+              "strength": "explicit",
+              "payload": {
+                "subtype": "general",
+                "fact_value": "星图项目已经完成了"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR01_advice_support",
+          "type": "advice_style",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2829.0,
+          "input_chars": 4151,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_advice",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先列选项再分析利弊"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR02_advice_replace",
+          "type": "advice_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2792.1,
+          "input_chars": 4151,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_advice2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先说结论再解释原因"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR03_emotional_support",
+          "type": "emotional_support",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2894.5,
+          "input_chars": 4287,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_emo",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "还是先抱抱我，别急着讲道理。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR04_emotional_replace",
+          "type": "emotional_support",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2880.4,
+          "input_chars": 4224,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_emo2",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "先听我说，别急着给建议。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR05_communication_scoped_replace",
+          "type": "communication_style",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2610.8,
+          "input_chars": 3886,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_len",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "detailed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR06_communication_global_support",
+          "type": "communication_style",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 11310.9,
+          "input_chars": 7868,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "35b929f2-55f8-4e78-9e05-0b6f50c9bb71",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "brief"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR07_strategy_replace",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2581.0,
+          "input_chars": 4231,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "replace",
+              "target": "mem_pref_strategy",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "next_step"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR08_strategy_support",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": false,
+          "case_pass": false,
+          "e2e_ok": false,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2510.1,
+          "input_chars": 4224,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "cff39718-d139-4afe-8e5b-9cde4c7933a6",
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "reflect"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PR09_strategy_additional_new",
+          "type": "strategy_preference",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 2,
+          "parse_ok": true,
+          "latency_ms": 11597.9,
+          "input_chars": 8584,
+          "existing_count": 13,
+          "target_in_context": null,
+          "candidates": [
+            {
+              "relation": "new",
+              "target": null,
+              "strength": "explicit",
+              "payload": {
+                "preference_value": "next_step"
+              }
+            }
+          ]
+        },
+        {
+          "id": "UP01_support_introverted",
+          "type": "user_profile",
+          "trigger_ok": true,
+          "semantic_pass": true,
+          "case_pass": true,
+          "e2e_ok": true,
+          "attempts": 1,
+          "parse_ok": true,
+          "latency_ms": 2605.2,
+          "input_chars": 4617,
+          "existing_count": 13,
+          "target_in_context": true,
+          "candidates": [
+            {
+              "relation": "support",
+              "target": "mem_profile_intro",
+              "strength": "explicit",
+              "payload": {
+                "dimension": "personality_traits",
+                "value": "introverted"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

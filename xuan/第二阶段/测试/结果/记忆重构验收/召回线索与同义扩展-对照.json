@@ -1,0 +1,188 @@
+{
+  "before_optimization": {
+    "interest": {
+      "precision": 1.0,
+      "recall": 0.45,
+      "exact": "15/26",
+      "negative_fp": 0,
+      "mismatches": {
+        "i01": {
+          "query": "最近在学 Python，想写个小工具",
+          "expected": [
+            "programming_technology"
+          ],
+          "got": []
+        },
+        "i02": {
+          "query": "在学 python 写脚本",
+          "expected": [
+            "programming_technology"
+          ],
+          "got": []
+        },
+        "i03": {
+          "query": "在学数据库和前端",
+          "expected": [
+            "programming_technology"
+          ],
+          "got": []
+        },
+        "i05": {
+          "query": "周末约朋友聚餐",
+          "expected": [
+            "social"
+          ],
+          "got": []
+        },
+        "i06": {
+          "query": "最近在追番，番剧更新好慢",
+          "expected": [
+            "film_animation"
+          ],
+          "got": []
+        },
+        "i07": {
+          "query": "想学插画，报了个手绘班",
+          "expected": [
+            "art_design"
+          ],
+          "got": []
+        },
+        "i09": {
+          "query": "最近想跳槽，在改简历",
+          "expected": [
+            "career_development"
+          ],
+          "got": []
+        },
+        "i12": {
+          "query": "家里养了猫，最近在挑猫粮",
+          "expected": [
+            "pets"
+          ],
+          "got": []
+        },
+        "i14": {
+          "query": "周末想自驾去大理",
+          "expected": [
+            "travel_outdoor"
+          ],
+          "got": []
+        },
+        "i17": {
+          "query": "想找人一起打羽毛球",
+          "expected": [
+            "sports_fitness"
+          ],
+          "got": []
+        },
+        "i20": {
+          "query": "在准备研究生复试",
+          "expected": [
+            "study_exam"
+          ],
+          "got": []
+        }
+      }
+    },
+    "preference": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "exact": "14/21",
+      "negative_fp": 0,
+      "mismatches": {
+        "p02": {
+          "query": "这事我该怎么办",
+          "expected": [
+            "advice_style"
+          ],
+          "got": []
+        },
+        "p04": {
+          "query": "帮我参谋一下，这两个工作哪个值得去",
+          "expected": [
+            "advice_style"
+          ],
+          "got": []
+        },
+        "p05": {
+          "query": "你怎么看这次的面试机会",
+          "expected": [
+            "advice_style"
+          ],
+          "got": []
+        },
+        "p06": {
+          "query": "帮我拿个主意吧",
+          "expected": [
+            "advice_style"
+          ],
+          "got": []
+        },
+        "p08": {
+          "query": "今天被老板骂了，心里堵得慌",
+          "expected": [
+            "emotional_support"
+          ],
+          "got": []
+        },
+        "p09": {
+          "query": "我在公司被裁员了，好迷茫",
+          "expected": [
+            "emotional_support"
+          ],
+          "got": []
+        },
+        "p13": {
+          "query": "想找个人倾诉一下，心里很丧",
+          "expected": [
+            "emotional_support"
+          ],
+          "got": []
+        }
+      }
+    },
+    "boundary": {
+      "target_in_top5": "4/8",
+      "ranks": {
+        "b01": null,
+        "b02": null,
+        "b03": null,
+        "b04": null,
+        "b05": 5,
+        "b06": 4,
+        "b07": 3,
+        "b08": 1
+      }
+    }
+  },
+  "after_optimization": {
+    "interest": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": "26/26",
+      "negative_fp": 0,
+      "mismatches": {}
+    },
+    "preference": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": "21/21",
+      "negative_fp": 0,
+      "mismatches": {}
+    },
+    "boundary": {
+      "target_in_top5": "8/8",
+      "ranks": {
+        "b01": 1,
+        "b02": 1,
+        "b03": 1,
+        "b04": 1,
+        "b05": 1,
+        "b06": 1,
+        "b07": 1,
+        "b08": 1
+      }
+    }
+  }
+}

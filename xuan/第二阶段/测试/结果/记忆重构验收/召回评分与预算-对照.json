@@ -1,0 +1,6780 @@
+{
+  "before_optimization": {
+    "fact": {
+      "tp": 15,
+      "fp": 4,
+      "fn": 0,
+      "exact": 16,
+      "cases": 20,
+      "precision": 0.789,
+      "recall": 1.0,
+      "exact_rate": 0.8
+    },
+    "profile_interest": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "exact": 8,
+      "cases": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact_rate": 1.0
+    },
+    "preference": {
+      "tp": 6,
+      "fp": 12,
+      "fn": 0,
+      "exact": 0,
+      "cases": 9,
+      "precision": 0.333,
+      "recall": 1.0,
+      "exact_rate": 0.0
+    },
+    "profile_required_recall": 0,
+    "boundary": {
+      "target_in_top5": "5/7",
+      "avg_rank": 3.0,
+      "rows": {
+        "b01": null,
+        "b02": null,
+        "b03": 5,
+        "b04": 4,
+        "b05": 3,
+        "b06": 2,
+        "b07": 1
+      }
+    },
+    "profile_stats": {
+      "avg_selected": 6.36,
+      "max_selected": 8
+    },
+    "negative_fact_fp": 1,
+    "negative_pref_fp": 6,
+    "near_miss_f2_on_f11": true,
+    "p06_introverted": false,
+    "p07_direct": false,
+    "details": {
+      "f01": {
+        "facts": [
+          "F1"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f02": {
+        "facts": [
+          "F1"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f03": {
+        "facts": [
+          "F2"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f04": {
+        "facts": [
+          "F3"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f05": {
+        "facts": [
+          "F5"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "programming_technology",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f06": {
+        "facts": [
+          "F4"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f07": {
+        "facts": [
+          "F3",
+          "F6"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "music",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f08": {
+        "facts": [
+          "F7"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f09": {
+        "facts": [
+          "F8"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f10": {
+        "facts": [
+          "F9"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f11": {
+        "facts": [
+          "F10",
+          "F2"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f12": {
+        "facts": [
+          "F11"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "reading_writing",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f13": {
+        "facts": [
+          "F12"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive",
+          "sports_fitness"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f14": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f15": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f16": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f17": {
+        "facts": [
+          "F11"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f18": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "film_animation",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f19": {
+        "facts": [
+          "F3"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f20": {
+        "facts": [
+          "F10",
+          "F2"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p01": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "programming_technology",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p02": {
+        "facts": [
+          "F3"
+        ],
+        "profiles": [
+          "colloquial",
+          "film_animation",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p03": {
+        "facts": [
+          "F11"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive",
+          "sports_fitness"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p04": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive",
+          "travel_outdoor"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p05": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "games",
+          "high_conscientiousness",
+          "humorous",
+          "music",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p06": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p07": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p08": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p09": {
+        "facts": [
+          "F9"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "music",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p10": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r01": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r02": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r03": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r04": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r05": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r06": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r07": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r08": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "film_animation",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r09": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b01": {
+        "facts": [
+          "F11"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b02": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b03": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b04": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b05": {
+        "facts": [
+          "F7"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b06": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b07": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b08": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      }
+    }
+  },
+  "after_optimization": {
+    "fact": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "exact": 20,
+      "cases": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact_rate": 1.0
+    },
+    "profile_interest": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "exact": 8,
+      "cases": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact_rate": 1.0
+    },
+    "preference": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "exact": 9,
+      "cases": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact_rate": 1.0
+    },
+    "profile_required_recall": 2,
+    "boundary": {
+      "target_in_top5": "7/7",
+      "avg_rank": 1.0,
+      "rows": {
+        "b01": 1,
+        "b02": 1,
+        "b03": 1,
+        "b04": 1,
+        "b05": 1,
+        "b06": 1,
+        "b07": 1
+      }
+    },
+    "profile_stats": {
+      "avg_selected": 4.36,
+      "max_selected": 6
+    },
+    "negative_fact_fp": 0,
+    "negative_pref_fp": 0,
+    "near_miss_f2_on_f11": false,
+    "p06_introverted": true,
+    "p07_direct": true,
+    "details": {
+      "f01": {
+        "facts": [
+          "F1"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f02": {
+        "facts": [
+          "F1"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f03": {
+        "facts": [
+          "F2"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f04": {
+        "facts": [
+          "F3"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f05": {
+        "facts": [
+          "F5"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "programming_technology",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f06": {
+        "facts": [
+          "F4"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f07": {
+        "facts": [
+          "F6"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "music",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f08": {
+        "facts": [
+          "F7"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B5",
+          "B7",
+          "B6",
+          "B4",
+          "B3"
+        ]
+      },
+      "f09": {
+        "facts": [
+          "F8"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f10": {
+        "facts": [
+          "F9"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f11": {
+        "facts": [
+          "F10"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f12": {
+        "facts": [
+          "F11"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "reading_writing",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f13": {
+        "facts": [
+          "F12"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive",
+          "sports_fitness"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f14": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f15": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f16": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f17": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f18": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "film_animation",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f19": {
+        "facts": [
+          "F3"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f20": {
+        "facts": [
+          "F2"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p01": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "programming_technology",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p02": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "film_animation",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p03": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive",
+          "sports_fitness"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p04": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive",
+          "travel_outdoor"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p05": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "games",
+          "high_conscientiousness",
+          "humorous",
+          "music",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p06": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "humorous",
+          "introverted",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B1",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "p07": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "direct",
+          "high_conscientiousness",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B6",
+          "B7",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p08": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p09": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "music",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p10": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B1",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "r01": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r02": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B1",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "r03": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r04": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r05": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r06": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r07": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r08": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "film_animation",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r09": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b01": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B1",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "b02": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B2",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "b03": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B3",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "b04": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B4",
+          "B7",
+          "B6",
+          "B5",
+          "B3"
+        ]
+      },
+      "b05": {
+        "facts": [
+          "F7"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B5",
+          "B7",
+          "B6",
+          "B4",
+          "B3"
+        ]
+      },
+      "b06": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B6",
+          "B7",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b07": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b08": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "humorous",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      }
+    }
+  },
+  "ablation_profile_cap3": {
+    "fact": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "exact": 20,
+      "cases": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact_rate": 1.0
+    },
+    "profile_interest": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "exact": 8,
+      "cases": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact_rate": 1.0
+    },
+    "preference": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "exact": 9,
+      "cases": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact_rate": 1.0
+    },
+    "profile_required_recall": 2,
+    "boundary": {
+      "target_in_top5": "7/7",
+      "avg_rank": 1.29,
+      "rows": {
+        "b01": 1,
+        "b02": 1,
+        "b03": 1,
+        "b04": 1,
+        "b05": 3,
+        "b06": 1,
+        "b07": 1
+      }
+    },
+    "profile_stats": {
+      "avg_selected": 6.36,
+      "max_selected": 8
+    },
+    "negative_fact_fp": 0,
+    "negative_pref_fp": 0,
+    "near_miss_f2_on_f11": false,
+    "p06_introverted": true,
+    "p07_direct": true,
+    "details": {
+      "f01": {
+        "facts": [
+          "F1"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f02": {
+        "facts": [
+          "F1"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f03": {
+        "facts": [
+          "F2"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f04": {
+        "facts": [
+          "F3"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f05": {
+        "facts": [
+          "F5"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "programming_technology",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f06": {
+        "facts": [
+          "F4"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f07": {
+        "facts": [
+          "F6"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "music",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f08": {
+        "facts": [
+          "F7"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f09": {
+        "facts": [
+          "F8"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f10": {
+        "facts": [
+          "F9"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f11": {
+        "facts": [
+          "F10"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f12": {
+        "facts": [
+          "F11"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "reading_writing",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f13": {
+        "facts": [
+          "F12"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive",
+          "sports_fitness"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f14": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f15": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f16": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f17": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f18": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "film_animation",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f19": {
+        "facts": [
+          "F3"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f20": {
+        "facts": [
+          "F2"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p01": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "programming_technology",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p02": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "film_animation",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p03": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive",
+          "sports_fitness"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p04": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive",
+          "travel_outdoor"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p05": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "games",
+          "high_conscientiousness",
+          "humorous",
+          "music",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p06": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "introverted",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B1",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "p07": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "direct",
+          "formal",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B6",
+          "B7",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p08": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p09": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "music",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p10": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B1",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "r01": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r02": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B1",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "r03": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r04": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r05": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r06": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r07": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r08": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "film_animation",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r09": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b01": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B1",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "b02": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B2",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "b03": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B3",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "b04": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B4",
+          "B7",
+          "B6",
+          "B5",
+          "B3"
+        ]
+      },
+      "b05": {
+        "facts": [
+          "F7"
+        ],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b06": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B6",
+          "B7",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b07": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b08": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "formal",
+          "high_conscientiousness",
+          "humorous",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      }
+    }
+  },
+  "ablation_profile_total4": {
+    "fact": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "exact": 20,
+      "cases": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact_rate": 1.0
+    },
+    "profile_interest": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "exact": 8,
+      "cases": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact_rate": 1.0
+    },
+    "preference": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "exact": 9,
+      "cases": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact_rate": 1.0
+    },
+    "profile_required_recall": 2,
+    "boundary": {
+      "target_in_top5": "7/7",
+      "avg_rank": 1.29,
+      "rows": {
+        "b01": 1,
+        "b02": 1,
+        "b03": 1,
+        "b04": 1,
+        "b05": 3,
+        "b06": 1,
+        "b07": 1
+      }
+    },
+    "profile_stats": {
+      "avg_selected": 4.0,
+      "max_selected": 4
+    },
+    "negative_fact_fp": 0,
+    "negative_pref_fp": 0,
+    "near_miss_f2_on_f11": false,
+    "p06_introverted": true,
+    "p07_direct": true,
+    "details": {
+      "f01": {
+        "facts": [
+          "F1"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f02": {
+        "facts": [
+          "F1"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f03": {
+        "facts": [
+          "F2"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f04": {
+        "facts": [
+          "F3"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f05": {
+        "facts": [
+          "F5"
+        ],
+        "profiles": [
+          "high_conscientiousness",
+          "open",
+          "programming_technology",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f06": {
+        "facts": [
+          "F4"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f07": {
+        "facts": [
+          "F6"
+        ],
+        "profiles": [
+          "high_conscientiousness",
+          "music",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f08": {
+        "facts": [
+          "F7"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f09": {
+        "facts": [
+          "F8"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f10": {
+        "facts": [
+          "F9"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f11": {
+        "facts": [
+          "F10"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f12": {
+        "facts": [
+          "F11"
+        ],
+        "profiles": [
+          "high_conscientiousness",
+          "open",
+          "reading_writing",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f13": {
+        "facts": [
+          "F12"
+        ],
+        "profiles": [
+          "high_conscientiousness",
+          "open",
+          "sensitive",
+          "sports_fitness"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f14": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f15": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f16": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f17": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f18": {
+        "facts": [],
+        "profiles": [
+          "film_animation",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f19": {
+        "facts": [
+          "F3"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "f20": {
+        "facts": [
+          "F2"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p01": {
+        "facts": [],
+        "profiles": [
+          "high_conscientiousness",
+          "open",
+          "programming_technology",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p02": {
+        "facts": [],
+        "profiles": [
+          "film_animation",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p03": {
+        "facts": [],
+        "profiles": [
+          "high_conscientiousness",
+          "open",
+          "sensitive",
+          "sports_fitness"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p04": {
+        "facts": [],
+        "profiles": [
+          "high_conscientiousness",
+          "open",
+          "sensitive",
+          "travel_outdoor"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p05": {
+        "facts": [],
+        "profiles": [
+          "games",
+          "high_conscientiousness",
+          "music",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p06": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "introverted",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B1",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "p07": {
+        "facts": [],
+        "profiles": [
+          "direct",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B6",
+          "B7",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p08": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p09": {
+        "facts": [],
+        "profiles": [
+          "high_conscientiousness",
+          "music",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "p10": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style",
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B1",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "r01": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r02": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "advice_style"
+        ],
+        "boundaries": [
+          "B1",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "r03": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r04": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r05": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r06": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r07": {
+        "facts": [],
+        "profiles": [
+          "career_development",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r08": {
+        "facts": [],
+        "profiles": [
+          "film_animation",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "r09": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b01": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [
+          "emotional_support"
+        ],
+        "boundaries": [
+          "B1",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "b02": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B2",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "b03": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B3",
+          "B7",
+          "B6",
+          "B5",
+          "B4"
+        ]
+      },
+      "b04": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B4",
+          "B7",
+          "B6",
+          "B5",
+          "B3"
+        ]
+      },
+      "b05": {
+        "facts": [
+          "F7"
+        ],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b06": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B6",
+          "B7",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b07": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      },
+      "b08": {
+        "facts": [],
+        "profiles": [
+          "colloquial",
+          "high_conscientiousness",
+          "open",
+          "sensitive"
+        ],
+        "prefs": [],
+        "boundaries": [
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3"
+        ]
+      }
+    }
+  },
+  "token_budget": {
+    "before_optimization": {
+      "128-ordinary_boundary-greedy": {
+        "required_retention": 0.733,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 5.0,
+        "avg_tokens": 126.0,
+        "max_tokens": 128,
+        "rows": {
+          "t01": {
+            "selected": 6,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 128
+          },
+          "t02": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": false,
+            "tokens": 126
+          },
+          "t03": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 126
+          },
+          "t04": {
+            "selected": 5,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": true,
+            "tokens": 124
+          }
+        }
+      },
+      "128-ordinary_boundary-prefix": {
+        "required_retention": 0.733,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 5.0,
+        "avg_tokens": 119.2,
+        "max_tokens": 126,
+        "rows": {
+          "t01": {
+            "selected": 4,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": false,
+            "tokens": 110
+          },
+          "t02": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": false,
+            "tokens": 126
+          },
+          "t03": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 126
+          },
+          "t04": {
+            "selected": 4,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": false,
+            "tokens": 115
+          }
+        }
+      },
+      "128-fixed_boundary_ordinary-greedy": {
+        "required_retention": 0.6,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 3.0,
+        "avg_tokens": 115.0,
+        "max_tokens": 115,
+        "rows": {
+          "t01": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F1"
+            ],
+            "boundary": true,
+            "tokens": 115
+          },
+          "t02": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": true,
+            "tokens": 115
+          },
+          "t03": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 115
+          },
+          "t04": {
+            "selected": 6,
+            "required_ok": [],
+            "required_missing": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "boundary": true,
+            "tokens": 115
+          }
+        }
+      },
+      "128-fixed_boundary_ordinary-prefix": {
+        "required_retention": 0.6,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 3.0,
+        "avg_tokens": 115.0,
+        "max_tokens": 115,
+        "rows": {
+          "t01": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F1"
+            ],
+            "boundary": true,
+            "tokens": 115
+          },
+          "t02": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": true,
+            "tokens": 115
+          },
+          "t03": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 115
+          },
+          "t04": {
+            "selected": 6,
+            "required_ok": [],
+            "required_missing": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "boundary": true,
+            "tokens": 115
+          }
+        }
+      },
+      "160-ordinary_boundary-greedy": {
+        "required_retention": 0.733,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 8.0,
+        "avg_tokens": 157.5,
+        "max_tokens": 160,
+        "rows": {
+          "t01": {
+            "selected": 7,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": false,
+            "tokens": 158
+          },
+          "t02": {
+            "selected": 10,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": true,
+            "tokens": 160
+          },
+          "t03": {
+            "selected": 10,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 160
+          },
+          "t04": {
+            "selected": 8,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": true,
+            "tokens": 152
+          }
+        }
+      },
+      "160-ordinary_boundary-prefix": {
+        "required_retention": 0.733,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 8.0,
+        "avg_tokens": 150.8,
+        "max_tokens": 158,
+        "rows": {
+          "t01": {
+            "selected": 7,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": false,
+            "tokens": 158
+          },
+          "t02": {
+            "selected": 9,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": false,
+            "tokens": 151
+          },
+          "t03": {
+            "selected": 9,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 151
+          },
+          "t04": {
+            "selected": 7,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": false,
+            "tokens": 143
+          }
+        }
+      },
+      "160-fixed_boundary_ordinary-greedy": {
+        "required_retention": 0.6,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 3.0,
+        "avg_tokens": 153.0,
+        "max_tokens": 153,
+        "rows": {
+          "t01": {
+            "selected": 8,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F1"
+            ],
+            "boundary": true,
+            "tokens": 153
+          },
+          "t02": {
+            "selected": 8,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": true,
+            "tokens": 153
+          },
+          "t03": {
+            "selected": 8,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 153
+          },
+          "t04": {
+            "selected": 8,
+            "required_ok": [],
+            "required_missing": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "boundary": true,
+            "tokens": 153
+          }
+        }
+      },
+      "160-fixed_boundary_ordinary-prefix": {
+        "required_retention": 0.6,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 3.0,
+        "avg_tokens": 153.0,
+        "max_tokens": 153,
+        "rows": {
+          "t01": {
+            "selected": 8,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F1"
+            ],
+            "boundary": true,
+            "tokens": 153
+          },
+          "t02": {
+            "selected": 8,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": true,
+            "tokens": 153
+          },
+          "t03": {
+            "selected": 8,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 153
+          },
+          "t04": {
+            "selected": 8,
+            "required_ok": [],
+            "required_missing": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "boundary": true,
+            "tokens": 153
+          }
+        }
+      },
+      "192-ordinary_boundary-greedy": {
+        "required_retention": 0.8,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 10.0,
+        "avg_tokens": 188.0,
+        "max_tokens": 192,
+        "rows": {
+          "t01": {
+            "selected": 11,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 192
+          },
+          "t02": {
+            "selected": 11,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 190
+          },
+          "t03": {
+            "selected": 10,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 184
+          },
+          "t04": {
+            "selected": 12,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": true,
+            "tokens": 186
+          }
+        }
+      },
+      "192-ordinary_boundary-prefix": {
+        "required_retention": 0.8,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 10.0,
+        "avg_tokens": 179.0,
+        "max_tokens": 184,
+        "rows": {
+          "t01": {
+            "selected": 10,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": false,
+            "tokens": 183
+          },
+          "t02": {
+            "selected": 10,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": false,
+            "tokens": 181
+          },
+          "t03": {
+            "selected": 10,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 184
+          },
+          "t04": {
+            "selected": 10,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": false,
+            "tokens": 168
+          }
+        }
+      },
+      "192-fixed_boundary_ordinary-greedy": {
+        "required_retention": 0.733,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 4.0,
+        "avg_tokens": 189.2,
+        "max_tokens": 191,
+        "rows": {
+          "t01": {
+            "selected": 9,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 185
+          },
+          "t02": {
+            "selected": 9,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": true,
+            "tokens": 191
+          },
+          "t03": {
+            "selected": 9,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 191
+          },
+          "t04": {
+            "selected": 9,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": true,
+            "tokens": 190
+          }
+        }
+      },
+      "192-fixed_boundary_ordinary-prefix": {
+        "required_retention": 0.733,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 4.0,
+        "avg_tokens": 189.2,
+        "max_tokens": 191,
+        "rows": {
+          "t01": {
+            "selected": 9,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 185
+          },
+          "t02": {
+            "selected": 9,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": true,
+            "tokens": 191
+          },
+          "t03": {
+            "selected": 9,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 191
+          },
+          "t04": {
+            "selected": 9,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": true,
+            "tokens": 190
+          }
+        }
+      },
+      "224-ordinary_boundary-greedy": {
+        "required_retention": 0.867,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 11.0,
+        "avg_tokens": 218.2,
+        "max_tokens": 221,
+        "rows": {
+          "t01": {
+            "selected": 12,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 220
+          },
+          "t02": {
+            "selected": 12,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 218
+          },
+          "t03": {
+            "selected": 12,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 221
+          },
+          "t04": {
+            "selected": 13,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 214
+          }
+        }
+      },
+      "224-ordinary_boundary-prefix": {
+        "required_retention": 0.867,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 11.0,
+        "avg_tokens": 207.0,
+        "max_tokens": 212,
+        "rows": {
+          "t01": {
+            "selected": 11,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": false,
+            "tokens": 211
+          },
+          "t02": {
+            "selected": 11,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": false,
+            "tokens": 209
+          },
+          "t03": {
+            "selected": 11,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 212
+          },
+          "t04": {
+            "selected": 11,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 196
+          }
+        }
+      },
+      "224-fixed_boundary_ordinary-greedy": {
+        "required_retention": 0.733,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 7.0,
+        "avg_tokens": 221.8,
+        "max_tokens": 223,
+        "rows": {
+          "t01": {
+            "selected": 10,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 223
+          },
+          "t02": {
+            "selected": 13,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": true,
+            "tokens": 223
+          },
+          "t03": {
+            "selected": 13,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 223
+          },
+          "t04": {
+            "selected": 12,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": true,
+            "tokens": 218
+          }
+        }
+      },
+      "224-fixed_boundary_ordinary-prefix": {
+        "required_retention": 0.733,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 7.0,
+        "avg_tokens": 221.8,
+        "max_tokens": 223,
+        "rows": {
+          "t01": {
+            "selected": 10,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 223
+          },
+          "t02": {
+            "selected": 13,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": true,
+            "tokens": 223
+          },
+          "t03": {
+            "selected": 13,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 223
+          },
+          "t04": {
+            "selected": 12,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": true,
+            "tokens": 218
+          }
+        }
+      },
+      "256-ordinary_boundary-greedy": {
+        "required_retention": 0.867,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 12.0,
+        "avg_tokens": 250.2,
+        "max_tokens": 253,
+        "rows": {
+          "t01": {
+            "selected": 13,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 252
+          },
+          "t02": {
+            "selected": 13,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t03": {
+            "selected": 13,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 253
+          },
+          "t04": {
+            "selected": 14,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 246
+          }
+        }
+      },
+      "256-ordinary_boundary-prefix": {
+        "required_retention": 0.867,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 12.0,
+        "avg_tokens": 250.2,
+        "max_tokens": 253,
+        "rows": {
+          "t01": {
+            "selected": 13,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 252
+          },
+          "t02": {
+            "selected": 13,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t03": {
+            "selected": 13,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 253
+          },
+          "t04": {
+            "selected": 14,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 246
+          }
+        }
+      },
+      "256-fixed_boundary_ordinary-greedy": {
+        "required_retention": 0.8,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 9.75,
+        "avg_tokens": 252.0,
+        "max_tokens": 256,
+        "rows": {
+          "t01": {
+            "selected": 14,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 255
+          },
+          "t02": {
+            "selected": 15,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 256
+          },
+          "t03": {
+            "selected": 15,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 254
+          },
+          "t04": {
+            "selected": 15,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": true,
+            "tokens": 243
+          }
+        }
+      },
+      "256-fixed_boundary_ordinary-prefix": {
+        "required_retention": 0.8,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 9.5,
+        "avg_tokens": 245.0,
+        "max_tokens": 256,
+        "rows": {
+          "t01": {
+            "selected": 14,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 255
+          },
+          "t02": {
+            "selected": 15,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 256
+          },
+          "t03": {
+            "selected": 14,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 226
+          },
+          "t04": {
+            "selected": 15,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": true,
+            "tokens": 243
+          }
+        }
+      },
+      "320-ordinary_boundary-greedy": {
+        "required_retention": 0.867,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 12.0,
+        "avg_tokens": 314.0,
+        "max_tokens": 319,
+        "rows": {
+          "t01": {
+            "selected": 17,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 318
+          },
+          "t02": {
+            "selected": 17,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 316
+          },
+          "t03": {
+            "selected": 17,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 319
+          },
+          "t04": {
+            "selected": 17,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 303
+          }
+        }
+      },
+      "320-ordinary_boundary-prefix": {
+        "required_retention": 0.867,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 12.0,
+        "avg_tokens": 314.0,
+        "max_tokens": 319,
+        "rows": {
+          "t01": {
+            "selected": 17,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 318
+          },
+          "t02": {
+            "selected": 17,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 316
+          },
+          "t03": {
+            "selected": 17,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 319
+          },
+          "t04": {
+            "selected": 17,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 303
+          }
+        }
+      },
+      "320-fixed_boundary_ordinary-greedy": {
+        "required_retention": 0.867,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 12.0,
+        "avg_tokens": 314.0,
+        "max_tokens": 319,
+        "rows": {
+          "t01": {
+            "selected": 17,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 318
+          },
+          "t02": {
+            "selected": 17,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 316
+          },
+          "t03": {
+            "selected": 17,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 319
+          },
+          "t04": {
+            "selected": 17,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 303
+          }
+        }
+      },
+      "320-fixed_boundary_ordinary-prefix": {
+        "required_retention": 0.867,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 12.0,
+        "avg_tokens": 314.0,
+        "max_tokens": 319,
+        "rows": {
+          "t01": {
+            "selected": 17,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 318
+          },
+          "t02": {
+            "selected": 17,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 316
+          },
+          "t03": {
+            "selected": 17,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 319
+          },
+          "t04": {
+            "selected": 17,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 303
+          }
+        }
+      }
+    },
+    "after_optimization": {
+      "128-ordinary_boundary-greedy": {
+        "required_retention": 0.8,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 4.0,
+        "avg_tokens": 126.5,
+        "max_tokens": 128,
+        "rows": {
+          "t01": {
+            "selected": 6,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 128
+          },
+          "t02": {
+            "selected": 6,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 126
+          },
+          "t03": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 128
+          },
+          "t04": {
+            "selected": 5,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": true,
+            "tokens": 124
+          }
+        }
+      },
+      "128-ordinary_boundary-prefix": {
+        "required_retention": 0.8,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 4.0,
+        "avg_tokens": 110.8,
+        "max_tokens": 115,
+        "rows": {
+          "t01": {
+            "selected": 4,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": false,
+            "tokens": 110
+          },
+          "t02": {
+            "selected": 4,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": false,
+            "tokens": 108
+          },
+          "t03": {
+            "selected": 4,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 110
+          },
+          "t04": {
+            "selected": 4,
+            "required_ok": [
+              "career_development"
+            ],
+            "required_missing": [
+              "B1",
+              "advice_style"
+            ],
+            "boundary": false,
+            "tokens": 115
+          }
+        }
+      },
+      "128-fixed_boundary_ordinary-greedy": {
+        "required_retention": 0.733,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 3.0,
+        "avg_tokens": 117.5,
+        "max_tokens": 125,
+        "rows": {
+          "t01": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F1"
+            ],
+            "boundary": true,
+            "tokens": 115
+          },
+          "t02": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": true,
+            "tokens": 115
+          },
+          "t03": {
+            "selected": 6,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 115
+          },
+          "t04": {
+            "selected": 6,
+            "required_ok": [
+              "B1"
+            ],
+            "required_missing": [
+              "advice_style",
+              "career_development"
+            ],
+            "boundary": true,
+            "tokens": 125
+          }
+        }
+      },
+      "128-fixed_boundary_ordinary-prefix": {
+        "required_retention": 0.733,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 3.0,
+        "avg_tokens": 117.5,
+        "max_tokens": 125,
+        "rows": {
+          "t01": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F1"
+            ],
+            "boundary": true,
+            "tokens": 115
+          },
+          "t02": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": true,
+            "tokens": 115
+          },
+          "t03": {
+            "selected": 6,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 115
+          },
+          "t04": {
+            "selected": 6,
+            "required_ok": [
+              "B1"
+            ],
+            "required_missing": [
+              "advice_style",
+              "career_development"
+            ],
+            "boundary": true,
+            "tokens": 125
+          }
+        }
+      },
+      "160-ordinary_boundary-greedy": {
+        "required_retention": 0.867,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 5.75,
+        "avg_tokens": 154.5,
+        "max_tokens": 160,
+        "rows": {
+          "t01": {
+            "selected": 6,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": false,
+            "tokens": 153
+          },
+          "t02": {
+            "selected": 7,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 160
+          },
+          "t03": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 153
+          },
+          "t04": {
+            "selected": 6,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 152
+          }
+        }
+      },
+      "160-ordinary_boundary-prefix": {
+        "required_retention": 0.867,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 5.75,
+        "avg_tokens": 150.0,
+        "max_tokens": 153,
+        "rows": {
+          "t01": {
+            "selected": 6,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": false,
+            "tokens": 153
+          },
+          "t02": {
+            "selected": 6,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": false,
+            "tokens": 151
+          },
+          "t03": {
+            "selected": 6,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 153
+          },
+          "t04": {
+            "selected": 5,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 143
+          }
+        }
+      },
+      "160-fixed_boundary_ordinary-greedy": {
+        "required_retention": 0.733,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 3.0,
+        "avg_tokens": 153.0,
+        "max_tokens": 153,
+        "rows": {
+          "t01": {
+            "selected": 8,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F1"
+            ],
+            "boundary": true,
+            "tokens": 153
+          },
+          "t02": {
+            "selected": 8,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": true,
+            "tokens": 153
+          },
+          "t03": {
+            "selected": 8,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 153
+          },
+          "t04": {
+            "selected": 8,
+            "required_ok": [
+              "B1"
+            ],
+            "required_missing": [
+              "advice_style",
+              "career_development"
+            ],
+            "boundary": true,
+            "tokens": 153
+          }
+        }
+      },
+      "160-fixed_boundary_ordinary-prefix": {
+        "required_retention": 0.733,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 3.0,
+        "avg_tokens": 153.0,
+        "max_tokens": 153,
+        "rows": {
+          "t01": {
+            "selected": 8,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F1"
+            ],
+            "boundary": true,
+            "tokens": 153
+          },
+          "t02": {
+            "selected": 8,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "F3"
+            ],
+            "boundary": true,
+            "tokens": 153
+          },
+          "t03": {
+            "selected": 8,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 153
+          },
+          "t04": {
+            "selected": 8,
+            "required_ok": [
+              "B1"
+            ],
+            "required_missing": [
+              "advice_style",
+              "career_development"
+            ],
+            "boundary": true,
+            "tokens": 153
+          }
+        }
+      },
+      "192-ordinary_boundary-greedy": {
+        "required_retention": 0.867,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 8.25,
+        "avg_tokens": 186.8,
+        "max_tokens": 191,
+        "rows": {
+          "t01": {
+            "selected": 9,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 184
+          },
+          "t02": {
+            "selected": 10,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 191
+          },
+          "t03": {
+            "selected": 9,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 184
+          },
+          "t04": {
+            "selected": 9,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 188
+          }
+        }
+      },
+      "192-ordinary_boundary-prefix": {
+        "required_retention": 0.867,
+        "boundary_retained": "0/2",
+        "avg_ordinary": 8.25,
+        "avg_tokens": 184.5,
+        "max_tokens": 191,
+        "rows": {
+          "t01": {
+            "selected": 9,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 184
+          },
+          "t02": {
+            "selected": 10,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 191
+          },
+          "t03": {
+            "selected": 8,
+            "required_ok": [
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 175
+          },
+          "t04": {
+            "selected": 9,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": false,
+            "tokens": 188
+          }
+        }
+      },
+      "192-fixed_boundary_ordinary-greedy": {
+        "required_retention": 0.933,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 4.0,
+        "avg_tokens": 185.8,
+        "max_tokens": 190,
+        "rows": {
+          "t01": {
+            "selected": 9,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 185
+          },
+          "t02": {
+            "selected": 9,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 183
+          },
+          "t03": {
+            "selected": 9,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 185
+          },
+          "t04": {
+            "selected": 9,
+            "required_ok": [
+              "B1",
+              "career_development"
+            ],
+            "required_missing": [
+              "advice_style"
+            ],
+            "boundary": true,
+            "tokens": 190
+          }
+        }
+      },
+      "192-fixed_boundary_ordinary-prefix": {
+        "required_retention": 0.933,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 4.0,
+        "avg_tokens": 185.8,
+        "max_tokens": 190,
+        "rows": {
+          "t01": {
+            "selected": 9,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 185
+          },
+          "t02": {
+            "selected": 9,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 183
+          },
+          "t03": {
+            "selected": 9,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 185
+          },
+          "t04": {
+            "selected": 9,
+            "required_ok": [
+              "B1",
+              "career_development"
+            ],
+            "required_missing": [
+              "advice_style"
+            ],
+            "boundary": true,
+            "tokens": 190
+          }
+        }
+      },
+      "224-ordinary_boundary-greedy": {
+        "required_retention": 0.933,
+        "boundary_retained": "1/2",
+        "avg_ordinary": 8.25,
+        "avg_tokens": 212.5,
+        "max_tokens": 216,
+        "rows": {
+          "t01": {
+            "selected": 11,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 212
+          },
+          "t02": {
+            "selected": 11,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 210
+          },
+          "t03": {
+            "selected": 11,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 212
+          },
+          "t04": {
+            "selected": 11,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 216
+          }
+        }
+      },
+      "224-ordinary_boundary-prefix": {
+        "required_retention": 0.933,
+        "boundary_retained": "1/2",
+        "avg_ordinary": 8.25,
+        "avg_tokens": 210.2,
+        "max_tokens": 212,
+        "rows": {
+          "t01": {
+            "selected": 11,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 212
+          },
+          "t02": {
+            "selected": 11,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 210
+          },
+          "t03": {
+            "selected": 11,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 212
+          },
+          "t04": {
+            "selected": 10,
+            "required_ok": [
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [
+              "B1"
+            ],
+            "boundary": true,
+            "tokens": 207
+          }
+        }
+      },
+      "224-fixed_boundary_ordinary-greedy": {
+        "required_retention": 1.0,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 5.0,
+        "avg_tokens": 221.2,
+        "max_tokens": 223,
+        "rows": {
+          "t01": {
+            "selected": 10,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 223
+          },
+          "t02": {
+            "selected": 10,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 221
+          },
+          "t03": {
+            "selected": 10,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 223
+          },
+          "t04": {
+            "selected": 10,
+            "required_ok": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 218
+          }
+        }
+      },
+      "224-fixed_boundary_ordinary-prefix": {
+        "required_retention": 1.0,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 5.0,
+        "avg_tokens": 221.2,
+        "max_tokens": 223,
+        "rows": {
+          "t01": {
+            "selected": 10,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 223
+          },
+          "t02": {
+            "selected": 10,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 221
+          },
+          "t03": {
+            "selected": 10,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 223
+          },
+          "t04": {
+            "selected": 10,
+            "required_ok": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 218
+          }
+        }
+      },
+      "256-ordinary_boundary-greedy": {
+        "required_retention": 1.0,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 8.25,
+        "avg_tokens": 248.0,
+        "max_tokens": 250,
+        "rows": {
+          "t01": {
+            "selected": 13,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t02": {
+            "selected": 13,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 248
+          },
+          "t03": {
+            "selected": 13,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t04": {
+            "selected": 13,
+            "required_ok": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 244
+          }
+        }
+      },
+      "256-ordinary_boundary-prefix": {
+        "required_retention": 1.0,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 8.25,
+        "avg_tokens": 248.0,
+        "max_tokens": 250,
+        "rows": {
+          "t01": {
+            "selected": 13,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t02": {
+            "selected": 13,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 248
+          },
+          "t03": {
+            "selected": 13,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t04": {
+            "selected": 13,
+            "required_ok": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 244
+          }
+        }
+      },
+      "256-fixed_boundary_ordinary-greedy": {
+        "required_retention": 1.0,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 7.75,
+        "avg_tokens": 247.2,
+        "max_tokens": 250,
+        "rows": {
+          "t01": {
+            "selected": 13,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t02": {
+            "selected": 13,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 248
+          },
+          "t03": {
+            "selected": 13,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t04": {
+            "selected": 12,
+            "required_ok": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 241
+          }
+        }
+      },
+      "256-fixed_boundary_ordinary-prefix": {
+        "required_retention": 1.0,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 7.75,
+        "avg_tokens": 247.2,
+        "max_tokens": 250,
+        "rows": {
+          "t01": {
+            "selected": 13,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t02": {
+            "selected": 13,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 248
+          },
+          "t03": {
+            "selected": 13,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t04": {
+            "selected": 12,
+            "required_ok": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 241
+          }
+        }
+      },
+      "320-ordinary_boundary-greedy": {
+        "required_retention": 1.0,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 8.25,
+        "avg_tokens": 252.8,
+        "max_tokens": 263,
+        "rows": {
+          "t01": {
+            "selected": 13,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t02": {
+            "selected": 13,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 248
+          },
+          "t03": {
+            "selected": 13,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t04": {
+            "selected": 14,
+            "required_ok": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 263
+          }
+        }
+      },
+      "320-ordinary_boundary-prefix": {
+        "required_retention": 1.0,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 8.25,
+        "avg_tokens": 252.8,
+        "max_tokens": 263,
+        "rows": {
+          "t01": {
+            "selected": 13,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t02": {
+            "selected": 13,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 248
+          },
+          "t03": {
+            "selected": 13,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t04": {
+            "selected": 14,
+            "required_ok": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 263
+          }
+        }
+      },
+      "320-fixed_boundary_ordinary-greedy": {
+        "required_retention": 1.0,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 8.25,
+        "avg_tokens": 252.8,
+        "max_tokens": 263,
+        "rows": {
+          "t01": {
+            "selected": 13,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t02": {
+            "selected": 13,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 248
+          },
+          "t03": {
+            "selected": 13,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t04": {
+            "selected": 14,
+            "required_ok": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 263
+          }
+        }
+      },
+      "320-fixed_boundary_ordinary-prefix": {
+        "required_retention": 1.0,
+        "boundary_retained": "2/2",
+        "avg_ordinary": 8.25,
+        "avg_tokens": 252.8,
+        "max_tokens": 263,
+        "rows": {
+          "t01": {
+            "selected": 13,
+            "required_ok": [
+              "F1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t02": {
+            "selected": 13,
+            "required_ok": [
+              "F3",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 248
+          },
+          "t03": {
+            "selected": 13,
+            "required_ok": [
+              "B1",
+              "communication_style",
+              "nickname",
+              "strategy_preference"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 250
+          },
+          "t04": {
+            "selected": 14,
+            "required_ok": [
+              "B1",
+              "advice_style",
+              "career_development"
+            ],
+            "required_missing": [],
+            "boundary": true,
+            "tokens": 263
+          }
+        }
+      }
+    }
+  }
+}

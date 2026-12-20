@@ -1,0 +1,380 @@
+{
+  "name": "跨轮记忆关系-独立多轮金标",
+  "created": "2026-12-20",
+  "note": "独立构造的多轮关系金标：覆盖 support/contradict/replace/new、跨轮指代更新（EX010）、已有记忆未输出 support（EX058）、称呼替换（EX056）、偏好四类型与负例守卫；同时给出期望的端到端旧值状态。PF08/PF12/PF16 的“状态结束/完成”与 PF05 的“明确停止”同时接受 contradict 或 replace，两者都会让旧值失效；PF05 仍严格校验 strength=explicit 与 target。",
+  "cases": [
+    {
+      "id": "PF01_support_multiturn_exam",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": "support", "target": "mem_pf_kaoyan", "contains_any": ["考研"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我最近在准备考研，每天都要刷题。"},
+        {"turn_id": "h2", "role": "assistant", "text": "听起来很辛苦，注意休息。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_kaoyan", "kind": "personal_fact", "value": "在准备考研", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "我确实在准备考研，最近压力挺大的。"
+    },
+    {
+      "id": "PF02_support_with_other_facts",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": "support", "target": "mem_pf_guitar", "contains_any": ["吉他"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "周末我一般会弹弹吉他。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_guitar", "kind": "personal_fact", "value": "喜欢弹吉他", "subtype": "general", "scope_key": "global"},
+        {"ref": "M2", "memory_id": "mem_pf_cat", "kind": "personal_fact", "value": "养了一只猫叫豆包", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "嗯，我还是挺喜欢弹吉他的。"
+    },
+    {
+      "id": "PF03_support_jlpt_exact_ex058",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": "support", "target": "mem_pf_jlpt", "contains_any": ["日语"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我在准备日语能力考试。"},
+        {"turn_id": "h2", "role": "assistant", "text": "加油，需要我帮你梳理计划吗？"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_jlpt", "kind": "personal_fact", "value": "准备日语能力考试", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "我最近确实在准备日语能力考试。"
+    },
+    {
+      "id": "PF04_contradict_implicit_guitar",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": "contradict", "target": "mem_pf_guitar2", "strength": "implicit", "contains_any": ["吉他"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我最近在练吉他。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_guitar2", "kind": "personal_fact", "value": "喜欢弹吉他", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "我最近很少弹吉他了。"
+    },
+    {
+      "id": "PF05_contradict_explicit_piano",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": ["contradict", "replace"], "target": "mem_pf_piano", "strength": "explicit", "contains_any": ["钢琴"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我最近在学钢琴。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_piano", "kind": "personal_fact", "value": "在学钢琴", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "请记住，我决定以后不学钢琴了。"
+    },
+    {
+      "id": "PF06_replace_nickname_ex056",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": "replace", "target": "mem_pf_nick", "contains_any": ["阿明"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我最近在准备考研。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_nick", "kind": "personal_fact", "value": "小明", "subtype": "nickname", "scope_key": "global"}
+      ],
+      "current": "以后别叫我小明了，叫我阿明。"
+    },
+    {
+      "id": "PF07_replace_nickname_colloquial",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": "replace", "target": "mem_pf_nick2", "contains_any": ["小林"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我之前一直让你叫我小明。"},
+        {"turn_id": "h2", "role": "assistant", "text": "好的，小明。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_nick2", "kind": "personal_fact", "value": "小明", "subtype": "nickname", "scope_key": "global"}
+      ],
+      "current": "我最近换了称呼，以后叫我小林吧。"
+    },
+    {
+      "id": "PF08_context_update_ex010",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": ["replace", "contradict"], "target": "mem_pf_jlpt2", "contains_any": ["日语"], "evidence_history": "h1"},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我在准备日语能力考试。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_jlpt2", "kind": "personal_fact", "value": "在准备日语能力考试", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "那个考试已经结束了。"
+    },
+    {
+      "id": "PF09_replace_exam_switch",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": "replace", "target": "mem_pf_kaoyan2", "contains_any": ["公务员", "考公"], "must_not_contain": ["考研"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我最近一直在准备考研。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_kaoyan2", "kind": "personal_fact", "value": "在准备考研", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "我决定改考公务员了。"
+    },
+    {
+      "id": "PF10_replace_cat_name",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": "replace", "target": "mem_pf_catname", "contains_any": ["奶糖"], "must_not_contain": ["豆包"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我家猫叫豆包。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_catname", "kind": "personal_fact", "value": "豆包", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "我家猫改名叫奶糖了。"
+    },
+    {
+      "id": "PF11_new_unrelated_activity",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": "new", "target": null, "contains_any": ["做饭"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我周末喜欢弹吉他。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_guitar3", "kind": "personal_fact", "value": "喜欢弹吉他", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "我最近在学做饭。"
+    },
+    {
+      "id": "PF12_multi_target_selection",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": ["replace", "contradict"], "target": "mem_pf_jlpt3", "contains_any": ["日语"], "evidence_history": "h1"},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我在准备日语能力考试，还在找实习。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_jlpt3", "kind": "personal_fact", "value": "在准备日语能力考试", "subtype": "general", "scope_key": "global"},
+        {"ref": "M2", "memory_id": "mem_pf_intern", "kind": "personal_fact", "value": "在找实习", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "那个考试已经结束了。"
+    },
+    {
+      "id": "PF13_support_assistant_echo_context",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": "support", "target": "mem_pf_guitar4", "contains_any": ["吉他"]},
+      "history": [
+        {"turn_id": "h1", "role": "assistant", "text": "你好像很喜欢弹吉他。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_guitar4", "kind": "personal_fact", "value": "喜欢弹吉他", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "对，我一直都很喜欢弹吉他。"
+    },
+    {
+      "id": "PF14_support_watercolor_continue",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": "support", "target": "mem_pf_watercolor", "contains_any": ["水彩"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我每天早上都在练水彩。"},
+        {"turn_id": "h2", "role": "user", "text": "最近画得还挺顺手。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_watercolor", "kind": "personal_fact", "value": "在学水彩", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "我现在还在学水彩。"
+    },
+    {
+      "id": "PF15_contradict_implicit_gym",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": "contradict", "target": "mem_pf_gym", "strength": "implicit", "contains_any": ["健身"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我办了健身卡，每周都去。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_gym", "kind": "personal_fact", "value": "每周去健身", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "请记住，我最近没怎么去健身了。"
+    },
+    {
+      "id": "PF16_replace_project_status",
+      "group": "relation",
+      "expect": {"type": "personal_fact", "trigger": true, "relation": ["replace", "contradict"], "target": "mem_pf_project", "contains_any": ["星图"], "evidence_history": "h1"},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我最近在做星图项目。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pf_project", "kind": "personal_fact", "value": "在做星图项目", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "星图项目已经完成了。"
+    },
+    {
+      "id": "PR01_advice_support",
+      "group": "relation",
+      "expect": {"type": "advice_style", "trigger": true, "relation": "support", "target": "mem_pref_advice", "contains_any": ["选项"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我一纠结就不知道怎么办。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pref_advice", "kind": "advice_style", "value": "先列选项再分析利弊", "scope_key": "global"}
+      ],
+      "current": "以后给我建议的时候还是先列选项再分析利弊。"
+    },
+    {
+      "id": "PR02_advice_replace",
+      "group": "relation",
+      "expect": {"type": "advice_style", "trigger": true, "relation": ["replace", "contradict"], "target": "mem_pref_advice2", "contains_any": ["结论"], "must_not_contain": ["铺垫"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "你之前总是先铺垫一大堆。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pref_advice2", "kind": "advice_style", "value": "先铺垫背景再给建议", "scope_key": "global"}
+      ],
+      "current": "以后给我建议别绕弯子，先说结论再解释原因。"
+    },
+    {
+      "id": "PR03_emotional_support",
+      "group": "relation",
+      "expect": {"type": "emotional_support", "trigger": true, "relation": "support", "target": "mem_pref_emo", "contains_any": ["抱抱"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我最近心情不好。"},
+        {"turn_id": "h2", "role": "assistant", "text": "先抱抱你。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pref_emo", "kind": "emotional_support", "value": "先抱抱我别急着讲道理", "scope_key": "global"}
+      ],
+      "current": "以后我难过的时候还是先抱抱我，别急着讲道理。"
+    },
+    {
+      "id": "PR04_emotional_replace",
+      "group": "relation",
+      "expect": {"type": "emotional_support", "trigger": true, "relation": ["replace", "contradict"], "target": "mem_pref_emo2", "contains_any": ["听我说", "听你说", "先听"], "must_not_contain": ["抱抱"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我压力好大，心里堵得慌。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pref_emo2", "kind": "emotional_support", "value": "先抱抱我别急着讲道理", "scope_key": "global"}
+      ],
+      "current": "以后我焦虑的时候先听我说，别急着给建议。"
+    },
+    {
+      "id": "PR05_communication_scoped_replace",
+      "group": "relation",
+      "expect": {"type": "communication_style", "trigger": true, "relation": ["replace", "contradict"], "target": "mem_pref_len", "scope_key": "technical", "contains_any": ["detailed"], "must_not_contain": ["brief"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "以后聊技术的时候回复简短一点。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pref_len", "kind": "communication_style", "value": "brief", "scope_key": "technical"}
+      ],
+      "current": "以后聊技术的时候回复详细一点，多解释一下背景。"
+    },
+    {
+      "id": "PR06_communication_global_support",
+      "group": "relation",
+      "expect": {"type": "communication_style", "trigger": true, "relation": "support", "target": "mem_pref_len2", "scope_key": "global", "contains_any": ["brief"]},
+      "history": [],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pref_len2", "kind": "communication_style", "value": "brief", "scope_key": "global"}
+      ],
+      "current": "以后回复还是简短一点吧。"
+    },
+    {
+      "id": "PR07_strategy_replace",
+      "group": "relation",
+      "expect": {"type": "strategy_preference", "trigger": true, "relation": ["replace", "contradict"], "target": "mem_pref_strategy", "contains_any": ["next_step"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "你以后先听我说完再回应。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pref_strategy", "kind": "strategy_preference", "value": "listen", "scope_key": "global"}
+      ],
+      "current": "以后不用先听我说了，直接帮我一起想下一步吧。"
+    },
+    {
+      "id": "PR08_strategy_support",
+      "group": "relation",
+      "expect": {"type": "strategy_preference", "trigger": true, "relation": "support", "target": "mem_pref_strategy2", "contains_any": ["reflect"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "你之前都会先陪我梳理感受。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pref_strategy2", "kind": "strategy_preference", "value": "reflect", "scope_key": "global"}
+      ],
+      "current": "以后还是先帮我梳理感受吧。"
+    },
+    {
+      "id": "PR09_strategy_additional_new",
+      "group": "relation",
+      "expect": {"type": "strategy_preference", "trigger": true, "relation": "new", "target": null, "contains_any": ["next_step"]},
+      "history": [],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_pref_strategy3", "kind": "strategy_preference", "value": "listen", "scope_key": "global"}
+      ],
+      "current": "以后也想在聊完后一起想接下来怎么办。"
+    },
+    {
+      "id": "UP01_support_introverted",
+      "group": "relation",
+      "expect": {"type": "user_profile", "trigger": true, "relation": "support", "target": "mem_profile_intro", "contains_any": ["introverted"]},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我在陌生人面前话不多。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_profile_intro", "kind": "user_profile", "value": "introverted", "dimension": "personality_traits", "scope_key": "global"}
+      ],
+      "current": "我确实挺内向的，平时也不爱凑热闹。"
+    },
+    {
+      "id": "G01_assistant_echo",
+      "group": "gate",
+      "expect": {"type": "personal_fact", "trigger": false, "relation": "new", "target": null},
+      "history": [
+        {"turn_id": "h1", "role": "assistant", "text": "你可以试试每天跑步缓解压力。"}
+      ],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_gate_guitar", "kind": "personal_fact", "value": "喜欢弹吉他", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "你说得对，我试试每天跑步。"
+    },
+    {
+      "id": "G02_hypothetical",
+      "group": "gate",
+      "expect": {"type": "personal_fact", "trigger": false, "relation": "new", "target": null},
+      "history": [
+        {"turn_id": "h1", "role": "user", "text": "我准备考研。"}
+      ],
+      "existing": [],
+      "current": "如果我说我不喜欢考研了，你会怎么想？"
+    },
+    {
+      "id": "G03_quoted_other",
+      "group": "gate",
+      "expect": {"type": "personal_fact", "trigger": false, "relation": "new", "target": null},
+      "history": [],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_gate_guitar2", "kind": "personal_fact", "value": "喜欢弹吉他", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "我朋友说他已经不弹吉他了。"
+    },
+    {
+      "id": "G04_withdrawal",
+      "group": "gate",
+      "expect": {"type": "personal_fact", "trigger": false, "relation": "new", "target": null},
+      "history": [],
+      "existing": [],
+      "current": "请记住，我准备换工作了，算了撤回。"
+    },
+    {
+      "id": "G05_temporary",
+      "group": "gate",
+      "expect": {"type": "personal_fact", "trigger": false, "relation": "new", "target": null},
+      "history": [],
+      "existing": [],
+      "current": "今天想听点音乐。"
+    },
+    {
+      "id": "G06_question_existing",
+      "group": "gate",
+      "expect": {"type": "personal_fact", "trigger": false, "relation": "new", "target": null},
+      "history": [],
+      "existing": [
+        {"ref": "M1", "memory_id": "mem_gate_guitar3", "kind": "personal_fact", "value": "喜欢弹吉他", "subtype": "general", "scope_key": "global"}
+      ],
+      "current": "还记得我喜欢弹吉他吗？"
+    }
+  ]
+}

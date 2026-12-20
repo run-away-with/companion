@@ -1,0 +1,1231 @@
+{
+  "dataset": "/root/xuan/第二阶段/测试/新数据集/置信度与生命周期-独立金标-2026-12-20.json",
+  "scenario_count": 41,
+  "calibration_count": 20,
+  "holdout_count": 21,
+  "results": {
+    "linear_current": {
+      "policies": {
+        "personal_fact": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.02,
+          "half_life": null,
+          "cap": 10.0,
+          "rule_initial": 3.12
+        },
+        "user_profile": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.012,
+          "half_life": null,
+          "cap": 7.5,
+          "rule_initial": 2.87
+        },
+        "companionship_preference": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.008,
+          "half_life": null,
+          "cap": 6.5,
+          "rule_initial": 2.75
+        },
+        "interaction_boundary": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.003,
+          "half_life": null,
+          "cap": 7.5,
+          "rule_initial": 2.59
+        }
+      },
+      "all": {
+        "precision": 0.84,
+        "recall": 1.0,
+        "f1": 0.913,
+        "exact": "45/49",
+        "exact_rate": 0.9184,
+        "false_recall": 4,
+        "missed_recall": 0,
+        "false_activation": 4,
+        "false_activation_rate": 0.1429,
+        "closed_winner": "1/1",
+        "kind_fp": {
+          "personal_fact": 1,
+          "user_profile": 1,
+          "companionship_preference": 1,
+          "interaction_boundary": 1
+        },
+        "kind_fn": {},
+        "failures": [
+          {
+            "id": "personal_fact-saturated-stale",
+            "day": 300,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 4.0
+            }
+          },
+          {
+            "id": "user_profile-saturated-stale",
+            "day": 300,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 3.9
+            }
+          },
+          {
+            "id": "companionship_preference-saturated-stale",
+            "day": 480,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 2.66
+            }
+          },
+          {
+            "id": "interaction_boundary-saturated-stale",
+            "day": 1200,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 3.9
+            }
+          }
+        ]
+      },
+      "calibration": {
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1": 0.9091,
+        "exact": "22/24",
+        "exact_rate": 0.9167,
+        "false_recall": 2,
+        "missed_recall": 0,
+        "false_activation": 2,
+        "false_activation_rate": 0.1429,
+        "closed_winner": "0/0",
+        "kind_fp": {
+          "personal_fact": 1,
+          "companionship_preference": 1
+        },
+        "kind_fn": {},
+        "failures": [
+          {
+            "id": "personal_fact-saturated-stale",
+            "day": 300,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 4.0
+            }
+          },
+          {
+            "id": "companionship_preference-saturated-stale",
+            "day": 480,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 2.66
+            }
+          }
+        ]
+      },
+      "holdout": {
+        "precision": 0.8462,
+        "recall": 1.0,
+        "f1": 0.9167,
+        "exact": "23/25",
+        "exact_rate": 0.92,
+        "false_recall": 2,
+        "missed_recall": 0,
+        "false_activation": 2,
+        "false_activation_rate": 0.1429,
+        "closed_winner": "1/1",
+        "kind_fp": {
+          "user_profile": 1,
+          "interaction_boundary": 1
+        },
+        "kind_fn": {},
+        "failures": [
+          {
+            "id": "user_profile-saturated-stale",
+            "day": 300,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 3.9
+            }
+          },
+          {
+            "id": "interaction_boundary-saturated-stale",
+            "day": 1200,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 3.9
+            }
+          }
+        ]
+      }
+    },
+    "linear_uniform": {
+      "policies": {
+        "personal_fact": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.02,
+          "half_life": null,
+          "cap": 7.5,
+          "rule_initial": 3.12
+        },
+        "user_profile": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.02,
+          "half_life": null,
+          "cap": 7.5,
+          "rule_initial": 3.12
+        },
+        "companionship_preference": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.02,
+          "half_life": null,
+          "cap": 7.5,
+          "rule_initial": 3.12
+        },
+        "interaction_boundary": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.02,
+          "half_life": null,
+          "cap": 7.5,
+          "rule_initial": 3.12
+        }
+      },
+      "all": {
+        "precision": 0.9286,
+        "recall": 0.619,
+        "f1": 0.7429,
+        "exact": "40/49",
+        "exact_rate": 0.8163,
+        "false_recall": 1,
+        "missed_recall": 8,
+        "false_activation": 1,
+        "false_activation_rate": 0.0357,
+        "closed_winner": "1/1",
+        "kind_fp": {
+          "companionship_preference": 1
+        },
+        "kind_fn": {
+          "personal_fact": 3,
+          "user_profile": 1,
+          "companionship_preference": 1,
+          "interaction_boundary": 3
+        },
+        "failures": [
+          {
+            "id": "personal_fact-accumulate",
+            "day": 0,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.0
+            }
+          },
+          {
+            "id": "personal_fact-normal-fade",
+            "day": 10,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 1.8
+            }
+          },
+          {
+            "id": "personal_fact-recover-after-fade",
+            "day": 60,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 1.8
+            }
+          },
+          {
+            "id": "user_profile-spaced-reinforce",
+            "day": 90,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.3
+            }
+          },
+          {
+            "id": "companionship_preference-implicit-contradict",
+            "day": 10,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 2.8
+            }
+          },
+          {
+            "id": "companionship_preference-recover-after-fade",
+            "day": 150,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.0
+            }
+          },
+          {
+            "id": "interaction_boundary-normal-fade",
+            "day": 100,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 1.0
+            }
+          },
+          {
+            "id": "interaction_boundary-spaced-reinforce",
+            "day": 270,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 1.5
+            }
+          },
+          {
+            "id": "interaction_boundary-recover-after-fade",
+            "day": 200,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 1.5
+            }
+          }
+        ]
+      },
+      "calibration": {
+        "precision": 0.8571,
+        "recall": 0.6,
+        "f1": 0.7059,
+        "exact": "19/24",
+        "exact_rate": 0.7917,
+        "false_recall": 1,
+        "missed_recall": 4,
+        "false_activation": 1,
+        "false_activation_rate": 0.0714,
+        "closed_winner": "0/0",
+        "kind_fp": {
+          "companionship_preference": 1
+        },
+        "kind_fn": {
+          "personal_fact": 3,
+          "companionship_preference": 1
+        },
+        "failures": [
+          {
+            "id": "personal_fact-accumulate",
+            "day": 0,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.0
+            }
+          },
+          {
+            "id": "personal_fact-normal-fade",
+            "day": 10,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 1.8
+            }
+          },
+          {
+            "id": "personal_fact-recover-after-fade",
+            "day": 60,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 1.8
+            }
+          },
+          {
+            "id": "companionship_preference-implicit-contradict",
+            "day": 10,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 2.8
+            }
+          },
+          {
+            "id": "companionship_preference-recover-after-fade",
+            "day": 150,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.0
+            }
+          }
+        ]
+      },
+      "holdout": {
+        "precision": 1.0,
+        "recall": 0.6364,
+        "f1": 0.7778,
+        "exact": "21/25",
+        "exact_rate": 0.84,
+        "false_recall": 0,
+        "missed_recall": 4,
+        "false_activation": 0,
+        "false_activation_rate": 0.0,
+        "closed_winner": "1/1",
+        "kind_fp": {},
+        "kind_fn": {
+          "user_profile": 1,
+          "interaction_boundary": 3
+        },
+        "failures": [
+          {
+            "id": "user_profile-spaced-reinforce",
+            "day": 90,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.3
+            }
+          },
+          {
+            "id": "interaction_boundary-normal-fade",
+            "day": 100,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 1.0
+            }
+          },
+          {
+            "id": "interaction_boundary-spaced-reinforce",
+            "day": 270,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 1.5
+            }
+          },
+          {
+            "id": "interaction_boundary-recover-after-fade",
+            "day": 200,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 1.5
+            }
+          }
+        ]
+      }
+    },
+    "linear_decay_x2": {
+      "policies": {
+        "personal_fact": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.04,
+          "half_life": null,
+          "cap": 10.0,
+          "rule_initial": 3.74
+        },
+        "user_profile": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.024,
+          "half_life": null,
+          "cap": 7.5,
+          "rule_initial": 3.24
+        },
+        "companionship_preference": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.016,
+          "half_life": null,
+          "cap": 6.5,
+          "rule_initial": 3.0
+        },
+        "interaction_boundary": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.006,
+          "half_life": null,
+          "cap": 7.5,
+          "rule_initial": 2.69
+        }
+      },
+      "all": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "exact": "42/49",
+        "exact_rate": 0.8571,
+        "false_recall": 0,
+        "missed_recall": 7,
+        "false_activation": 0,
+        "false_activation_rate": 0.0,
+        "closed_winner": "1/1",
+        "kind_fp": {},
+        "kind_fn": {
+          "personal_fact": 1,
+          "user_profile": 1,
+          "companionship_preference": 3,
+          "interaction_boundary": 2
+        },
+        "failures": [
+          {
+            "id": "personal_fact-recover-after-fade",
+            "day": 60,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.1
+            }
+          },
+          {
+            "id": "user_profile-spaced-reinforce",
+            "day": 90,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.06
+            }
+          },
+          {
+            "id": "companionship_preference-normal-fade",
+            "day": 60,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.24
+            }
+          },
+          {
+            "id": "companionship_preference-spaced-reinforce",
+            "day": 120,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.26
+            }
+          },
+          {
+            "id": "companionship_preference-recover-after-fade",
+            "day": 150,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 1.6
+            }
+          },
+          {
+            "id": "interaction_boundary-normal-fade",
+            "day": 100,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.4
+            }
+          },
+          {
+            "id": "interaction_boundary-spaced-reinforce",
+            "day": 270,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.42
+            }
+          }
+        ]
+      },
+      "calibration": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "exact": "20/24",
+        "exact_rate": 0.8333,
+        "false_recall": 0,
+        "missed_recall": 4,
+        "false_activation": 0,
+        "false_activation_rate": 0.0,
+        "closed_winner": "0/0",
+        "kind_fp": {},
+        "kind_fn": {
+          "personal_fact": 1,
+          "companionship_preference": 3
+        },
+        "failures": [
+          {
+            "id": "personal_fact-recover-after-fade",
+            "day": 60,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.1
+            }
+          },
+          {
+            "id": "companionship_preference-normal-fade",
+            "day": 60,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.24
+            }
+          },
+          {
+            "id": "companionship_preference-spaced-reinforce",
+            "day": 120,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.26
+            }
+          },
+          {
+            "id": "companionship_preference-recover-after-fade",
+            "day": 150,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 1.6
+            }
+          }
+        ]
+      },
+      "holdout": {
+        "precision": 1.0,
+        "recall": 0.7273,
+        "f1": 0.8421,
+        "exact": "22/25",
+        "exact_rate": 0.88,
+        "false_recall": 0,
+        "missed_recall": 3,
+        "false_activation": 0,
+        "false_activation_rate": 0.0,
+        "closed_winner": "1/1",
+        "kind_fp": {},
+        "kind_fn": {
+          "user_profile": 1,
+          "interaction_boundary": 2
+        },
+        "failures": [
+          {
+            "id": "user_profile-spaced-reinforce",
+            "day": 90,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.06
+            }
+          },
+          {
+            "id": "interaction_boundary-normal-fade",
+            "day": 100,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.4
+            }
+          },
+          {
+            "id": "interaction_boundary-spaced-reinforce",
+            "day": 270,
+            "expected": [
+              "A"
+            ],
+            "predicted": [],
+            "scores": {
+              "A": 2.42
+            }
+          }
+        ]
+      }
+    },
+    "linear_decay_half": {
+      "policies": {
+        "personal_fact": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.01,
+          "half_life": null,
+          "cap": 10.0,
+          "rule_initial": 2.81
+        },
+        "user_profile": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.006,
+          "half_life": null,
+          "cap": 7.5,
+          "rule_initial": 2.69
+        },
+        "companionship_preference": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.004,
+          "half_life": null,
+          "cap": 6.5,
+          "rule_initial": 2.62
+        },
+        "interaction_boundary": {
+          "decay_mode": "linear",
+          "decay_per_day": 0.0015,
+          "half_life": null,
+          "cap": 7.5,
+          "rule_initial": 2.55
+        }
+      },
+      "all": {
+        "precision": 0.7778,
+        "recall": 1.0,
+        "f1": 0.875,
+        "exact": "43/49",
+        "exact_rate": 0.8776,
+        "false_recall": 6,
+        "missed_recall": 0,
+        "false_activation": 6,
+        "false_activation_rate": 0.2143,
+        "closed_winner": "1/1",
+        "kind_fp": {
+          "personal_fact": 1,
+          "user_profile": 1,
+          "companionship_preference": 2,
+          "interaction_boundary": 2
+        },
+        "kind_fn": {},
+        "failures": [
+          {
+            "id": "personal_fact-saturated-stale",
+            "day": 300,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 7.0
+            }
+          },
+          {
+            "id": "user_profile-saturated-stale",
+            "day": 300,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 5.7
+            }
+          },
+          {
+            "id": "companionship_preference-normal-fade",
+            "day": 160,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 2.56
+            }
+          },
+          {
+            "id": "companionship_preference-saturated-stale",
+            "day": 480,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 4.58
+            }
+          },
+          {
+            "id": "interaction_boundary-normal-fade",
+            "day": 300,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 2.55
+            }
+          },
+          {
+            "id": "interaction_boundary-saturated-stale",
+            "day": 1200,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 5.7
+            }
+          }
+        ]
+      },
+      "calibration": {
+        "precision": 0.7692,
+        "recall": 1.0,
+        "f1": 0.8696,
+        "exact": "21/24",
+        "exact_rate": 0.875,
+        "false_recall": 3,
+        "missed_recall": 0,
+        "false_activation": 3,
+        "false_activation_rate": 0.2143,
+        "closed_winner": "0/0",
+        "kind_fp": {
+          "personal_fact": 1,
+          "companionship_preference": 2
+        },
+        "kind_fn": {},
+        "failures": [
+          {
+            "id": "personal_fact-saturated-stale",
+            "day": 300,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 7.0
+            }
+          },
+          {
+            "id": "companionship_preference-normal-fade",
+            "day": 160,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 2.56
+            }
+          },
+          {
+            "id": "companionship_preference-saturated-stale",
+            "day": 480,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 4.58
+            }
+          }
+        ]
+      },
+      "holdout": {
+        "precision": 0.7857,
+        "recall": 1.0,
+        "f1": 0.88,
+        "exact": "22/25",
+        "exact_rate": 0.88,
+        "false_recall": 3,
+        "missed_recall": 0,
+        "false_activation": 3,
+        "false_activation_rate": 0.2143,
+        "closed_winner": "1/1",
+        "kind_fp": {
+          "user_profile": 1,
+          "interaction_boundary": 2
+        },
+        "kind_fn": {},
+        "failures": [
+          {
+            "id": "user_profile-saturated-stale",
+            "day": 300,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 5.7
+            }
+          },
+          {
+            "id": "interaction_boundary-normal-fade",
+            "day": 300,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 2.55
+            }
+          },
+          {
+            "id": "interaction_boundary-saturated-stale",
+            "day": 1200,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 5.7
+            }
+          }
+        ]
+      }
+    },
+    "exp_calibrated": {
+      "policies": {
+        "personal_fact": {
+          "decay_mode": "exponential",
+          "decay_per_day": 0.02,
+          "half_life": 95.0,
+          "cap": 10.0,
+          "rule_initial": 3.13
+        },
+        "user_profile": {
+          "decay_mode": "exponential",
+          "decay_per_day": 0.012,
+          "half_life": 158.4,
+          "cap": 7.5,
+          "rule_initial": 2.86
+        },
+        "companionship_preference": {
+          "decay_mode": "exponential",
+          "decay_per_day": 0.008,
+          "half_life": 245.7,
+          "cap": 6.5,
+          "rule_initial": 2.73
+        },
+        "interaction_boundary": {
+          "decay_mode": "exponential",
+          "decay_per_day": 0.003,
+          "half_life": 633.6,
+          "cap": 7.5,
+          "rule_initial": 2.59
+        }
+      },
+      "all": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact": "49/49",
+        "exact_rate": 1.0,
+        "false_recall": 0,
+        "missed_recall": 0,
+        "false_activation": 0,
+        "false_activation_rate": 0.0,
+        "closed_winner": "1/1",
+        "kind_fp": {},
+        "kind_fn": {},
+        "failures": []
+      },
+      "calibration": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact": "24/24",
+        "exact_rate": 1.0,
+        "false_recall": 0,
+        "missed_recall": 0,
+        "false_activation": 0,
+        "false_activation_rate": 0.0,
+        "closed_winner": "0/0",
+        "kind_fp": {},
+        "kind_fn": {},
+        "failures": []
+      },
+      "holdout": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact": "25/25",
+        "exact_rate": 1.0,
+        "false_recall": 0,
+        "missed_recall": 0,
+        "false_activation": 0,
+        "false_activation_rate": 0.0,
+        "closed_winner": "1/1",
+        "kind_fp": {},
+        "kind_fn": {},
+        "failures": []
+      }
+    },
+    "exp_faster_0.8": {
+      "policies": {
+        "personal_fact": {
+          "decay_mode": "exponential",
+          "decay_per_day": 0.02,
+          "half_life": 76.0,
+          "cap": 10.0,
+          "rule_initial": 3.32
+        },
+        "user_profile": {
+          "decay_mode": "exponential",
+          "decay_per_day": 0.012,
+          "half_life": 126.7,
+          "cap": 7.5,
+          "rule_initial": 2.96
+        },
+        "companionship_preference": {
+          "decay_mode": "exponential",
+          "decay_per_day": 0.008,
+          "half_life": 196.6,
+          "cap": 6.5,
+          "rule_initial": 2.79
+        },
+        "interaction_boundary": {
+          "decay_mode": "exponential",
+          "decay_per_day": 0.003,
+          "half_life": 506.9,
+          "cap": 7.5,
+          "rule_initial": 2.61
+        }
+      },
+      "all": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact": "49/49",
+        "exact_rate": 1.0,
+        "false_recall": 0,
+        "missed_recall": 0,
+        "false_activation": 0,
+        "false_activation_rate": 0.0,
+        "closed_winner": "1/1",
+        "kind_fp": {},
+        "kind_fn": {},
+        "failures": []
+      },
+      "calibration": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact": "24/24",
+        "exact_rate": 1.0,
+        "false_recall": 0,
+        "missed_recall": 0,
+        "false_activation": 0,
+        "false_activation_rate": 0.0,
+        "closed_winner": "0/0",
+        "kind_fp": {},
+        "kind_fn": {},
+        "failures": []
+      },
+      "holdout": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact": "25/25",
+        "exact_rate": 1.0,
+        "false_recall": 0,
+        "missed_recall": 0,
+        "false_activation": 0,
+        "false_activation_rate": 0.0,
+        "closed_winner": "1/1",
+        "kind_fp": {},
+        "kind_fn": {},
+        "failures": []
+      }
+    },
+    "exp_slower_1.25": {
+      "policies": {
+        "personal_fact": {
+          "decay_mode": "exponential",
+          "decay_per_day": 0.02,
+          "half_life": 118.8,
+          "cap": 10.0,
+          "rule_initial": 3.0
+        },
+        "user_profile": {
+          "decay_mode": "exponential",
+          "decay_per_day": 0.012,
+          "half_life": 198.0,
+          "cap": 7.5,
+          "rule_initial": 2.79
+        },
+        "companionship_preference": {
+          "decay_mode": "exponential",
+          "decay_per_day": 0.008,
+          "half_life": 307.1,
+          "cap": 6.5,
+          "rule_initial": 2.68
+        },
+        "interaction_boundary": {
+          "decay_mode": "exponential",
+          "decay_per_day": 0.003,
+          "half_life": 792.0,
+          "cap": 7.5,
+          "rule_initial": 2.57
+        }
+      },
+      "all": {
+        "precision": 0.913,
+        "recall": 1.0,
+        "f1": 0.9545,
+        "exact": "47/49",
+        "exact_rate": 0.9592,
+        "false_recall": 2,
+        "missed_recall": 0,
+        "false_activation": 2,
+        "false_activation_rate": 0.0714,
+        "closed_winner": "1/1",
+        "kind_fp": {
+          "user_profile": 1,
+          "interaction_boundary": 1
+        },
+        "kind_fn": {},
+        "failures": [
+          {
+            "id": "user_profile-saturated-stale",
+            "day": 300,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 2.624
+            }
+          },
+          {
+            "id": "interaction_boundary-saturated-stale",
+            "day": 1200,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 2.624
+            }
+          }
+        ]
+      },
+      "calibration": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact": "24/24",
+        "exact_rate": 1.0,
+        "false_recall": 0,
+        "missed_recall": 0,
+        "false_activation": 0,
+        "false_activation_rate": 0.0,
+        "closed_winner": "0/0",
+        "kind_fp": {},
+        "kind_fn": {},
+        "failures": []
+      },
+      "holdout": {
+        "precision": 0.8462,
+        "recall": 1.0,
+        "f1": 0.9167,
+        "exact": "23/25",
+        "exact_rate": 0.92,
+        "false_recall": 2,
+        "missed_recall": 0,
+        "false_activation": 2,
+        "false_activation_rate": 0.1429,
+        "closed_winner": "1/1",
+        "kind_fp": {
+          "user_profile": 1,
+          "interaction_boundary": 1
+        },
+        "kind_fn": {},
+        "failures": [
+          {
+            "id": "user_profile-saturated-stale",
+            "day": 300,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 2.624
+            }
+          },
+          {
+            "id": "interaction_boundary-saturated-stale",
+            "day": 1200,
+            "expected": [],
+            "predicted": [
+              "A"
+            ],
+            "scores": {
+              "A": 2.624
+            }
+          }
+        ]
+      }
+    }
+  }
+}

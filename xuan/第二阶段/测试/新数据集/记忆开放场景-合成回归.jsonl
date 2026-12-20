@@ -1,0 +1,25 @@
+{"query": "假期旅行怎么规划", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "旅行"}
+{"query": "聊旅行预算吧", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "旅行"}
+{"query": "这次别聊旅行", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "global"}
+{"query": "我不想讨论旅行，说说别的", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "global"}
+{"query": "她说“旅行真麻烦”，咱们聊聊", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "global"}
+{"query": "他提到「摄影」，我先不说这个话题", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "global"}
+{"query": "摄影构图怎么练", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "摄影"}
+{"query": "电影叙事怎么入门", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "电影"}
+{"query": "聊电影摄影，各自有什么特点", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "global"}
+{"query": "出门旅拍要带什么", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "global"}
+{"query": "我想讨论露营装备", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "露营"}
+{"query": "露营和电影我都想聊", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "global"}
+{"query": "说说Python里的with", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "Python"}
+{"query": "你了解CPython吗", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "global"}
+{"query": "Python3 和 Java 怎么选", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "global"}
+{"query": "我不聊Python，可以解释代码吗", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "technical"}
+{"query": "最近情绪低落，想倾诉一下", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "emotional_support"}
+{"query": "数据库索引是什么", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "technical"}
+{"query": "今天想聊聊", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "global"}
+{"query": "NOT 片段只是上下文", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "global"}
+{"query": "拍电影的取景方法", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "电影"}
+{"query": "关于考研，有什么规划方法", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "考研"}
+{"query": "自习室安静吗", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "global"}
+{"query": "请别再说考研", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "global"}
+{"query": "我想聊艺术摄影作品", "labels": ["旅行", "摄影", "电影", "露营", "Python", "考研"], "expected": "摄影"}

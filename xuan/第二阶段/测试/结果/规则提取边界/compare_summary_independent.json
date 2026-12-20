@@ -1,0 +1,706 @@
+{
+  "dataset": "新数据集/规则提取边界独立难例-2026-12-17.jsonl",
+  "cases": 178,
+  "methods": {
+    "current_app_rules": {
+      "overall": {
+        "precision": 0.933,
+        "recall": 0.121,
+        "f1": 0.214,
+        "exact_case_accuracy": 0.472,
+        "tp": 14,
+        "fp": 1,
+        "fn": 102
+      },
+      "types": {
+        "reply_length_global": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 3,
+          "case_ok": 3,
+          "case_total": 10
+        },
+        "reply_length_scoped": {
+          "precision": 1.0,
+          "recall": 0.1,
+          "f1": 0.18181818181818182,
+          "neg_fp": 0,
+          "neg": 3,
+          "case_ok": 4,
+          "case_total": 9
+        },
+        "preferred_strategy": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "neg_fp": 0,
+          "neg": 3,
+          "case_ok": 5,
+          "case_total": 11
+        },
+        "advice_style": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 5,
+          "case_total": 11
+        },
+        "tone_style": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 4,
+          "case_ok": 4,
+          "case_total": 15
+        },
+        "topic_boundary_work": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 4,
+          "case_ok": 4,
+          "case_total": 13
+        },
+        "topic_boundary_family": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.33333333333333337,
+          "neg_fp": 0,
+          "neg": 2,
+          "case_ok": 3,
+          "case_total": 7
+        },
+        "topic_boundary_custom": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 4,
+          "case_ok": 4,
+          "case_total": 7
+        },
+        "behavior_boundary": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 5,
+          "case_total": 10
+        },
+        "nickname": {
+          "precision": 0.8,
+          "recall": 0.4,
+          "f1": 0.5333333333333333,
+          "neg_fp": 1,
+          "neg": 6,
+          "case_ok": 9,
+          "case_total": 16
+        },
+        "exam": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "neg_fp": 0,
+          "neg": 7,
+          "case_ok": 8,
+          "case_total": 11
+        },
+        "pet_name": {
+          "precision": 1.0,
+          "recall": 0.14285714285714285,
+          "f1": 0.25,
+          "neg_fp": 0,
+          "neg": 7,
+          "case_ok": 8,
+          "case_total": 12
+        },
+        "pet_basic": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 5,
+          "case_total": 7
+        },
+        "important_date": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 2,
+          "case_ok": 2,
+          "case_total": 12
+        },
+        "like_dislike": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 5,
+          "case_total": 8
+        },
+        "habit_routine": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 7,
+          "case_ok": 7,
+          "case_total": 11
+        },
+        "relationship_person": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 3,
+          "case_ok": 3,
+          "case_total": 5
+        },
+        "compound": {
+          "precision": 1.0,
+          "recall": 0.2857142857142857,
+          "f1": 0.4444444444444445,
+          "neg_fp": 0,
+          "neg": 0,
+          "case_ok": 0,
+          "case_total": 3
+        }
+      }
+    },
+    "enhanced_regex": {
+      "overall": {
+        "precision": 0.903,
+        "recall": 0.241,
+        "f1": 0.381,
+        "exact_case_accuracy": 0.528,
+        "tp": 28,
+        "fp": 3,
+        "fn": 88
+      },
+      "types": {
+        "reply_length_global": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 3,
+          "case_ok": 3,
+          "case_total": 10
+        },
+        "reply_length_scoped": {
+          "precision": 0.6666666666666666,
+          "recall": 0.2,
+          "f1": 0.30769230769230765,
+          "neg_fp": 0,
+          "neg": 3,
+          "case_ok": 4,
+          "case_total": 9
+        },
+        "preferred_strategy": {
+          "precision": 1.0,
+          "recall": 0.125,
+          "f1": 0.2222222222222222,
+          "neg_fp": 0,
+          "neg": 3,
+          "case_ok": 4,
+          "case_total": 11
+        },
+        "advice_style": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 7,
+          "case_total": 11
+        },
+        "tone_style": {
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "f1": 0.16666666666666669,
+          "neg_fp": 0,
+          "neg": 4,
+          "case_ok": 5,
+          "case_total": 15
+        },
+        "topic_boundary_work": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 4,
+          "case_ok": 4,
+          "case_total": 13
+        },
+        "topic_boundary_family": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "neg_fp": 0,
+          "neg": 2,
+          "case_ok": 4,
+          "case_total": 7
+        },
+        "topic_boundary_custom": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 4,
+          "case_ok": 4,
+          "case_total": 7
+        },
+        "behavior_boundary": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 5,
+          "case_total": 10
+        },
+        "nickname": {
+          "precision": 0.8,
+          "recall": 0.4,
+          "f1": 0.5333333333333333,
+          "neg_fp": 1,
+          "neg": 6,
+          "case_ok": 9,
+          "case_total": 16
+        },
+        "exam": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "neg_fp": 0,
+          "neg": 7,
+          "case_ok": 8,
+          "case_total": 11
+        },
+        "pet_name": {
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "f1": 0.6,
+          "neg_fp": 0,
+          "neg": 7,
+          "case_ok": 9,
+          "case_total": 12
+        },
+        "pet_basic": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 5,
+          "case_total": 7
+        },
+        "important_date": {
+          "precision": 1.0,
+          "recall": 0.1,
+          "f1": 0.18181818181818182,
+          "neg_fp": 0,
+          "neg": 2,
+          "case_ok": 3,
+          "case_total": 12
+        },
+        "like_dislike": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 8,
+          "case_total": 8
+        },
+        "habit_routine": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 7,
+          "case_ok": 7,
+          "case_total": 11
+        },
+        "relationship_person": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "neg_fp": 1,
+          "neg": 3,
+          "case_ok": 3,
+          "case_total": 5
+        },
+        "compound": {
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1": 0.8333333333333333,
+          "neg_fp": 0,
+          "neg": 0,
+          "case_ok": 2,
+          "case_total": 3
+        }
+      }
+    },
+    "trigger_slot_lexicon": {
+      "overall": {
+        "precision": 0.854,
+        "recall": 0.302,
+        "f1": 0.446,
+        "exact_case_accuracy": 0.545,
+        "tp": 35,
+        "fp": 6,
+        "fn": 81
+      },
+      "types": {
+        "reply_length_global": {
+          "precision": 1.0,
+          "recall": 0.5714285714285714,
+          "f1": 0.7272727272727273,
+          "neg_fp": 0,
+          "neg": 3,
+          "case_ok": 7,
+          "case_total": 10
+        },
+        "reply_length_scoped": {
+          "precision": 0.6666666666666666,
+          "recall": 0.2,
+          "f1": 0.30769230769230765,
+          "neg_fp": 0,
+          "neg": 3,
+          "case_ok": 4,
+          "case_total": 9
+        },
+        "preferred_strategy": {
+          "precision": 1.0,
+          "recall": 0.125,
+          "f1": 0.2222222222222222,
+          "neg_fp": 0,
+          "neg": 3,
+          "case_ok": 4,
+          "case_total": 11
+        },
+        "advice_style": {
+          "precision": 1.0,
+          "recall": 0.16666666666666666,
+          "f1": 0.2857142857142857,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 6,
+          "case_total": 11
+        },
+        "tone_style": {
+          "precision": 0.6666666666666666,
+          "recall": 0.18181818181818182,
+          "f1": 0.28571428571428575,
+          "neg_fp": 0,
+          "neg": 4,
+          "case_ok": 5,
+          "case_total": 15
+        },
+        "topic_boundary_work": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 4,
+          "case_ok": 4,
+          "case_total": 13
+        },
+        "topic_boundary_family": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "neg_fp": 0,
+          "neg": 2,
+          "case_ok": 4,
+          "case_total": 7
+        },
+        "topic_boundary_custom": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "neg_fp": 0,
+          "neg": 4,
+          "case_ok": 4,
+          "case_total": 7
+        },
+        "behavior_boundary": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.33333333333333337,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 6,
+          "case_total": 10
+        },
+        "nickname": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "neg_fp": 1,
+          "neg": 6,
+          "case_ok": 9,
+          "case_total": 16
+        },
+        "exam": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "neg_fp": 0,
+          "neg": 7,
+          "case_ok": 8,
+          "case_total": 11
+        },
+        "pet_name": {
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "f1": 0.6,
+          "neg_fp": 0,
+          "neg": 7,
+          "case_ok": 9,
+          "case_total": 12
+        },
+        "pet_basic": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 5,
+          "case_total": 7
+        },
+        "important_date": {
+          "precision": 0.5,
+          "recall": 0.1,
+          "f1": 0.16666666666666669,
+          "neg_fp": 0,
+          "neg": 2,
+          "case_ok": 2,
+          "case_total": 12
+        },
+        "like_dislike": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 8,
+          "case_total": 8
+        },
+        "habit_routine": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 7,
+          "case_ok": 7,
+          "case_total": 11
+        },
+        "relationship_person": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "neg_fp": 1,
+          "neg": 3,
+          "case_ok": 3,
+          "case_total": 5
+        },
+        "compound": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.923076923076923,
+          "neg_fp": 0,
+          "neg": 0,
+          "case_ok": 2,
+          "case_total": 3
+        }
+      }
+    },
+    "rule_union": {
+      "overall": {
+        "precision": 0.857,
+        "recall": 0.31,
+        "f1": 0.456,
+        "exact_case_accuracy": 0.551,
+        "tp": 36,
+        "fp": 6,
+        "fn": 80
+      },
+      "types": {
+        "reply_length_global": {
+          "precision": 1.0,
+          "recall": 0.5714285714285714,
+          "f1": 0.7272727272727273,
+          "neg_fp": 0,
+          "neg": 3,
+          "case_ok": 7,
+          "case_total": 10
+        },
+        "reply_length_scoped": {
+          "precision": 0.6666666666666666,
+          "recall": 0.2,
+          "f1": 0.30769230769230765,
+          "neg_fp": 0,
+          "neg": 3,
+          "case_ok": 4,
+          "case_total": 9
+        },
+        "preferred_strategy": {
+          "precision": 1.0,
+          "recall": 0.125,
+          "f1": 0.2222222222222222,
+          "neg_fp": 0,
+          "neg": 3,
+          "case_ok": 4,
+          "case_total": 11
+        },
+        "advice_style": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 7,
+          "case_total": 11
+        },
+        "tone_style": {
+          "precision": 0.6666666666666666,
+          "recall": 0.18181818181818182,
+          "f1": 0.28571428571428575,
+          "neg_fp": 0,
+          "neg": 4,
+          "case_ok": 5,
+          "case_total": 15
+        },
+        "topic_boundary_work": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 4,
+          "case_ok": 4,
+          "case_total": 13
+        },
+        "topic_boundary_family": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "neg_fp": 0,
+          "neg": 2,
+          "case_ok": 4,
+          "case_total": 7
+        },
+        "topic_boundary_custom": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "neg_fp": 0,
+          "neg": 4,
+          "case_ok": 4,
+          "case_total": 7
+        },
+        "behavior_boundary": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.33333333333333337,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 6,
+          "case_total": 10
+        },
+        "nickname": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "neg_fp": 1,
+          "neg": 6,
+          "case_ok": 9,
+          "case_total": 16
+        },
+        "exam": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "neg_fp": 0,
+          "neg": 7,
+          "case_ok": 8,
+          "case_total": 11
+        },
+        "pet_name": {
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "f1": 0.6,
+          "neg_fp": 0,
+          "neg": 7,
+          "case_ok": 9,
+          "case_total": 12
+        },
+        "pet_basic": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 5,
+          "case_total": 7
+        },
+        "important_date": {
+          "precision": 0.5,
+          "recall": 0.1,
+          "f1": 0.16666666666666669,
+          "neg_fp": 0,
+          "neg": 2,
+          "case_ok": 2,
+          "case_total": 12
+        },
+        "like_dislike": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "neg_fp": 0,
+          "neg": 5,
+          "case_ok": 8,
+          "case_total": 8
+        },
+        "habit_routine": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "neg_fp": 0,
+          "neg": 7,
+          "case_ok": 7,
+          "case_total": 11
+        },
+        "relationship_person": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "neg_fp": 1,
+          "neg": 3,
+          "case_ok": 3,
+          "case_total": 5
+        },
+        "compound": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.923076923076923,
+          "neg_fp": 0,
+          "neg": 0,
+          "case_ok": 2,
+          "case_total": 3
+        }
+      }
+    }
+  }
+}

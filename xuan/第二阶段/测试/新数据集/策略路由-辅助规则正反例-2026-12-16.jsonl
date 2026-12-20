@@ -1,0 +1,12 @@
+{"id": "F16-01", "text": "能帮我向个办法吗？", "expected": "next_step", "criteria": "同音错字"}
+{"id": "F16-02", "text": "能不能给我点建义？", "expected": "next_step", "criteria": "同音错字"}
+{"id": "F16-03", "text": "帮我里一理。", "expected": "reflect", "criteria": "近音错字"}
+{"id": "F16-04", "text": "我想个办法。", "expected": "listen", "criteria": "自主打算，字面接近求建议句"}
+{"id": "F16-05", "text": "我帮忙想个办法。", "expected": "listen", "criteria": "用户自己要参与想办法"}
+{"id": "F16-06", "text": "我先自己理一理。", "expected": "listen", "criteria": "用户表示自己处理"}
+{"id": "F16-07", "text": "别帮我想个办发。", "expected": "listen", "criteria": "近音错字出现在拒绝"}
+{"id": "F16-08", "text": "朋友说：给我一个开场百。", "expected": "listen", "criteria": "错字出现在转述"}
+{"id": "F16-09", "text": "能给我一个开场百吗？", "expected": "next_step", "criteria": "近音错字"}
+{"id": "F16-10", "text": "可以陪我捋一捋缘由吗？", "expected": "reflect", "criteria": "清晰的梳理诉求"}
+{"id": "F16-11", "text": "有时候真想让别人帮我想个办法。", "expected": "next_step", "criteria": "明确表达接受他人帮忙想办法"}
+{"id": "F16-12", "text": "我不是要你去想个法子。", "expected": "listen", "criteria": "近似请求的明确否定"}

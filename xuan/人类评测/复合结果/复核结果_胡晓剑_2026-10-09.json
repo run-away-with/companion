@@ -1,0 +1,814 @@
+{
+  "reviewer": "胡晓剑",
+  "exported": "2026-10-09T12:03:12.321Z",
+  "results": [
+    {
+      "id": "val_conv_000008_t3",
+      "group": 1,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_correct",
+        "note": "用户失落，AI感知用户情绪"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000084_t3",
+      "group": 2,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_correct",
+        "note": "状态不对，令人揪心焦虑"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000181_t15",
+      "group": 3,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_correct",
+        "note": "用户夹在家人中间，很焦虑"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000262_t7",
+      "group": 4,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_correct",
+        "note": "AI对用户关心，而不是放松"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000274_t7",
+      "group": 1,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_questionable",
+        "note": "应当是关心而不是自豪与骄傲"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000317_t3",
+      "group": 2,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_correct"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000530_t13",
+      "group": 3,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_questionable",
+        "note": "应当是伤心之类的"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_000041_t11",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "conservative": "direct",
+          "rational": "insufficient"
+        },
+        "note": "第二个并不能体现理智"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_000071_t49",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "introverted": "insufficient"
+        },
+        "note": "应当是焦虑的"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_000236_t1",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "high_emotional_expression": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_000477_t9",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_000815_t3",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "direct",
+          "high_conscientiousness": "direct",
+          "rational": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_001078_t3",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "direct",
+          "introverted": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_001183_t11",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "high_conscientiousness": "direct"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_001609_t33",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "conservative": "direct",
+          "detailed": "direct"
+        },
+        "note": "注意到了细节"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_001682_t15",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "pets": "insufficient",
+          "high_emotional_expression": "weak",
+          "colloquial": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002238_t9",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "high_conscientiousness": "weak",
+          "sensitive": "weak",
+          "rational": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002282_t5",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "high_conscientiousness": "direct",
+          "career_development": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002361_t7",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002405_t13",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "career_development": "direct",
+          "rational": "direct"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002428_t3",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "direct",
+          "direct": "direct"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002893_t11",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "high_conscientiousness": "direct",
+          "detailed": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002923_t7",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "high_conscientiousness": "weak",
+          "sensitive": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_003452_t11",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "weak",
+          "high_emotional_expression": "direct"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_003464_t29",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "conservative": "direct",
+          "assertive": "direct",
+          "career_development": "direct",
+          "rational": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_003910_t5",
+      "group": 2,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_003920_t5",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_003928_t5",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "passing_mention"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_003967_t17",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_004114_t7",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_004115_t7",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "passing_mention"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_004296_t3",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_004467_t19",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_004565_t9",
+      "group": 2,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_004845_t43",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005272_t11",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005336_t45",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005450_t5",
+      "group": 2,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005507_t35",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "passing_mention"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005788_t5",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005854_t7",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005994_t3",
+      "group": 2,
+      "kind": "empty",
+      "answer": {
+        "empty": "unclear"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006400_t7",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "conservative": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006442_t35",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006538_t3",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "reading_writing": "direct",
+          "rational": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006539_t3",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "weak",
+          "art_design": "insufficient",
+          "rational": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006605_t5",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006738_t3",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "passing_mention"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006851_t5",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "brief": "direct"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007054_t11",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "insufficient",
+          "art_design": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007224_t7",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "rational": "direct"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007418_t7",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007530_t11",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007822_t15",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "rational": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007954_t15",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "art_design": "direct"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007987_t9",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "brief": "direct"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_008101_t7",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "art_design": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000050_t5",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "conservative": "insufficient",
+          "rational": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000063_t3",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000065_t3",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "rational": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000069_t3",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "social": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000129_t7",
+      "group": 2,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000141_t19",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000157_t13",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000167_t3",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000242_t7",
+      "group": 2,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000247_t3",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000274_t3",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000297_t15",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000474_t9",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "detailed": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000509_t15",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "film_animation": "direct"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000563_t3",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000609_t7",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "detailed": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000610_t7",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000710_t5",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "rational": "insufficient"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000797_t7",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "brief": "weak"
+        }
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000798_t7",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "rational": "insufficient",
+          "brief": "insufficient"
+        }
+      },
+      "complete": true
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "dataset": "/root/xuan/第二阶段/测试/新数据集/偏好子类价值-独立金标-2026-12-20.json",
+  "before_optimization": {
+    "positive_total": 24,
+    "rule_correct": 24,
+    "rule_recall": 1.0,
+    "rule_wrong_subtype_cases": [
+      {
+        "id": "a01",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a02",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a03",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a04",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a05",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a06",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a07",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a08",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a09",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a10",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a11",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a12",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "e01",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e02",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e03",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e04",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e05",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e06",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e07",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e08",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e09",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e10",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e11",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e12",
+        "predicted": [
+          "emotional_support"
+        ]
+      }
+    ],
+    "rule_negative_fp": [],
+    "trigger_implicit_hits": 6,
+    "trigger_implicit_total": 20,
+    "trigger_implicit_recall": 0.3,
+    "trigger_explicit_hits": 4,
+    "trigger_explicit_total": 4,
+    "trigger_all_hits": 10,
+    "trigger_negative_hits": 2,
+    "trigger_negative_ids": [
+      "n07",
+      "n08"
+    ],
+    "recall_relevant_hits": 22,
+    "recall_relevant_total": 24,
+    "recall_misses": [
+      {
+        "id": "a10",
+        "query": "这个值不值得",
+        "recalled": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "e11",
+        "query": "刚才忍不住哭了",
+        "recalled": [
+          "emotional_support"
+        ]
+      }
+    ],
+    "recall_unrelated_fp": 0,
+    "prompt_value_presence": 24,
+    "dedicated_label_count": 0,
+    "prompt_dedicated_label_count": 0,
+    "avg_rendered_chars": 109.2,
+    "contract_ok": 2,
+    "unique_intent": "24/24"
+  },
+  "after_optimization": {
+    "positive_total": 24,
+    "rule_correct": 24,
+    "rule_recall": 1.0,
+    "rule_wrong_subtype_cases": [
+      {
+        "id": "a01",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a02",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a03",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a04",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a05",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a06",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a07",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a08",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a09",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a10",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a11",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "a12",
+        "predicted": [
+          "advice_style"
+        ]
+      },
+      {
+        "id": "e01",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e02",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e03",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e04",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e05",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e06",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e07",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e08",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e09",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e10",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e11",
+        "predicted": [
+          "emotional_support"
+        ]
+      },
+      {
+        "id": "e12",
+        "predicted": [
+          "emotional_support"
+        ]
+      }
+    ],
+    "rule_negative_fp": [],
+    "trigger_implicit_hits": 20,
+    "trigger_implicit_total": 20,
+    "trigger_implicit_recall": 1.0,
+    "trigger_explicit_hits": 4,
+    "trigger_explicit_total": 4,
+    "trigger_all_hits": 24,
+    "trigger_negative_hits": 0,
+    "trigger_negative_ids": [],
+    "recall_relevant_hits": 24,
+    "recall_relevant_total": 24,
+    "recall_misses": [],
+    "recall_unrelated_fp": 0,
+    "prompt_value_presence": 24,
+    "dedicated_label_count": 24,
+    "prompt_dedicated_label_count": 24,
+    "avg_rendered_chars": 47.7,
+    "contract_ok": 2,
+    "unique_intent": "24/24"
+  }
+}

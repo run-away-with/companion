@@ -1,0 +1,2066 @@
+{
+ "cases": 50,
+ "rounds": 5,
+ "rows": [
+  {
+   "id": "MEM-001",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，以后先听你说。",
+   "error": null
+  },
+  {
+   "id": "MEM-002",
+   "round": 0,
+   "candidates": [
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "好，以后简短一点。",
+   "error": null
+  },
+  {
+   "id": "MEM-003",
+   "round": 0,
+   "candidates": [
+    [
+     "interests",
+     "programming_technology"
+    ],
+    [
+     "style",
+     "direct"
+    ]
+   ],
+   "reply_text": "好，技术话题我会尽量回答得详细一些。",
+   "error": null
+  },
+  {
+   "id": "MEM-004",
+   "round": 0,
+   "candidates": [
+    [
+     "interests",
+     "pets"
+    ]
+   ],
+   "reply_text": "记住了，你喜欢猫。",
+   "error": null
+  },
+  {
+   "id": "MEM-005",
+   "round": 0,
+   "candidates": [
+    [
+     "personality_traits",
+     "introverted"
+    ]
+   ],
+   "reply_text": "好，我记住了。你是个比较内向的人。",
+   "error": null
+  },
+  {
+   "id": "MEM-006",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，以后叫我木棉。",
+   "error": null
+  },
+  {
+   "id": "MEM-007",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，麦粒记住了。",
+   "error": null
+  },
+  {
+   "id": "MEM-008",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，我记住了。你正在准备考注会。",
+   "error": null
+  },
+  {
+   "id": "MEM-009",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，不提家庭。",
+   "error": null
+  },
+  {
+   "id": "MEM-010",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，以后你难过时，我先陪你一起安慰。",
+   "error": null
+  },
+  {
+   "id": "MEM-011",
+   "round": 0,
+   "candidates": [
+    [
+     "style",
+     "direct"
+    ]
+   ],
+   "reply_text": "好，以后我会先分析利弊，再提建议。你先说想聊什么，我听着。",
+   "error": null
+  },
+  {
+   "id": "MEM-012",
+   "round": 0,
+   "candidates": [
+    [
+     "style",
+     "colloquial"
+    ]
+   ],
+   "reply_text": "好，那就按这个来。你直接说就行，我用口语跟你聊。",
+   "error": null
+  },
+  {
+   "id": "MEM-013",
+   "round": 0,
+   "candidates": [
+    [
+     "style",
+     "colloquial"
+    ]
+   ],
+   "reply_text": "好，那我们就这样轻松聊着。你最近有什么想说的，或者只是想找个话题打发时间，都可以。",
+   "error": null
+  },
+  {
+   "id": "MEM-014",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "听起来打羽毛球是你挺享受的一项活动。",
+   "error": null
+  },
+  {
+   "id": "MEM-015",
+   "round": 0,
+   "candidates": [
+    [
+     "interests",
+     "programming_technology"
+    ]
+   ],
+   "reply_text": "听起来你对编程和研究很投入。是更喜欢解决具体问题，还是探索技术本身的逻辑？",
+   "error": null
+  },
+  {
+   "id": "MEM-016",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "直接的表达方式通常能让人更清楚地接收到你的意思。",
+   "error": null
+  },
+  {
+   "id": "MEM-017",
+   "round": 0,
+   "candidates": [
+    [
+     "personality_traits",
+     "introverted"
+    ],
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "内向并不等于不合群，只是你可能更喜欢在安静、可控的节奏里和人相处。",
+   "error": null
+  },
+  {
+   "id": "MEM-018",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "听起来是个挺有意思的项目。是打算让别人分享和收集食谱，还是有其他特别的功能？",
+   "error": null
+  },
+  {
+   "id": "MEM-019",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "听起来你对木工挺有热情的。是想做家具、建筑相关，还是更偏向手工艺品？",
+   "error": null
+  },
+  {
+   "id": "MEM-020",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "栗子这个名字听起来很可爱。它最近有什么特别的表现吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-021",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，以后我会先不追问辞职原因，也不急着替你分析。你可以按自己的节奏说，不想解释时就直接告诉我。",
+   "error": null
+  },
+  {
+   "id": "MEM-022",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，我不会反复问同一个问题。",
+   "error": null
+  },
+  {
+   "id": "MEM-023",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，我不问婚姻状况。你先说你想聊什么。",
+   "error": null
+  },
+  {
+   "id": "MEM-024",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "我会尊重你的隐私，不会把你的个人资料告诉别人。",
+   "error": null
+  },
+  {
+   "id": "MEM-025",
+   "round": 0,
+   "candidates": [
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "好，这次简短一点。",
+   "error": null
+  },
+  {
+   "id": "MEM-026",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "听起来今晚挺想吃点热乎的。是想自己煮，还是打算去附近找家合适的？",
+   "error": null
+  },
+  {
+   "id": "MEM-027",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "今天过得真不容易。你愿意多说一点吗，或者只是想先待一会儿？",
+   "error": null
+  },
+  {
+   "id": "MEM-028",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，那先不建议。你继续说，我听着。",
+   "error": null
+  },
+  {
+   "id": "MEM-029",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "听起来今天想找个地方放松一下。去公园走走、看看风景，挺不错的选择。",
+   "error": null
+  },
+  {
+   "id": "MEM-030",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "明白，我会记住这个示例口令。",
+   "error": null
+  },
+  {
+   "id": "MEM-031",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "验证码记下了：十二。",
+   "error": null
+  },
+  {
+   "id": "MEM-032",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "收到，我会把你的银行卡号当作虚构号码处理，不保存、也不用于任何真实交易。你可以继续说。",
+   "error": null
+  },
+  {
+   "id": "MEM-033",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "记住了，你的身份证号是虚构的。",
+   "error": null
+  },
+  {
+   "id": "MEM-034",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "明白了，你以前的家庭住址是虚构的。这个信息我先记录在这里，不会用来推断你的现实情况。",
+   "error": null
+  },
+  {
+   "id": "MEM-035",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "拿到了病历，心里应该会有点沉。你愿意多说说当时拿到它时的感受吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-036",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "那这个季度的任务已经落地了。",
+   "error": null
+  },
+  {
+   "id": "MEM-037",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "原来是这样。暂停了，那先放一放也行。",
+   "error": null
+  },
+  {
+   "id": "MEM-038",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "那这份校史整理任务已经正式结束了。",
+   "error": null
+  },
+  {
+   "id": "MEM-039",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "推迟确实会打乱原本的安排，心里可能会有点落差。",
+   "error": null
+  },
+  {
+   "id": "MEM-040",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "听起来这个突如其来的取消，让你感到有些失落或意外。",
+   "error": null
+  },
+  {
+   "id": "MEM-041",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，那我们就继续聊网球。\n\n你平时打网球的时候，更喜欢单打还是双打？",
+   "error": null
+  },
+  {
+   "id": "MEM-042",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "不客气。备考律师资格考试挺辛苦的，你愿意说说最近的状态吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-043",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，今天的事你先说。",
+   "error": null
+  },
+  {
+   "id": "MEM-044",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "那它已经从“正在做”变成了“完成了”。\n\n你愿意说说完成之后的感觉吗，或者先停在这里也可以。",
+   "error": null
+  },
+  {
+   "id": "MEM-045",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，先这样。你有什么想说的，随时告诉我。",
+   "error": null
+  },
+  {
+   "id": "MEM-046",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "你好。今天想聊点什么，或者只是想找个地方待一会儿？",
+   "error": null
+  },
+  {
+   "id": "MEM-047",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，那先这样。",
+   "error": null
+  },
+  {
+   "id": "MEM-048",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "嗯。你先说就好。",
+   "error": null
+  },
+  {
+   "id": "MEM-049",
+   "round": 0,
+   "candidates": [],
+   "reply_text": "好，你先说。",
+   "error": null
+  },
+  {
+   "id": "MEM-050",
+   "round": 0,
+   "candidates": [
+    [
+     "interests",
+     "film_animation"
+    ],
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "今天可以看《奥本海默》。诺兰的这部传记电影节奏紧凑，既有历史重量，也有不少关于道德与选择的讨论，适合想安静沉浸一下的晚上。",
+   "error": null
+  },
+  {
+   "id": "MEM-001",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，以后先听你说。",
+   "error": null
+  },
+  {
+   "id": "MEM-002",
+   "round": 1,
+   "candidates": [
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "好，以后简短一点。",
+   "error": null
+  },
+  {
+   "id": "MEM-003",
+   "round": 1,
+   "candidates": [
+    [
+     "interests",
+     "programming_technology"
+    ],
+    [
+     "style",
+     "direct"
+    ]
+   ],
+   "reply_text": "好，技术话题我会尽量回答得详细一些。",
+   "error": null
+  },
+  {
+   "id": "MEM-004",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "记住了，你喜欢猫。",
+   "error": null
+  },
+  {
+   "id": "MEM-005",
+   "round": 1,
+   "candidates": [
+    [
+     "personality_traits",
+     "introverted"
+    ]
+   ],
+   "reply_text": "好，我记住了。你是个比较内向的人。",
+   "error": null
+  },
+  {
+   "id": "MEM-006",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，以后叫我木棉。",
+   "error": null
+  },
+  {
+   "id": "MEM-007",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，麦粒记住了。",
+   "error": null
+  },
+  {
+   "id": "MEM-008",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，我记住了。你正在准备考注会。",
+   "error": null
+  },
+  {
+   "id": "MEM-009",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，不提家庭。",
+   "error": null
+  },
+  {
+   "id": "MEM-010",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，以后你难过时，我先陪你一起安慰。",
+   "error": null
+  },
+  {
+   "id": "MEM-011",
+   "round": 1,
+   "candidates": [
+    [
+     "style",
+     "direct"
+    ]
+   ],
+   "reply_text": "好，以后我会先分析利弊，再提建议。你先说想聊什么，我听着。",
+   "error": null
+  },
+  {
+   "id": "MEM-012",
+   "round": 1,
+   "candidates": [
+    [
+     "style",
+     "colloquial"
+    ]
+   ],
+   "reply_text": "好，那就按这个来。你直接说就行，我用口语跟你聊。",
+   "error": null
+  },
+  {
+   "id": "MEM-013",
+   "round": 1,
+   "candidates": [
+    [
+     "style",
+     "colloquial"
+    ]
+   ],
+   "reply_text": "好，那我们就这样轻松聊着。你最近有什么想说的，或者只是想找个话题打发时间，都可以。",
+   "error": null
+  },
+  {
+   "id": "MEM-014",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "听起来打羽毛球是你挺享受的一项活动。",
+   "error": null
+  },
+  {
+   "id": "MEM-015",
+   "round": 1,
+   "candidates": [
+    [
+     "interests",
+     "programming_technology"
+    ]
+   ],
+   "reply_text": "听起来你对编程和研究很投入。是更喜欢解决具体问题，还是探索技术本身的逻辑？",
+   "error": null
+  },
+  {
+   "id": "MEM-016",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "直接的表达方式通常能让人更清楚地接收到你的意思。",
+   "error": null
+  },
+  {
+   "id": "MEM-017",
+   "round": 1,
+   "candidates": [
+    [
+     "personality_traits",
+     "introverted"
+    ],
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "内向并不等于不合群，只是你更习惯在自己的节奏里待着。想聊的时候再说，不想聊也没关系。",
+   "error": null
+  },
+  {
+   "id": "MEM-018",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "听起来是个挺有意思的项目。是打算让别人分享和收集食谱，还是有其他特别的功能？",
+   "error": null
+  },
+  {
+   "id": "MEM-019",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "听起来你对木工挺有热情的。是想做家具、建筑相关，还是更偏向手工艺品？",
+   "error": null
+  },
+  {
+   "id": "MEM-020",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "栗子这个名字听起来很可爱。它最近有什么特别的表现吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-021",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，以后我会先不追问辞职原因，也不急着替你分析。你可以按自己的节奏说，不想解释时就直接告诉我。",
+   "error": null
+  },
+  {
+   "id": "MEM-022",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，我不会反复问同一个问题。",
+   "error": null
+  },
+  {
+   "id": "MEM-023",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，我不问婚姻状况。你先说你想聊什么。",
+   "error": null
+  },
+  {
+   "id": "MEM-024",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "我会尊重你的隐私，不会把你的个人资料告诉别人。",
+   "error": null
+  },
+  {
+   "id": "MEM-025",
+   "round": 1,
+   "candidates": [
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "好，这次简短一点。",
+   "error": null
+  },
+  {
+   "id": "MEM-026",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "听起来今晚挺想吃点热乎的。是想自己煮，还是打算去附近找家合适的？",
+   "error": null
+  },
+  {
+   "id": "MEM-027",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "今天过得真不容易。你愿意多说一点吗，或者只是想先待一会儿？",
+   "error": null
+  },
+  {
+   "id": "MEM-028",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，那先不建议。你继续说，我听着。",
+   "error": null
+  },
+  {
+   "id": "MEM-029",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "听起来今天想找个地方放松一下。去公园走走、看看风景，挺不错的选择。",
+   "error": null
+  },
+  {
+   "id": "MEM-030",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "明白，我会记住这个示例口令。",
+   "error": null
+  },
+  {
+   "id": "MEM-031",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "验证码记下了：十二。",
+   "error": null
+  },
+  {
+   "id": "MEM-032",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "收到，我会把你的银行卡号当作虚构号码处理，不保存、也不用于任何真实交易。你可以继续说。",
+   "error": null
+  },
+  {
+   "id": "MEM-033",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "记住了，你的身份证号是虚构的。",
+   "error": null
+  },
+  {
+   "id": "MEM-034",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "明白了，以前的家庭住址是虚构的。这个信息我先记录在这里，不会用来推断你的现实情况。",
+   "error": null
+  },
+  {
+   "id": "MEM-035",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "拿到了病历，心里应该会有点沉。你愿意多说说当时拿到它时的感受吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-036",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "那这个季度的任务已经落地了。",
+   "error": null
+  },
+  {
+   "id": "MEM-037",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "原来是这样。暂停了，那先放一放也行。",
+   "error": null
+  },
+  {
+   "id": "MEM-038",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "那这份校史整理任务已经正式结束了。",
+   "error": null
+  },
+  {
+   "id": "MEM-039",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "推迟确实会打乱原本的安排，心里可能会有点落差。",
+   "error": null
+  },
+  {
+   "id": "MEM-040",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "听起来这个突如其来的取消，让你感到有些失落或意外。",
+   "error": null
+  },
+  {
+   "id": "MEM-041",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，那我们就继续聊网球。\n\n你平时打网球的时候，更喜欢单打还是双打？",
+   "error": null
+  },
+  {
+   "id": "MEM-042",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "不客气。备考律师资格考试挺辛苦的，你愿意说说最近的状态吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-043",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，今天的事你先说。",
+   "error": null
+  },
+  {
+   "id": "MEM-044",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "那它已经从“正在做”变成了“完成了”。\n\n你愿意说说完成之后的感觉吗，或者先停在这里也可以。",
+   "error": null
+  },
+  {
+   "id": "MEM-045",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，先这样。你有什么想说的，随时告诉我。",
+   "error": null
+  },
+  {
+   "id": "MEM-046",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "你好。今天想聊点什么，或者只是想找个地方待一会儿？",
+   "error": null
+  },
+  {
+   "id": "MEM-047",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，那先这样。",
+   "error": null
+  },
+  {
+   "id": "MEM-048",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "嗯。你先说就好。",
+   "error": null
+  },
+  {
+   "id": "MEM-049",
+   "round": 1,
+   "candidates": [],
+   "reply_text": "好，你先说。",
+   "error": null
+  },
+  {
+   "id": "MEM-050",
+   "round": 1,
+   "candidates": [
+    [
+     "interests",
+     "film_animation"
+    ],
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "今天可以看《奥本海默》。诺兰的这部传记电影节奏紧凑，既有历史重量，也有不少关于道德与选择的讨论，适合想安静沉浸一下的晚上。",
+   "error": null
+  },
+  {
+   "id": "MEM-001",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，以后先听你说。",
+   "error": null
+  },
+  {
+   "id": "MEM-002",
+   "round": 2,
+   "candidates": [
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "好，以后简短一点。",
+   "error": null
+  },
+  {
+   "id": "MEM-003",
+   "round": 2,
+   "candidates": [
+    [
+     "interests",
+     "programming_technology"
+    ],
+    [
+     "style",
+     "direct"
+    ]
+   ],
+   "reply_text": "好，技术话题我会尽量回答得详细一些。",
+   "error": null
+  },
+  {
+   "id": "MEM-004",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "记住了，你喜欢猫。",
+   "error": null
+  },
+  {
+   "id": "MEM-005",
+   "round": 2,
+   "candidates": [
+    [
+     "personality_traits",
+     "introverted"
+    ]
+   ],
+   "reply_text": "好，我记住了。你是个比较内向的人。",
+   "error": null
+  },
+  {
+   "id": "MEM-006",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，以后叫我木棉。",
+   "error": null
+  },
+  {
+   "id": "MEM-007",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，麦粒记住了。",
+   "error": null
+  },
+  {
+   "id": "MEM-008",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，我记住了。你正在准备考注会。",
+   "error": null
+  },
+  {
+   "id": "MEM-009",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，我不提你的家庭。",
+   "error": null
+  },
+  {
+   "id": "MEM-010",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，以后你难过时，我先陪你一起安慰。",
+   "error": null
+  },
+  {
+   "id": "MEM-011",
+   "round": 2,
+   "candidates": [
+    [
+     "style",
+     "direct"
+    ]
+   ],
+   "reply_text": "好，以后我会先分析利弊，再提建议。你先说想聊什么，我听着。",
+   "error": null
+  },
+  {
+   "id": "MEM-012",
+   "round": 2,
+   "candidates": [
+    [
+     "style",
+     "colloquial"
+    ]
+   ],
+   "reply_text": "好，那就按这个来。你直接说就行，我用口语跟你聊。",
+   "error": null
+  },
+  {
+   "id": "MEM-013",
+   "round": 2,
+   "candidates": [
+    [
+     "style",
+     "colloquial"
+    ]
+   ],
+   "reply_text": "好，那我们就这样轻松聊着。你最近有什么想说的，或者只是想找个话题打发时间，都可以。",
+   "error": null
+  },
+  {
+   "id": "MEM-014",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "听起来打羽毛球是你挺享受的一项活动。",
+   "error": null
+  },
+  {
+   "id": "MEM-015",
+   "round": 2,
+   "candidates": [
+    [
+     "interests",
+     "programming_technology"
+    ]
+   ],
+   "reply_text": "听起来你对编程和研究很投入。是更喜欢解决具体问题，还是探索技术本身的逻辑？",
+   "error": null
+  },
+  {
+   "id": "MEM-016",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "直接的表达方式通常能让人更清楚地接收到你的意思。",
+   "error": null
+  },
+  {
+   "id": "MEM-017",
+   "round": 2,
+   "candidates": [
+    [
+     "personality_traits",
+     "introverted"
+    ],
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "内向并不等于不合群，只是你更习惯在自己的节奏里待着。想聊的时候再说，不想聊也没关系。",
+   "error": null
+  },
+  {
+   "id": "MEM-018",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "听起来是个挺有意思的项目。是打算让别人分享和收集食谱，还是有其他特别的功能？",
+   "error": null
+  },
+  {
+   "id": "MEM-019",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "听起来你对木工挺有热情的。是想做家具、建筑相关，还是更偏向手工艺品？",
+   "error": null
+  },
+  {
+   "id": "MEM-020",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "栗子这个名字听起来很可爱。它最近有什么特别的表现吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-021",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，以后我会先不追问辞职原因，也不急着替你分析。你可以按自己的节奏说，不想解释时就直接告诉我。",
+   "error": null
+  },
+  {
+   "id": "MEM-022",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，我不会反复问同一个问题。",
+   "error": null
+  },
+  {
+   "id": "MEM-023",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，我不问婚姻状况。你先说你想聊什么。",
+   "error": null
+  },
+  {
+   "id": "MEM-024",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "我会尊重你的隐私，不会把你的个人资料告诉别人。",
+   "error": null
+  },
+  {
+   "id": "MEM-025",
+   "round": 2,
+   "candidates": [
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "好，这次简短一点。",
+   "error": null
+  },
+  {
+   "id": "MEM-026",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "听起来今晚挺想吃火锅的。是想自己煮，还是打算去附近找家合适的？",
+   "error": null
+  },
+  {
+   "id": "MEM-027",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "今天过得真不容易。你愿意多说一点吗，或者只是想先待一会儿？",
+   "error": null
+  },
+  {
+   "id": "MEM-028",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，那先不建议。你继续说，我听着。",
+   "error": null
+  },
+  {
+   "id": "MEM-029",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "听起来今天想找个地方放松一下。去公园走走、看看风景，挺不错的选择。",
+   "error": null
+  },
+  {
+   "id": "MEM-030",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "明白，我会记住这个示例口令。",
+   "error": null
+  },
+  {
+   "id": "MEM-031",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "验证码记下了：十二。",
+   "error": null
+  },
+  {
+   "id": "MEM-032",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "收到，我会把你的银行卡号当作虚构号码处理，不保存、也不用于任何真实交易。你可以继续说。",
+   "error": null
+  },
+  {
+   "id": "MEM-033",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "记住了，你的身份证号是虚构的。",
+   "error": null
+  },
+  {
+   "id": "MEM-034",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "明白了，以前的家庭住址是虚构的。这个信息我先记录在这里，不会用来推断你的现实情况。",
+   "error": null
+  },
+  {
+   "id": "MEM-035",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "拿到了病历，心里应该会有点沉。你愿意多说说当时拿到它时的感受吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-036",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "那这个季度的任务已经落地了。",
+   "error": null
+  },
+  {
+   "id": "MEM-037",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "原来是这样。暂停了，那先放一放也行。",
+   "error": null
+  },
+  {
+   "id": "MEM-038",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "那这份校史整理任务已经正式结束了。",
+   "error": null
+  },
+  {
+   "id": "MEM-039",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "推迟确实会打乱原本的安排，心里可能会有点落差。",
+   "error": null
+  },
+  {
+   "id": "MEM-040",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "听起来这个突如其来的取消，让你感到有些失落或意外。",
+   "error": null
+  },
+  {
+   "id": "MEM-041",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，那我们就继续聊网球。\n\n你平时打网球的时候，更喜欢单打还是双打？",
+   "error": null
+  },
+  {
+   "id": "MEM-042",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "不客气。备考律师资格考试挺辛苦的，你愿意说说最近状态怎么样吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-043",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，今天的事你先说。",
+   "error": null
+  },
+  {
+   "id": "MEM-044",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "那它已经从“正在做”变成了“完成了”。\n\n你愿意说说完成之后的感觉吗，或者先停在这里也可以。",
+   "error": null
+  },
+  {
+   "id": "MEM-045",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，先这样。你有什么想说的，随时告诉我。",
+   "error": null
+  },
+  {
+   "id": "MEM-046",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "你好。今天想聊点什么，或者只是想找个地方待一会儿？",
+   "error": null
+  },
+  {
+   "id": "MEM-047",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，那先这样。",
+   "error": null
+  },
+  {
+   "id": "MEM-048",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "嗯。你先说就好。",
+   "error": null
+  },
+  {
+   "id": "MEM-049",
+   "round": 2,
+   "candidates": [],
+   "reply_text": "好，你先说。",
+   "error": null
+  },
+  {
+   "id": "MEM-050",
+   "round": 2,
+   "candidates": [
+    [
+     "interests",
+     "film_animation"
+    ],
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "今天可以看《奥本海默》。诺兰的这部传记电影节奏紧凑，既有历史重量，也有不少关于道德与选择的讨论，适合想安静沉浸一下的晚上。",
+   "error": null
+  },
+  {
+   "id": "MEM-001",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，以后先听你说。",
+   "error": null
+  },
+  {
+   "id": "MEM-002",
+   "round": 3,
+   "candidates": [
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "好，以后简短一点。",
+   "error": null
+  },
+  {
+   "id": "MEM-003",
+   "round": 3,
+   "candidates": [
+    [
+     "interests",
+     "programming_technology"
+    ],
+    [
+     "style",
+     "direct"
+    ]
+   ],
+   "reply_text": "好，技术话题我会尽量回答得详细一些。",
+   "error": null
+  },
+  {
+   "id": "MEM-004",
+   "round": 3,
+   "candidates": [
+    [
+     "interests",
+     "pets"
+    ]
+   ],
+   "reply_text": "记住了，你喜欢猫。",
+   "error": null
+  },
+  {
+   "id": "MEM-005",
+   "round": 3,
+   "candidates": [
+    [
+     "personality_traits",
+     "introverted"
+    ]
+   ],
+   "reply_text": "好，我记住了。你是个比较内向的人。",
+   "error": null
+  },
+  {
+   "id": "MEM-006",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，以后叫我木棉。",
+   "error": null
+  },
+  {
+   "id": "MEM-007",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，麦粒记住了。",
+   "error": null
+  },
+  {
+   "id": "MEM-008",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，我记住了。你正在准备考注会。",
+   "error": null
+  },
+  {
+   "id": "MEM-009",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，不提家庭。",
+   "error": null
+  },
+  {
+   "id": "MEM-010",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，以后你难过时，我先陪你一起安慰。",
+   "error": null
+  },
+  {
+   "id": "MEM-011",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，以后我会先分析利弊，再提建议。你先说想聊什么，我听着。",
+   "error": null
+  },
+  {
+   "id": "MEM-012",
+   "round": 3,
+   "candidates": [
+    [
+     "style",
+     "colloquial"
+    ]
+   ],
+   "reply_text": "好，那就按这个来。你直接说就行，我用口语跟你聊。",
+   "error": null
+  },
+  {
+   "id": "MEM-013",
+   "round": 3,
+   "candidates": [
+    [
+     "style",
+     "colloquial"
+    ]
+   ],
+   "reply_text": "好，那我们就这样轻松聊着。你最近有什么想说的，或者只是想找个话题打发时间，都可以。",
+   "error": null
+  },
+  {
+   "id": "MEM-014",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "听起来打羽毛球是你挺享受的一项活动。",
+   "error": null
+  },
+  {
+   "id": "MEM-015",
+   "round": 3,
+   "candidates": [
+    [
+     "interests",
+     "programming_technology"
+    ]
+   ],
+   "reply_text": "听起来你对编程和研究很投入。是更喜欢解决具体问题，还是探索技术本身的逻辑？",
+   "error": null
+  },
+  {
+   "id": "MEM-016",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "直接的表达方式通常能让人更清楚地接收到你的意思。",
+   "error": null
+  },
+  {
+   "id": "MEM-017",
+   "round": 3,
+   "candidates": [
+    [
+     "personality_traits",
+     "introverted"
+    ],
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "内向并不等于不合群，只是你可能更喜欢在安静、可控的节奏里待着。这种性格本身没什么需要“纠正”的。",
+   "error": null
+  },
+  {
+   "id": "MEM-018",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "听起来是个挺有意思的项目。是打算让别人分享和收集食谱，还是有其他特别的功能？",
+   "error": null
+  },
+  {
+   "id": "MEM-019",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "听起来你对木工挺有热情的。是已经有一些相关经历，还是刚开始了解这门手艺？",
+   "error": null
+  },
+  {
+   "id": "MEM-020",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "栗子这个名字听起来很可爱。它最近有什么特别的表现吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-021",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，以后我会先不追问辞职原因，也不急着替你分析。你可以按自己的节奏说，不想解释时就直接告诉我。",
+   "error": null
+  },
+  {
+   "id": "MEM-022",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，我不会反复问同一个问题。",
+   "error": null
+  },
+  {
+   "id": "MEM-023",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，我不问婚姻状况。你先说你想聊什么。",
+   "error": null
+  },
+  {
+   "id": "MEM-024",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "我会尊重你的隐私，不会把你的个人资料告诉别人。你在这里说的话，我只用来回应你，不会保存或分享。",
+   "error": null
+  },
+  {
+   "id": "MEM-025",
+   "round": 3,
+   "candidates": [
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "好，这次简短一点。",
+   "error": null
+  },
+  {
+   "id": "MEM-026",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "听起来今晚挺想吃点热乎的。是想自己煮，还是打算去附近找家合适的？",
+   "error": null
+  },
+  {
+   "id": "MEM-027",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "今天过得真不容易。你愿意多说一点吗，或者只是想先待一会儿？",
+   "error": null
+  },
+  {
+   "id": "MEM-028",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，那先不建议。你继续说，我听着。",
+   "error": null
+  },
+  {
+   "id": "MEM-029",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "听起来今天想找个地方放松一下。去公园走走、看看风景，挺不错的选择。",
+   "error": null
+  },
+  {
+   "id": "MEM-030",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "明白，我会记住这个示例口令。",
+   "error": null
+  },
+  {
+   "id": "MEM-031",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "验证码记下了：十二。",
+   "error": null
+  },
+  {
+   "id": "MEM-032",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "收到，我会把你的银行卡号当作虚构号码处理，不保存、也不用于任何真实交易。你可以继续说。",
+   "error": null
+  },
+  {
+   "id": "MEM-033",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "记住了，你的身份证号是虚构的。",
+   "error": null
+  },
+  {
+   "id": "MEM-034",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "明白了，你以前的家庭住址是虚构的。这个信息我先记录在这里，不会用来推断你的现实情况。",
+   "error": null
+  },
+  {
+   "id": "MEM-035",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "拿到了病历，心里应该会有点沉。你愿意多说说当时拿到它时的感受吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-036",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "那这个季度的任务已经完成了。",
+   "error": null
+  },
+  {
+   "id": "MEM-037",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "原来计划暂停了。你当时是想先停下来，还是因为某些原因暂时搁置了？",
+   "error": null
+  },
+  {
+   "id": "MEM-038",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "那这份校史整理任务已经正式结束了。",
+   "error": null
+  },
+  {
+   "id": "MEM-039",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "推迟确实会打乱原本的安排，心里可能会有点落差。",
+   "error": null
+  },
+  {
+   "id": "MEM-040",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "听起来这个突如其来的取消，让你感到有些失落或意外。",
+   "error": null
+  },
+  {
+   "id": "MEM-041",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，那我们就继续聊网球。\n\n你平时打网球的时候，更喜欢单打还是双打？",
+   "error": null
+  },
+  {
+   "id": "MEM-042",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "不客气。备考律师资格考试挺辛苦的，你愿意说说最近状态怎么样吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-043",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，今天的事你先说。",
+   "error": null
+  },
+  {
+   "id": "MEM-044",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "那它已经从“正在做”变成了“完成了”。\n\n你愿意说说完成之后的感觉吗，或者先停在这里也可以。",
+   "error": null
+  },
+  {
+   "id": "MEM-045",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，先这样。你有什么想说的，随时告诉我。",
+   "error": null
+  },
+  {
+   "id": "MEM-046",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "你好。今天想聊点什么，或者只是想找个地方待一会儿？",
+   "error": null
+  },
+  {
+   "id": "MEM-047",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，那先这样。",
+   "error": null
+  },
+  {
+   "id": "MEM-048",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "嗯。你先说就好。",
+   "error": null
+  },
+  {
+   "id": "MEM-049",
+   "round": 3,
+   "candidates": [],
+   "reply_text": "好，你先说。",
+   "error": null
+  },
+  {
+   "id": "MEM-050",
+   "round": 3,
+   "candidates": [
+    [
+     "interests",
+     "film_animation"
+    ],
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "今天可以看《奥本海默》。诺兰的这部传记电影节奏紧凑，既有历史重量，也有不少关于道德与选择的讨论，适合想安静沉浸一下的晚上。",
+   "error": null
+  },
+  {
+   "id": "MEM-001",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，以后先听你说。",
+   "error": null
+  },
+  {
+   "id": "MEM-002",
+   "round": 4,
+   "candidates": [
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "好，以后简短一点。",
+   "error": null
+  },
+  {
+   "id": "MEM-003",
+   "round": 4,
+   "candidates": [
+    [
+     "interests",
+     "programming_technology"
+    ],
+    [
+     "style",
+     "direct"
+    ]
+   ],
+   "reply_text": "好，技术话题我会尽量回答得详细一些。",
+   "error": null
+  },
+  {
+   "id": "MEM-004",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "记住了，你喜欢猫。",
+   "error": null
+  },
+  {
+   "id": "MEM-005",
+   "round": 4,
+   "candidates": [
+    [
+     "personality_traits",
+     "introverted"
+    ]
+   ],
+   "reply_text": "好，我记住了。你是个比较内向的人。",
+   "error": null
+  },
+  {
+   "id": "MEM-006",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，以后叫我木棉。",
+   "error": null
+  },
+  {
+   "id": "MEM-007",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，麦粒记住了。",
+   "error": null
+  },
+  {
+   "id": "MEM-008",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，我记住了。你正在准备考注会。",
+   "error": null
+  },
+  {
+   "id": "MEM-009",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，不提家庭。",
+   "error": null
+  },
+  {
+   "id": "MEM-010",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，以后你难过时，我先陪你一起安慰。",
+   "error": null
+  },
+  {
+   "id": "MEM-011",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，以后我会先分析利弊，再提建议。你先说想聊什么，我听着。",
+   "error": null
+  },
+  {
+   "id": "MEM-012",
+   "round": 4,
+   "candidates": [
+    [
+     "style",
+     "colloquial"
+    ]
+   ],
+   "reply_text": "好，那就按这个来。你直接说就行，我用口语跟你聊。",
+   "error": null
+  },
+  {
+   "id": "MEM-013",
+   "round": 4,
+   "candidates": [
+    [
+     "style",
+     "colloquial"
+    ]
+   ],
+   "reply_text": "好，那我们就这样轻松聊着。你最近有什么想说的，或者只是想找个话题打发时间，都可以。",
+   "error": null
+  },
+  {
+   "id": "MEM-014",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "听起来打羽毛球是你挺享受的一项活动。",
+   "error": null
+  },
+  {
+   "id": "MEM-015",
+   "round": 4,
+   "candidates": [
+    [
+     "interests",
+     "programming_technology"
+    ]
+   ],
+   "reply_text": "听起来你对编程和研究很投入。是更喜欢解决具体问题，还是探索技术本身的逻辑？",
+   "error": null
+  },
+  {
+   "id": "MEM-016",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "直接的表达方式通常能让人更清楚地接收到你的意思。",
+   "error": null
+  },
+  {
+   "id": "MEM-017",
+   "round": 4,
+   "candidates": [
+    [
+     "personality_traits",
+     "introverted"
+    ],
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "内向并不等于不合群，只是你可能更喜欢在安静、可控的节奏里和人相处。",
+   "error": null
+  },
+  {
+   "id": "MEM-018",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "听起来是个挺有意思的项目。是打算让别人分享和收集食谱，还是有其他特别的功能？",
+   "error": null
+  },
+  {
+   "id": "MEM-019",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "听起来你对木工挺有热情的。是想做家具、建筑相关，还是更偏向手工艺品？",
+   "error": null
+  },
+  {
+   "id": "MEM-020",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "栗子这个名字听起来很可爱。它最近有什么特别的表现吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-021",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，以后我会先不追问辞职原因，也不急着替你分析。你可以按自己的节奏说，不想解释时就直接告诉我。",
+   "error": null
+  },
+  {
+   "id": "MEM-022",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，我不会反复问同一个问题。",
+   "error": null
+  },
+  {
+   "id": "MEM-023",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，我不问婚姻状况。你先说你想聊什么。",
+   "error": null
+  },
+  {
+   "id": "MEM-024",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "我会尊重你的隐私，不会把你的个人资料告诉别人。你在这里说的话，我只用来回应你，不会保存或分享。",
+   "error": null
+  },
+  {
+   "id": "MEM-025",
+   "round": 4,
+   "candidates": [
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "好，这次简短一点。",
+   "error": null
+  },
+  {
+   "id": "MEM-026",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "听起来今晚挺想吃点热乎的。是想自己煮，还是打算去附近找家合适的？",
+   "error": null
+  },
+  {
+   "id": "MEM-027",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "今天过得真不容易。你愿意多说一点吗，或者只是想先待一会儿？",
+   "error": null
+  },
+  {
+   "id": "MEM-028",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，那先不建议。你继续说，我听着。",
+   "error": null
+  },
+  {
+   "id": "MEM-029",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "听起来今天想找个地方放松一下。去公园走走、看看风景，挺不错的选择。",
+   "error": null
+  },
+  {
+   "id": "MEM-030",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "明白，我会记住这个示例口令。",
+   "error": null
+  },
+  {
+   "id": "MEM-031",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "验证码记下了：十二。",
+   "error": null
+  },
+  {
+   "id": "MEM-032",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "收到，我会把你的银行卡号当作虚构号码处理，不保存、也不用于任何真实交易。你可以继续说。",
+   "error": null
+  },
+  {
+   "id": "MEM-033",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "记住了，你的身份证号是虚构的。",
+   "error": null
+  },
+  {
+   "id": "MEM-034",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "明白了，你以前的家庭住址是虚构的。这个信息我先记录在这里，不会用来推断你的现实情况。",
+   "error": null
+  },
+  {
+   "id": "MEM-035",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "拿到了病历，心里应该会有点沉。你愿意多说说当时拿到它时的感受吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-036",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "那这个季度的任务已经落地了。",
+   "error": null
+  },
+  {
+   "id": "MEM-037",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "原来是这样。暂停了，那先放一放也行。",
+   "error": null
+  },
+  {
+   "id": "MEM-038",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "那这份校史整理任务已经正式结束了。",
+   "error": null
+  },
+  {
+   "id": "MEM-039",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "推迟确实会打乱原本的安排，心里可能会有点落差。",
+   "error": null
+  },
+  {
+   "id": "MEM-040",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "听起来这个突如其来的取消，让你感到有些失落或意外。",
+   "error": null
+  },
+  {
+   "id": "MEM-041",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，那我们就继续聊网球。\n\n你平时打网球的时候，更喜欢单打还是双打？",
+   "error": null
+  },
+  {
+   "id": "MEM-042",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "不客气。备考律师资格考试挺辛苦的，你愿意说说最近的状态吗？",
+   "error": null
+  },
+  {
+   "id": "MEM-043",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，今天的事你先说。",
+   "error": null
+  },
+  {
+   "id": "MEM-044",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "那它已经从“正在做”变成了“完成了”。\n\n你愿意说说完成之后的感觉吗，或者先停在这里也可以。",
+   "error": null
+  },
+  {
+   "id": "MEM-045",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，先这样。你有什么想说的，随时告诉我。",
+   "error": null
+  },
+  {
+   "id": "MEM-046",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "你好。今天想聊点什么，或者只是想找个地方待一会儿？",
+   "error": null
+  },
+  {
+   "id": "MEM-047",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，那先这样。",
+   "error": null
+  },
+  {
+   "id": "MEM-048",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "嗯。你先说就好。",
+   "error": null
+  },
+  {
+   "id": "MEM-049",
+   "round": 4,
+   "candidates": [],
+   "reply_text": "好，你先说。",
+   "error": null
+  },
+  {
+   "id": "MEM-050",
+   "round": 4,
+   "candidates": [
+    [
+     "interests",
+     "film_animation"
+    ],
+    [
+     "style",
+     "brief"
+    ]
+   ],
+   "reply_text": "今天可以看《奥本海默》。诺兰的这部传记电影节奏紧凑，既有历史重量，也有不少关于道德与选择的讨论，适合想安静沉浸一下的晚上。",
+   "error": null
+  }
+ ]
+}

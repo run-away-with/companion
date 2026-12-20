@@ -1,0 +1,271 @@
+{
+  "total": {
+    "tp": 32,
+    "fp": 0,
+    "fn": 3,
+    "cases": 60,
+    "exact": 57,
+    "neg_cases": 23,
+    "neg_fp_cases": 0,
+    "withdraw_ok": 2,
+    "withdraw_total": 2,
+    "mixed_ok": 2,
+    "mixed_total": 2,
+    "errors": [
+      {
+        "id": "BL002",
+        "cell": "personal_fact.set.nickname",
+        "text": "你以后就喊我小七吧。",
+        "expected": [
+          {
+            "type_id": "personal_fact",
+            "operation": "set",
+            "subtype": "nickname",
+            "scope_key": "global",
+            "payload": {
+              "subtype": "nickname",
+              "fact_value": "小七"
+            },
+            "target": null,
+            "all_values": false,
+            "replace_current": true
+          }
+        ],
+        "actual": [],
+        "withdrawn": false,
+        "remaining": "你以后就喊我小七吧",
+        "expected_withdrawn": false,
+        "expected_remaining_contains": null
+      },
+      {
+        "id": "BL018",
+        "cell": "companionship_preference.set.strategy",
+        "text": "以后我想先让你听我说。",
+        "expected": [
+          {
+            "type_id": "companionship_preference",
+            "operation": "set",
+            "subtype": "strategy_preference",
+            "scope_key": "global",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "listen"
+            },
+            "target": null,
+            "all_values": false,
+            "replace_current": true
+          }
+        ],
+        "actual": [],
+        "withdrawn": false,
+        "remaining": "以后我想先让你听我说",
+        "expected_withdrawn": false,
+        "expected_remaining_contains": null
+      },
+      {
+        "id": "BL052",
+        "cell": "clarify",
+        "text": "记住刚才说的。",
+        "expected": [
+          {
+            "type_id": "",
+            "operation": "clarify",
+            "subtype": null,
+            "scope_key": "global",
+            "payload": null,
+            "target": "save",
+            "all_values": false,
+            "replace_current": false
+          }
+        ],
+        "actual": [],
+        "withdrawn": false,
+        "remaining": "记住刚才说的",
+        "expected_withdrawn": false,
+        "expected_remaining_contains": null
+      }
+    ],
+    "precision": 1.0,
+    "recall": 0.9142857142857143,
+    "exact_rate": 0.95,
+    "negative_false_write_cases": 0
+  },
+  "cells": [
+    {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "pos": 2,
+      "neg": 0,
+      "neg_fp": 0,
+      "cell": "clarify",
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 0,
+      "neg_fp": 0,
+      "cell": "companionship_preference.delete.length",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pos": 1,
+      "neg": 0,
+      "neg_fp": 0,
+      "cell": "companionship_preference.delete.strategy",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "companionship_preference.set.length.global",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pos": 1,
+      "neg": 0,
+      "neg_fp": 0,
+      "cell": "companionship_preference.set.length.scoped",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "companionship_preference.set.strategy",
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 1,
+      "neg_fp": 0,
+      "cell": "interaction_boundary.delete",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "interaction_boundary.set.behavior",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "pos": 4,
+      "neg": 3,
+      "neg_fp": 0,
+      "cell": "interaction_boundary.set.topic",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pos": 1,
+      "neg": 0,
+      "neg_fp": 0,
+      "cell": "memory_operation_preference.delete",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 1,
+      "neg_fp": 0,
+      "cell": "memory_operation_preference.set.allow",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 3,
+      "neg_fp": 0,
+      "cell": "memory_operation_preference.set.avoid",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 1,
+      "neg_fp": 0,
+      "cell": "personal_fact.delete.general",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pos": 3,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "personal_fact.delete.nickname",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "personal_fact.set.general",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "pos": 5,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "personal_fact.set.nickname",
+      "precision": 1.0,
+      "recall": 0.8
+    }
+  ]
+}

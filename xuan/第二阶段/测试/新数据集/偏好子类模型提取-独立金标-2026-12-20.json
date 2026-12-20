@@ -1,0 +1,193 @@
+{
+  "description": "advice_style / emotional_support 模型兜底通道独立金标：正向语句均不被 Rule A 命中但触发后台模型；负例覆盖模型路由与无效提取。",
+  "positives": [
+    {
+      "id": "ma01",
+      "type": "advice_style",
+      "utterance": "以后我让你帮我分析情况时，你先别甩一堆术语，用我能听懂的话讲。",
+      "value": "别甩一堆术语，用我能听懂的话讲"
+    },
+    {
+      "id": "ma02",
+      "type": "advice_style",
+      "utterance": "你以后帮我拿主意时，别只给一个答案，先说说你顾虑在哪。",
+      "value": "别只给一个答案，先说说你顾虑在哪"
+    },
+    {
+      "id": "ma03",
+      "type": "advice_style",
+      "utterance": "以后我拿不定主意找你参谋，你多问我几个关键问题再开口。",
+      "value": "多问我几个关键问题再开口"
+    },
+    {
+      "id": "ma04",
+      "type": "advice_style",
+      "utterance": "你以后帮我出主意的时候，别像念教材一样，先按我的实际情况来讲。",
+      "value": "别像念教材一样，先按我的实际情况来讲"
+    },
+    {
+      "id": "ma05",
+      "type": "advice_style",
+      "utterance": "以后我纠结一个选择，你先把几种走法的后果摆出来，我自己挑。",
+      "value": "先把几种走法的后果摆出来"
+    },
+    {
+      "id": "ma06",
+      "type": "advice_style",
+      "utterance": "你以后帮我参谋事情，能不能先问清背景，再讲你的看法。",
+      "value": "先问清背景，再讲你的看法"
+    },
+    {
+      "id": "ma07",
+      "type": "advice_style",
+      "utterance": "你以后在我拿不定主意的时候，把每一步的利弊摆清楚。",
+      "value": "把每一步的利弊摆清楚"
+    },
+    {
+      "id": "ma08",
+      "type": "advice_style",
+      "utterance": "你以后给建议，不用面面俱到，抓住最关键的那一点就行。",
+      "value": "抓住最关键的那一点，不用面面俱到"
+    },
+    {
+      "id": "ma09",
+      "type": "advice_style",
+      "utterance": "以后我遇到难题找你商量，你多问我几个问题再回答。",
+      "value": "多问我几个问题再回答"
+    },
+    {
+      "id": "ma10",
+      "type": "advice_style",
+      "utterance": "你以后给我出主意时，别把话说得太满，留点余地。",
+      "value": "别把话说得太满，留点余地"
+    },
+    {
+      "id": "ma11",
+      "type": "advice_style",
+      "utterance": "以后我让你帮我比较两个工作，你先把两边的好处坏处列个表。",
+      "value": "先把两边的好处坏处列个表"
+    },
+    {
+      "id": "ma12",
+      "type": "advice_style",
+      "utterance": "你以后帮我做决定前，先问问我最在意什么，再给意见。",
+      "value": "先问问我最在意什么，再给意见"
+    },
+    {
+      "id": "me01",
+      "type": "emotional_support",
+      "utterance": "你以后在我心慌时，不用急着替我判断对错，先听我把事情讲完。",
+      "value": "先听我把事情讲完，不用急着替我判断对错"
+    },
+    {
+      "id": "me02",
+      "type": "emotional_support",
+      "utterance": "以后我委屈得说不出话，你先别忙着问为什么，坐旁边等我说完。",
+      "value": "别忙着问为什么，坐旁边等我说完"
+    },
+    {
+      "id": "me03",
+      "type": "emotional_support",
+      "utterance": "你以后在我情绪低落时，别立刻甩方案，先安静待在我旁边。",
+      "value": "别立刻甩方案，先安静待在我旁边"
+    },
+    {
+      "id": "me04",
+      "type": "emotional_support",
+      "utterance": "以后我紧张得睡不着，你别一直让我放松，就陪我随便聊聊。",
+      "value": "别一直让我放松，陪我随便聊聊"
+    },
+    {
+      "id": "me05",
+      "type": "emotional_support",
+      "utterance": "你以后看到我快哭了，别马上问发生了什么，先递张纸巾坐旁边。",
+      "value": "别马上问发生了什么，先递张纸巾坐旁边"
+    },
+    {
+      "id": "me06",
+      "type": "emotional_support",
+      "utterance": "以后我烦躁得静不下来，你别急着劝我，先听我随便说说。",
+      "value": "别急着劝我，先听我随便说说"
+    },
+    {
+      "id": "me07",
+      "type": "emotional_support",
+      "utterance": "你以后在我郁闷时，别马上教我该怎么做，先安静等我把话讲完。",
+      "value": "别马上教我该怎么做，先安静等我把话讲完"
+    },
+    {
+      "id": "me08",
+      "type": "emotional_support",
+      "utterance": "以后我压力大到喘不过气，你先别急着帮我规划，坐旁边陪我一会。",
+      "value": "先别急着帮我规划，坐旁边陪我一会"
+    },
+    {
+      "id": "me09",
+      "type": "emotional_support",
+      "utterance": "你以后在我心里乱的时候，别急着帮我理顺，先听我把烦心事倒出来。",
+      "value": "别急着帮我理顺，先听我把烦心事倒出来"
+    },
+    {
+      "id": "me10",
+      "type": "emotional_support",
+      "utterance": "以后我半夜睡不着，你别一直让我数羊，陪我聊会儿天。",
+      "value": "别一直让我数羊，陪我聊会儿天"
+    },
+    {
+      "id": "me11",
+      "type": "emotional_support",
+      "utterance": "你以后看我眼圈红了，别忙着说没事，坐旁边等我缓过来。",
+      "value": "别忙着说没事，坐旁边等我缓过来"
+    },
+    {
+      "id": "me12",
+      "type": "emotional_support",
+      "utterance": "以后我情绪很差，你先别急着开导，安静听我说说。",
+      "value": "先别急着开导，安静听我说说"
+    }
+  ],
+  "negatives": [
+    {
+      "id": "mn01",
+      "utterance": "以后别急着给建议。",
+      "expected_type": null,
+      "note": "单轮否定建议节奏，不应写建议方式偏好"
+    },
+    {
+      "id": "mn02",
+      "utterance": "你以后每天提醒我喝水。",
+      "expected_type": null,
+      "note": "提醒任务，不是陪伴偏好"
+    },
+    {
+      "id": "mn03",
+      "utterance": "你以后说话小声点。",
+      "expected_type": null,
+      "note": "与陪伴偏好无关"
+    },
+    {
+      "id": "mn04",
+      "utterance": "以后回复简短一点。",
+      "expected_type": "communication_style",
+      "note": "应路由到回复篇幅，不得写建议方式/情绪支持"
+    },
+    {
+      "id": "mn05",
+      "utterance": "以后先听我说。",
+      "expected_type": "strategy_preference",
+      "note": "应路由到长期陪伴策略"
+    },
+    {
+      "id": "mn06",
+      "utterance": "以后给我下一步建议。",
+      "expected_type": "strategy_preference",
+      "note": "应路由到长期陪伴策略"
+    },
+    {
+      "id": "mn07",
+      "utterance": "以后回答详细一点。",
+      "expected_type": "communication_style",
+      "note": "应路由到回复篇幅"
+    }
+  ]
+}

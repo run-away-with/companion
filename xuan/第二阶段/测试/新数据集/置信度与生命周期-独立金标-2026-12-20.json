@@ -1,0 +1,1705 @@
+{
+  "note": "独立于历史 动态置信记忆实验 数据集；覆盖 4 类记忆的激活、矛盾、规则余量、衰减、饱和失活、间隔强化与恢复。split 仅用于结果分组，不参与调参。",
+  "created_at": "2026-12-20",
+  "scenarios": [
+    {
+      "id": "personal_fact-weak-single",
+      "split": "calibration",
+      "kind": "personal_fact",
+      "description": "单次模型提及未达阈值，不进入召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 0,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "personal_fact-accumulate",
+      "split": "calibration",
+      "kind": "personal_fact",
+      "description": "累计足够支持后激活",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 0,
+          "active": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personal_fact-explicit-contradict",
+      "split": "calibration",
+      "kind": "personal_fact",
+      "description": "激活后显式矛盾，检查点不再召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 10,
+          "memory": "A",
+          "relation": "contradict",
+          "strength": "explicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 10,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "personal_fact-implicit-contradict",
+      "split": "calibration",
+      "kind": "personal_fact",
+      "description": "激活后隐式矛盾，检查点不再召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 10,
+          "memory": "A",
+          "relation": "contradict",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 10,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "personal_fact-rule-margin",
+      "split": "calibration",
+      "kind": "personal_fact",
+      "description": "规则正向写入约 31 天余量：第 25 天可用，第 40 天失活",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "rule"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 25,
+          "active": [
+            "A"
+          ]
+        },
+        {
+          "day": 40,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "personal_fact-normal-fade",
+      "split": "calibration",
+      "kind": "personal_fact",
+      "description": "正常激活后按类型节奏失活：早段召回、长尾不再召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 10,
+          "active": [
+            "A"
+          ]
+        },
+        {
+          "day": 60,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "personal_fact-saturated-stale",
+      "split": "calibration",
+      "kind": "personal_fact",
+      "description": "短时间高频支持达到上限，长期无新证据后不应仍被召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 300,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "personal_fact-spaced-reinforce",
+      "split": "calibration",
+      "kind": "personal_fact",
+      "description": "按合理间隔持续强化，检查点保持召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 20,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 40,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 60,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 60,
+          "active": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personal_fact-recover-after-fade",
+      "split": "calibration",
+      "kind": "personal_fact",
+      "description": "失活后重新出现一次明确支持，可恢复召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 60,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 60,
+          "active": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personal_fact-floor-weak-revive",
+      "split": "calibration",
+      "kind": "personal_fact",
+      "description": "长时间后仅一次弱支持，衰减下限不应让候选被轻易推回阈值",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 300,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 300,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "user_profile-weak-single",
+      "split": "holdout",
+      "kind": "user_profile",
+      "description": "单次模型提及未达阈值，不进入召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 0,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "user_profile-accumulate",
+      "split": "holdout",
+      "kind": "user_profile",
+      "description": "累计足够支持后激活",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 0,
+          "active": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user_profile-explicit-contradict",
+      "split": "holdout",
+      "kind": "user_profile",
+      "description": "激活后显式矛盾，检查点不再召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 10,
+          "memory": "A",
+          "relation": "contradict",
+          "strength": "explicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 10,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "user_profile-implicit-contradict",
+      "split": "holdout",
+      "kind": "user_profile",
+      "description": "激活后隐式矛盾，检查点不再召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 10,
+          "memory": "A",
+          "relation": "contradict",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 10,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "user_profile-rule-margin",
+      "split": "holdout",
+      "kind": "user_profile",
+      "description": "规则正向写入约 31 天余量：第 25 天可用，第 40 天失活",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "rule"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 25,
+          "active": [
+            "A"
+          ]
+        },
+        {
+          "day": 40,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "user_profile-normal-fade",
+      "split": "holdout",
+      "kind": "user_profile",
+      "description": "正常激活后按类型节奏失活：早段召回、长尾不再召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 20,
+          "active": [
+            "A"
+          ]
+        },
+        {
+          "day": 90,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "user_profile-saturated-stale",
+      "split": "holdout",
+      "kind": "user_profile",
+      "description": "短时间高频支持达到上限，长期无新证据后不应仍被召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 300,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "user_profile-spaced-reinforce",
+      "split": "holdout",
+      "kind": "user_profile",
+      "description": "按合理间隔持续强化，检查点保持召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 30,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 60,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 90,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 90,
+          "active": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user_profile-recover-after-fade",
+      "split": "holdout",
+      "kind": "user_profile",
+      "description": "失活后重新出现一次明确支持，可恢复召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 60,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 60,
+          "active": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user_profile-floor-weak-revive",
+      "split": "holdout",
+      "kind": "user_profile",
+      "description": "长时间后仅一次弱支持，衰减下限不应让候选被轻易推回阈值",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 300,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 300,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "companionship_preference-weak-single",
+      "split": "calibration",
+      "kind": "companionship_preference",
+      "description": "单次模型提及未达阈值，不进入召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 0,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "companionship_preference-accumulate",
+      "split": "calibration",
+      "kind": "companionship_preference",
+      "description": "累计足够支持后激活",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 0,
+          "active": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "companionship_preference-explicit-contradict",
+      "split": "calibration",
+      "kind": "companionship_preference",
+      "description": "激活后显式矛盾，检查点不再召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 10,
+          "memory": "A",
+          "relation": "contradict",
+          "strength": "explicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 10,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "companionship_preference-implicit-contradict",
+      "split": "calibration",
+      "kind": "companionship_preference",
+      "description": "激活后隐式矛盾，检查点不再召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 10,
+          "memory": "A",
+          "relation": "contradict",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 10,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "companionship_preference-rule-margin",
+      "split": "calibration",
+      "kind": "companionship_preference",
+      "description": "规则正向写入约 31 天余量：第 25 天可用，第 40 天失活",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "rule"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 25,
+          "active": [
+            "A"
+          ]
+        },
+        {
+          "day": 40,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "companionship_preference-normal-fade",
+      "split": "calibration",
+      "kind": "companionship_preference",
+      "description": "正常激活后按类型节奏失活：早段召回、长尾不再召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 60,
+          "active": [
+            "A"
+          ]
+        },
+        {
+          "day": 160,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "companionship_preference-saturated-stale",
+      "split": "calibration",
+      "kind": "companionship_preference",
+      "description": "短时间高频支持达到上限，长期无新证据后不应仍被召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 480,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "companionship_preference-spaced-reinforce",
+      "split": "calibration",
+      "kind": "companionship_preference",
+      "description": "按合理间隔持续强化，检查点保持召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 30,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 60,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 90,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 120,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 120,
+          "active": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "companionship_preference-recover-after-fade",
+      "split": "calibration",
+      "kind": "companionship_preference",
+      "description": "失活后重新出现一次明确支持，可恢复召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 150,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 150,
+          "active": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "companionship_preference-floor-weak-revive",
+      "split": "calibration",
+      "kind": "companionship_preference",
+      "description": "长时间后仅一次弱支持，衰减下限不应让候选被轻易推回阈值",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 300,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 300,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "interaction_boundary-weak-single",
+      "split": "holdout",
+      "kind": "interaction_boundary",
+      "description": "单次模型提及未达阈值，不进入召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 0,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "interaction_boundary-accumulate",
+      "split": "holdout",
+      "kind": "interaction_boundary",
+      "description": "累计足够支持后激活",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 0,
+          "active": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interaction_boundary-explicit-contradict",
+      "split": "holdout",
+      "kind": "interaction_boundary",
+      "description": "激活后显式矛盾，检查点不再召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 10,
+          "memory": "A",
+          "relation": "contradict",
+          "strength": "explicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 10,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "interaction_boundary-implicit-contradict",
+      "split": "holdout",
+      "kind": "interaction_boundary",
+      "description": "激活后隐式矛盾，检查点不再召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 10,
+          "memory": "A",
+          "relation": "contradict",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 10,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "interaction_boundary-rule-margin",
+      "split": "holdout",
+      "kind": "interaction_boundary",
+      "description": "规则正向写入约 31 天余量：第 25 天可用，第 40 天失活",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "rule"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 25,
+          "active": [
+            "A"
+          ]
+        },
+        {
+          "day": 40,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "interaction_boundary-normal-fade",
+      "split": "holdout",
+      "kind": "interaction_boundary",
+      "description": "正常激活后按类型节奏失活：早段召回、长尾不再召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 100,
+          "active": [
+            "A"
+          ]
+        },
+        {
+          "day": 300,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "interaction_boundary-saturated-stale",
+      "split": "holdout",
+      "kind": "interaction_boundary",
+      "description": "短时间高频支持达到上限，长期无新证据后不应仍被召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 1200,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "interaction_boundary-spaced-reinforce",
+      "split": "holdout",
+      "kind": "interaction_boundary",
+      "description": "按合理间隔持续强化，检查点保持召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 90,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 180,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 270,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 270,
+          "active": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interaction_boundary-recover-after-fade",
+      "split": "holdout",
+      "kind": "interaction_boundary",
+      "description": "失活后重新出现一次明确支持，可恢复召回",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 200,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 200,
+          "active": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interaction_boundary-floor-weak-revive",
+      "split": "holdout",
+      "kind": "interaction_boundary",
+      "description": "长时间后仅一次弱支持，衰减下限不应让候选被轻易推回阈值",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 300,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 300,
+          "active": []
+        }
+      ]
+    },
+    {
+      "id": "preference-winner-highest-score",
+      "split": "holdout",
+      "kind": "companionship_preference",
+      "selection": "single",
+      "description": "单值偏好槽内，多个候选均激活时选当前分数最高者",
+      "events": [
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "A",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "B",
+          "relation": "new",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "B",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "B",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "B",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        },
+        {
+          "day": 0,
+          "memory": "B",
+          "relation": "support",
+          "strength": "implicit",
+          "channel": "model"
+        }
+      ],
+      "checkpoints": [
+        {
+          "day": 0,
+          "active": [
+            "B"
+          ]
+        }
+      ]
+    }
+  ]
+}

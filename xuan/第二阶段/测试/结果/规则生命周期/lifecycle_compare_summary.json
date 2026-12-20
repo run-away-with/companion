@@ -1,0 +1,903 @@
+{
+  "dataset": "/root/xuan/第二阶段/测试/新数据集/规则生命周期管理-2026-12-17.jsonl",
+  "methods": {
+    "current_rules": {
+      "overall": {
+        "precision": 0.808,
+        "recall": 0.6,
+        "f1": 0.689,
+        "exact": 0.685,
+        "exact_cases": 61,
+        "total_cases": 89,
+        "fp": 10
+      },
+      "by_type": {
+        "clarify": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "compound": {
+          "precision": 0.727,
+          "recall": 0.667,
+          "f1": 0.696,
+          "exact": 0.429
+        },
+        "exam": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857,
+          "exact": 0.833
+        },
+        "nickname": {
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.769,
+          "exact": 0.727
+        },
+        "pet_name": {
+          "precision": 0.8,
+          "recall": 0.667,
+          "f1": 0.727,
+          "exact": 0.8
+        },
+        "preferred_strategy": {
+          "precision": 0.714,
+          "recall": 0.556,
+          "f1": 0.625,
+          "exact": 0.667
+        },
+        "reply_length_global": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.667,
+          "exact": 0.778
+        },
+        "reply_length_scoped": {
+          "precision": 0.714,
+          "recall": 0.556,
+          "f1": 0.625,
+          "exact": 0.6
+        },
+        "topic_boundary_family": {
+          "precision": 0.667,
+          "recall": 0.333,
+          "f1": 0.444,
+          "exact": 0.5
+        },
+        "topic_boundary_work": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.667,
+          "exact": 0.625
+        }
+      },
+      "mismatches": [
+        {
+          "id": "GL-04",
+          "type": "reply_length_global",
+          "current": "取消之前的篇幅偏好。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "reply_length_global"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "GL-05",
+          "type": "reply_length_global",
+          "current": "以后不用说得太详细了。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "reply_length_global",
+              "value": "detailed"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "set",
+              "type": "reply_length_global",
+              "value": "detailed"
+            }
+          ]
+        },
+        {
+          "id": "SL-04",
+          "type": "reply_length_scoped",
+          "current": "忘记聊技术时的篇幅偏好。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "reply_length_scoped",
+              "scope": "technical"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "SL-05",
+          "type": "reply_length_scoped",
+          "current": "取消我倾诉时的简短回复。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "reply_length_scoped",
+              "scope": "emotional_support"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "SL-06",
+          "type": "reply_length_scoped",
+          "current": "以后聊技术时不用详细了。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "reply_length_scoped",
+              "scope": "technical",
+              "value": "detailed"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "set",
+              "type": "reply_length_scoped",
+              "value": "detailed",
+              "scope": "technical"
+            }
+          ]
+        },
+        {
+          "id": "SL-07",
+          "type": "reply_length_scoped",
+          "current": "以后我倾诉时不用简短了。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "reply_length_scoped",
+              "scope": "emotional_support",
+              "value": "brief"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "set",
+              "type": "reply_length_scoped",
+              "value": "brief",
+              "scope": "emotional_support"
+            }
+          ]
+        },
+        {
+          "id": "ST-06",
+          "type": "preferred_strategy",
+          "current": "取消之前定的陪伴偏好。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "preferred_strategy"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "ST-07",
+          "type": "preferred_strategy",
+          "current": "以后别先听我说了。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "preferred_strategy",
+              "value": "listen"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "set",
+              "type": "preferred_strategy",
+              "value": "listen"
+            }
+          ]
+        },
+        {
+          "id": "ST-08",
+          "type": "preferred_strategy",
+          "current": "以后不用先帮我梳理了。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "preferred_strategy",
+              "value": "reflect"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "set",
+              "type": "preferred_strategy",
+              "value": "reflect"
+            }
+          ]
+        },
+        {
+          "id": "WB-04",
+          "type": "topic_boundary_work",
+          "current": "取消工作话题边界。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "topic_boundary_work"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "WB-05",
+          "type": "topic_boundary_work",
+          "current": "以后可以主动提工作了。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "topic_boundary_work"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "WB-06",
+          "type": "topic_boundary_work",
+          "current": "以后不用回避工作话题了。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "topic_boundary_work"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "FB-03",
+          "type": "topic_boundary_family",
+          "current": "删除我的家庭话题边界。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "topic_boundary_family"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "clarify"
+            }
+          ]
+        },
+        {
+          "id": "FB-04",
+          "type": "topic_boundary_family",
+          "current": "取消家庭话题边界。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "topic_boundary_family"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "FB-05",
+          "type": "topic_boundary_family",
+          "current": "以后可以聊家里的事了。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "topic_boundary_family"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "FB-06",
+          "type": "topic_boundary_family",
+          "current": "以后可以主动提我的家人了。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "topic_boundary_family"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "NK-03",
+          "type": "nickname",
+          "current": "把我的昵称改成木棉。",
+          "expected": [
+            {
+              "op": "set",
+              "type": "nickname",
+              "value": "木棉"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "NK-06",
+          "type": "nickname",
+          "current": "以后别叫我小竹了。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "nickname"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "NK-11",
+          "type": "nickname",
+          "current": "以后叫我阿林，我的狗叫麦粒。",
+          "expected": [
+            {
+              "op": "set",
+              "type": "nickname",
+              "value": "阿林"
+            },
+            {
+              "op": "set",
+              "type": "pet_name",
+              "value": "麦粒"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "set",
+              "type": "nickname",
+              "value": "阿林"
+            }
+          ]
+        },
+        {
+          "id": "EX-06",
+          "type": "exam",
+          "current": "取消我的备考记录。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "exam"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "EX-08",
+          "type": "exam",
+          "current": "我不考注会了。",
+          "expected": [
+            {
+              "op": "expire",
+              "type": "exam"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "PN-04",
+          "type": "pet_name",
+          "current": "把我家猫的名字改成团子。",
+          "expected": [
+            {
+              "op": "set",
+              "type": "pet_name",
+              "value": "团子"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "set",
+              "type": "nickname",
+              "value": "团子"
+            }
+          ]
+        },
+        {
+          "id": "PN-06",
+          "type": "pet_name",
+          "current": "取消我的宠物名字记录。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "pet_name"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "CL-03",
+          "type": "preferred_strategy",
+          "current": "把刚才记的陪伴偏好删掉吧。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "preferred_strategy"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "CL-04",
+          "type": "compound",
+          "current": "忘记我的备考，但记住我在准备法考。",
+          "expected": [
+            {
+              "op": "set",
+              "type": "exam",
+              "value": "法考"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "delete",
+              "type": "exam"
+            }
+          ]
+        },
+        {
+          "id": "CL-05",
+          "type": "compound",
+          "current": "以后不用先听我说了，改成先帮我梳理。",
+          "expected": [
+            {
+              "op": "set",
+              "type": "preferred_strategy",
+              "value": "reflect"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "set",
+              "type": "preferred_strategy",
+              "value": "listen"
+            }
+          ]
+        },
+        {
+          "id": "CL-06",
+          "type": "compound",
+          "current": "以后我倾诉时不用简短了，聊技术时详细一点。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "reply_length_scoped",
+              "scope": "emotional_support",
+              "value": "brief"
+            },
+            {
+              "op": "set",
+              "type": "reply_length_scoped",
+              "scope": "technical",
+              "value": "detailed"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "set",
+              "type": "reply_length_scoped",
+              "value": "brief",
+              "scope": "emotional_support"
+            },
+            {
+              "op": "set",
+              "type": "reply_length_scoped",
+              "value": "detailed",
+              "scope": "technical"
+            }
+          ]
+        },
+        {
+          "id": "CL-07",
+          "type": "compound",
+          "current": "取消工作话题边界，以后回答简短一点。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "topic_boundary_work"
+            },
+            {
+              "op": "set",
+              "type": "reply_length_global",
+              "value": "brief"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "set",
+              "type": "reply_length_global",
+              "value": "brief"
+            }
+          ]
+        }
+      ]
+    },
+    "regex_patch": {
+      "overall": {
+        "precision": 0.871,
+        "recall": 0.871,
+        "f1": 0.871,
+        "exact": 0.876,
+        "exact_cases": 78,
+        "total_cases": 89,
+        "fp": 9
+      },
+      "by_type": {
+        "clarify": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "compound": {
+          "precision": 0.667,
+          "recall": 0.667,
+          "f1": 0.667,
+          "exact": 0.571
+        },
+        "exam": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "nickname": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857,
+          "exact": 0.818
+        },
+        "pet_name": {
+          "precision": 0.833,
+          "recall": 0.833,
+          "f1": 0.833,
+          "exact": 0.9
+        },
+        "preferred_strategy": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "reply_length_global": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "reply_length_scoped": {
+          "precision": 0.7,
+          "recall": 0.778,
+          "f1": 0.737,
+          "exact": 0.6
+        },
+        "topic_boundary_family": {
+          "precision": 0.857,
+          "recall": 1.0,
+          "f1": 0.923,
+          "exact": 0.875
+        },
+        "topic_boundary_work": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        }
+      },
+      "mismatches": [
+        {
+          "id": "SL-04",
+          "type": "reply_length_scoped",
+          "current": "忘记聊技术时的篇幅偏好。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "reply_length_scoped",
+              "scope": "technical"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "delete",
+              "type": "reply_length_global"
+            }
+          ]
+        },
+        {
+          "id": "SL-05",
+          "type": "reply_length_scoped",
+          "current": "取消我倾诉时的简短回复。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "reply_length_scoped",
+              "scope": "emotional_support"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "SL-06",
+          "type": "reply_length_scoped",
+          "current": "以后聊技术时不用详细了。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "reply_length_scoped",
+              "scope": "technical",
+              "value": "detailed"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "delete",
+              "type": "reply_length_scoped",
+              "value": "detailed",
+              "scope": "technical"
+            },
+            {
+              "op": "delete",
+              "type": "reply_length_global",
+              "value": "detailed"
+            }
+          ]
+        },
+        {
+          "id": "SL-07",
+          "type": "reply_length_scoped",
+          "current": "以后我倾诉时不用简短了。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "reply_length_scoped",
+              "scope": "emotional_support",
+              "value": "brief"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "delete",
+              "type": "reply_length_scoped",
+              "value": "brief",
+              "scope": "emotional_support"
+            },
+            {
+              "op": "delete",
+              "type": "reply_length_global",
+              "value": "brief"
+            }
+          ]
+        },
+        {
+          "id": "FB-03",
+          "type": "topic_boundary_family",
+          "current": "删除我的家庭话题边界。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "topic_boundary_family"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "delete",
+              "type": "topic_boundary_family"
+            },
+            {
+              "op": "clarify"
+            }
+          ]
+        },
+        {
+          "id": "NK-03",
+          "type": "nickname",
+          "current": "把我的昵称改成木棉。",
+          "expected": [
+            {
+              "op": "set",
+              "type": "nickname",
+              "value": "木棉"
+            }
+          ],
+          "predicted": []
+        },
+        {
+          "id": "NK-11",
+          "type": "nickname",
+          "current": "以后叫我阿林，我的狗叫麦粒。",
+          "expected": [
+            {
+              "op": "set",
+              "type": "nickname",
+              "value": "阿林"
+            },
+            {
+              "op": "set",
+              "type": "pet_name",
+              "value": "麦粒"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "set",
+              "type": "nickname",
+              "value": "阿林"
+            }
+          ]
+        },
+        {
+          "id": "PN-04",
+          "type": "pet_name",
+          "current": "把我家猫的名字改成团子。",
+          "expected": [
+            {
+              "op": "set",
+              "type": "pet_name",
+              "value": "团子"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "set",
+              "type": "nickname",
+              "value": "团子"
+            }
+          ]
+        },
+        {
+          "id": "CL-04",
+          "type": "compound",
+          "current": "忘记我的备考，但记住我在准备法考。",
+          "expected": [
+            {
+              "op": "set",
+              "type": "exam",
+              "value": "法考"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "delete",
+              "type": "exam"
+            }
+          ]
+        },
+        {
+          "id": "CL-05",
+          "type": "compound",
+          "current": "以后不用先听我说了，改成先帮我梳理。",
+          "expected": [
+            {
+              "op": "set",
+              "type": "preferred_strategy",
+              "value": "reflect"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "delete",
+              "type": "preferred_strategy",
+              "value": "listen"
+            }
+          ]
+        },
+        {
+          "id": "CL-06",
+          "type": "compound",
+          "current": "以后我倾诉时不用简短了，聊技术时详细一点。",
+          "expected": [
+            {
+              "op": "delete",
+              "type": "reply_length_scoped",
+              "scope": "emotional_support",
+              "value": "brief"
+            },
+            {
+              "op": "set",
+              "type": "reply_length_scoped",
+              "scope": "technical",
+              "value": "detailed"
+            }
+          ],
+          "predicted": [
+            {
+              "op": "delete",
+              "type": "reply_length_scoped",
+              "value": "brief",
+              "scope": "technical"
+            },
+            {
+              "op": "delete",
+              "type": "reply_length_global",
+              "value": "brief"
+            }
+          ]
+        }
+      ]
+    },
+    "trigger_slot_state_machine": {
+      "overall": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact": 1.0,
+        "exact_cases": 89,
+        "total_cases": 89,
+        "fp": 0
+      },
+      "by_type": {
+        "clarify": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "compound": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "exam": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "nickname": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "pet_name": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "preferred_strategy": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "reply_length_global": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "reply_length_scoped": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "topic_boundary_family": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        },
+        "topic_boundary_work": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": 1.0
+        }
+      },
+      "mismatches": []
+    }
+  }
+}

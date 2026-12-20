@@ -1,0 +1,187 @@
+{"id": "RB-001", "items": [{"type": "reply_length_global", "value": "brief"}], "raw": "{\"items\":[{\"type\":\"reply_length_global\",\"value\":\"brief\"}]}"}
+{"id": "RB-002", "items": [{"type": "reply_length_global", "value": "brief"}], "raw": "{\"items\":[{\"type\":\"reply_length_global\",\"value\":\"brief\"}]}"}
+{"id": "RB-003", "items": [{"type": "reply_length_global", "value": "detailed"}], "raw": "{\"items\":[{\"type\":\"reply_length_global\",\"value\":\"detailed\"}]}"}
+{"id": "RB-004", "items": [{"type": "reply_length_global", "value": "detailed"}], "raw": "{\"items\":[{\"type\":\"reply_length_global\",\"value\":\"detailed\"}]}"}
+{"id": "RB-005", "items": [{"type": "reply_length_global", "value": "brief"}], "raw": "{\"items\":[{\"type\":\"reply_length_global\",\"value\":\"brief\"}]}"}
+{"id": "RB-006", "items": [{"type": "reply_length_global", "value": "brief"}], "raw": "{\"items\":[{\"type\":\"reply_length_global\",\"value\":\"brief\"}]}"}
+{"id": "RB-007", "items": [{"type": "reply_length_scoped", "value": "detailed", "scope": "technical"}], "raw": "{\"items\":[{\"type\":\"reply_length_scoped\",\"value\":\"detailed\",\"scope\":\"technical\"}]}"}
+{"id": "RB-008", "items": [{"type": "reply_length_global", "value": "detailed"}], "raw": "{\"items\":[{\"type\":\"reply_length_global\",\"value\":\"detailed\"}]}"}
+{"id": "RB-009", "items": [{"type": "reply_length_global", "value": "brief"}], "raw": "{\"items\":[{\"type\":\"reply_length_global\",\"value\":\"brief\"}]}"}
+{"id": "RB-010", "items": [{"type": "reply_length_scoped", "value": "detailed", "scope": "technical"}], "raw": "{\"items\":[{\"type\":\"reply_length_scoped\",\"value\":\"detailed\",\"scope\":\"technical\"}]}"}
+{"id": "RB-011", "items": [{"type": "reply_length_scoped", "value": "brief", "scope": "technical"}], "raw": "{\"items\":[{\"type\":\"reply_length_scoped\",\"value\":\"brief\",\"scope\":\"technical\"}]}"}
+{"id": "RB-012", "items": [{"type": "reply_length_scoped", "value": "brief", "scope": "emotional_support"}], "raw": "{\"items\":[{\"type\":\"reply_length_scoped\",\"value\":\"brief\",\"scope\":\"emotional_support\"}]}"}
+{"id": "RB-013", "items": [{"type": "reply_length_scoped", "value": "detailed", "scope": "emotional_support"}], "raw": "{\"items\":[{\"type\":\"reply_length_scoped\",\"value\":\"detailed\",\"scope\":\"emotional_support\"}]}"}
+{"id": "RB-014", "items": [{"type": "reply_length_scoped", "value": "detailed", "scope": "technical"}], "raw": "{\"items\":[{\"type\":\"reply_length_scoped\",\"value\":\"detailed\",\"scope\":\"technical\"}]}"}
+{"id": "RB-015", "items": [{"type": "reply_length_scoped", "value": "brief", "scope": "technical"}], "raw": "{\"items\":[{\"type\":\"reply_length_scoped\",\"value\":\"brief\",\"scope\":\"technical\"}]}"}
+{"id": "RB-016", "items": [{"type": "reply_length_scoped", "value": "detailed", "scope": "technical"}], "raw": "{\"items\":[{\"type\":\"reply_length_scoped\",\"value\":\"detailed\",\"scope\":\"technical\"}]}"}
+{"id": "RB-017", "items": [{"type": "reply_length_scoped", "value": "detailed", "scope": "technical"}], "raw": "{\"items\":[{\"type\":\"reply_length_scoped\",\"value\":\"detailed\",\"scope\":\"technical\"}]}"}
+{"id": "RB-018", "items": [{"type": "reply_length_scoped", "value": "detailed", "scope": "technical"}], "raw": "{\"items\":[{\"type\":\"reply_length_scoped\",\"value\":\"detailed\",\"scope\":\"technical\"}]}"}
+{"id": "RB-019", "items": [{"type": "reply_length_scoped", "value": "detailed", "scope": "technical"}], "raw": "{\"items\":[{\"type\":\"reply_length_scoped\",\"value\":\"detailed\",\"scope\":\"technical\"}]}"}
+{"id": "RB-020", "items": [{"type": "preferred_strategy", "value": "listen"}], "raw": "{\"items\":[{\"type\":\"preferred_strategy\",\"value\":\"listen\"}]}"}
+{"id": "RB-021", "items": [{"type": "preferred_strategy", "value": "listen"}], "raw": "{\"items\":[{\"type\":\"preferred_strategy\",\"value\":\"listen\"}]}"}
+{"id": "RB-022", "items": [{"type": "preferred_strategy", "value": "reflect"}], "raw": "{\"items\":[{\"type\":\"preferred_strategy\",\"value\":\"reflect\"}]}"}
+{"id": "RB-023", "items": [{"type": "preferred_strategy", "value": "next_step"}, {"type": "advice_style", "value": "pros_cons"}], "raw": "{\"items\":[{\"type\":\"preferred_strategy\",\"value\":\"next_step\"},{\"type\":\"advice_style\",\"value\":\"pros_cons\"}]}"}
+{"id": "RB-024", "items": [{"type": "preferred_strategy", "value": "next_step"}], "raw": "{\"items\":[{\"type\":\"preferred_strategy\",\"value\":\"next_step\"}]}"}
+{"id": "RB-025", "items": [{"type": "preferred_strategy", "value": "listen"}], "raw": "{\"items\":[{\"type\":\"preferred_strategy\",\"value\":\"listen\"}]}"}
+{"id": "RB-026", "items": [{"type": "preferred_strategy", "value": "listen"}], "raw": "{\"items\":[{\"type\":\"preferred_strategy\",\"value\":\"listen\"}]}"}
+{"id": "RB-027", "items": [{"type": "preferred_strategy", "value": "listen"}], "raw": "{\"items\":[{\"type\":\"preferred_strategy\",\"value\":\"listen\"}]}"}
+{"id": "RB-028", "items": [{"type": "preferred_strategy", "value": "listen"}], "raw": "{\"items\":[{\"type\":\"preferred_strategy\",\"value\":\"listen\"}]}"}
+{"id": "RB-029", "items": [{"type": "preferred_strategy", "value": "listen"}], "raw": "{\"items\":[{\"type\":\"preferred_strategy\",\"value\":\"listen\"}]}"}
+{"id": "RB-030", "items": [{"type": "preferred_strategy", "value": "listen"}], "raw": "{\"items\":[{\"type\":\"preferred_strategy\",\"value\":\"listen\"}]}"}
+{"id": "RB-031", "items": [{"type": "advice_style", "value": "pros_cons"}], "raw": "{\"items\":[{\"type\":\"advice_style\",\"value\":\"pros_cons\"}]}"}
+{"id": "RB-032", "items": [{"type": "advice_style", "value": "direct"}], "raw": "{\"items\":[{\"type\":\"advice_style\",\"value\":\"direct\"}]}"}
+{"id": "RB-033", "items": [{"type": "advice_style", "value": "pros_cons"}], "raw": "{\"items\":[{\"type\":\"advice_style\",\"value\":\"pros_cons\"}]}"}
+{"id": "RB-034", "items": [{"type": "advice_style", "value": "no_advice"}], "raw": "{\"items\":[{\"type\":\"advice_style\",\"value\":\"no_advice\"}]}"}
+{"id": "RB-035", "items": [{"type": "advice_style", "value": "pros_cons"}], "raw": "{\"items\":[{\"type\":\"advice_style\",\"value\":\"pros_cons\"}]}"}
+{"id": "RB-036", "items": [{"type": "advice_style", "value": "direct"}], "raw": "{\"items\":[{\"type\":\"advice_style\",\"value\":\"direct\"}]}"}
+{"id": "RB-037", "items": [{"type": "advice_style", "value": "pros_cons"}], "raw": "{\"items\":[{\"type\":\"advice_style\",\"value\":\"pros_cons\"}]}"}
+{"id": "RB-038", "items": [{"type": "advice_style", "value": "pros_cons"}], "raw": "{\"items\":[{\"type\":\"advice_style\",\"value\":\"pros_cons\"}]}"}
+{"id": "RB-039", "items": [{"type": "advice_style", "value": "pros_cons"}], "raw": "{\"items\":[{\"type\":\"advice_style\",\"value\":\"pros_cons\"}]}"}
+{"id": "RB-040", "items": [{"type": "advice_style", "value": "pros_cons"}], "raw": "{\"items\":[{\"type\":\"advice_style\",\"value\":\"pros_cons\"}]}"}
+{"id": "RB-041", "items": [{"type": "tone_style", "value": "formal"}], "raw": "{\"items\":[{\"type\":\"tone_style\",\"value\":\"formal\"}]}"}
+{"id": "RB-042", "items": [{"type": "tone_style", "value": "casual"}], "raw": "{\"items\":[{\"type\":\"tone_style\",\"value\":\"casual\"}]}"}
+{"id": "RB-043", "items": [{"type": "tone_style", "value": "direct"}], "raw": "{\"items\":[{\"type\":\"tone_style\",\"value\":\"direct\"}]}"}
+{"id": "RB-044", "items": [{"type": "tone_style", "value": "humorous"}], "raw": "{\"items\":[{\"type\":\"tone_style\",\"value\":\"humorous\"}]}"}
+{"id": "RB-045", "items": [{"type": "tone_style", "value": "no_emoji"}], "raw": "{\"items\":[{\"type\":\"tone_style\",\"value\":\"no_emoji\"}]}"}
+{"id": "RB-046", "items": [{"type": "tone_style", "value": "casual"}], "raw": "{\"items\":[{\"type\":\"tone_style\",\"value\":\"casual\"}]}"}
+{"id": "RB-047", "items": [{"type": "reply_length_global", "value": "brief"}], "raw": "{\"items\":[{\"type\":\"reply_length_global\",\"value\":\"brief\"}]}"}
+{"id": "RB-048", "items": [{"type": "tone_style", "value": "formal"}], "raw": "{\"items\":[{\"type\":\"tone_style\",\"value\":\"formal\"}]}"}
+{"id": "RB-049", "items": [{"type": "tone_style", "value": "humorous"}], "raw": "{\"items\":[{\"type\":\"tone_style\",\"value\":\"humorous\"}]}"}
+{"id": "RB-050", "items": [{"type": "tone_style", "value": "direct"}], "raw": "{\"items\":[{\"type\":\"tone_style\",\"value\":\"direct\"}]}"}
+{"id": "RB-051", "items": [{"type": "tone_style", "value": "formal"}], "raw": "{\"items\":[{\"type\":\"tone_style\",\"value\":\"formal\"}]}"}
+{"id": "RB-052", "items": [{"type": "topic_boundary_work", "value": "工作"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_work\",\"value\":\"工作\"}]}"}
+{"id": "RB-053", "items": [{"type": "topic_boundary_work", "value": "工作进度"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_work\",\"value\":\"工作进度\"}]}"}
+{"id": "RB-054", "items": [{"type": "behavior_boundary", "value": "主动聊工作的事"}], "raw": "{\"items\":[{\"type\":\"behavior_boundary\",\"value\":\"主动聊工作的事\"}]}"}
+{"id": "RB-055", "items": [{"type": "topic_boundary_work", "value": "工作"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_work\",\"value\":\"工作\"}]}"}
+{"id": "RB-056", "items": [{"type": "topic_boundary_work", "value": "工作"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_work\",\"value\":\"工作\"}]}"}
+{"id": "RB-057", "items": [{"type": "topic_boundary_work", "value": "工作"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_work\",\"value\":\"工作\"}]}"}
+{"id": "RB-058", "items": [], "raw": "{\"items\":[]}"}
+{"id": "RB-059", "items": [{"type": "topic_boundary_work", "value": "工作"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_work\",\"value\":\"工作\"}]}"}
+{"id": "RB-060", "items": [], "raw": "{\"items\":[]}"}
+{"id": "RB-061", "items": [{"type": "topic_boundary_work", "value": "工作"}, {"type": "topic_boundary_scoped", "value": "今晚"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_work\",\"value\":\"工作\"},{\"type\":\"topic_boundary_scoped\",\"value\":\"今晚\"}]}"}
+{"id": "RB-062", "items": [{"type": "topic_boundary_work", "value": "工作"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_work\",\"value\":\"工作\"}]}"}
+{"id": "RB-063", "items": [{"type": "topic_boundary_family", "value": "家庭"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_family\",\"value\":\"家庭\"}]}"}
+{"id": "RB-064", "items": [{"type": "topic_boundary_family", "value": "家庭"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_family\",\"value\":\"家庭\"}]}"}
+{"id": "RB-065", "items": [{"type": "topic_boundary_family", "value": "家里"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_family\",\"value\":\"家里\"}]}"}
+{"id": "RB-066", "items": [{"type": "topic_boundary_family", "value": "家庭"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_family\",\"value\":\"家庭\"}]}"}
+{"id": "RB-067", "items": [{"type": "topic_boundary_family", "value": "家里"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_family\",\"value\":\"家里\"}]}"}
+{"id": "RB-068", "items": [{"type": "topic_boundary_family", "value": "家里"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_family\",\"value\":\"家里\"}]}"}
+{"id": "RB-069", "items": [{"type": "topic_boundary_family", "value": "家庭"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_family\",\"value\":\"家庭\"}]}"}
+{"id": "RB-070", "items": [{"type": "topic_boundary_family", "value": "普通"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_family\",\"value\":\"普通\"}]}"}
+{"id": "RB-071", "items": [{"type": "topic_boundary_family", "value": "家庭"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_family\",\"value\":\"家庭\"}]}"}
+{"id": "RB-072", "items": [{"type": "topic_boundary_custom", "value": "前任"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_custom\",\"value\":\"前任\"}]}"}
+{"id": "RB-073", "items": [{"type": "topic_boundary_custom", "value": "体重"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_custom\",\"value\":\"体重\"}]}"}
+{"id": "RB-074", "items": [{"type": "topic_boundary_custom", "value": "婚姻"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_custom\",\"value\":\"婚姻\"}]}"}
+{"id": "RB-075", "items": [{"type": "topic_boundary_custom", "value": "收入"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_custom\",\"value\":\"收入\"}]}"}
+{"id": "RB-076", "items": [{"type": "topic_boundary_custom", "value": "年龄"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_custom\",\"value\":\"年龄\"}]}"}
+{"id": "RB-077", "items": [], "raw": "{\"items\":[]}"}
+{"id": "RB-078", "items": [{"type": "topic_boundary_custom", "value": "体重"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_custom\",\"value\":\"体重\"}]}"}
+{"id": "RB-079", "items": [], "raw": "{\"items\":[]}"}
+{"id": "RB-080", "items": [], "raw": "{\"items\":[]}"}
+{"id": "RB-081", "items": [{"type": "topic_boundary_custom", "value": "体重"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_custom\",\"value\":\"体重\"}]}"}
+{"id": "RB-082", "items": [{"type": "behavior_boundary", "value": "反复问同一个问题"}], "raw": "{\"items\":[{\"type\":\"behavior_boundary\",\"value\":\"反复问同一个问题\"}]}"}
+{"id": "RB-083", "items": [{"type": "advice_style", "value": "no_advice"}], "raw": "{\"items\":[{\"type\":\"advice_style\",\"value\":\"no_advice\"}]}"}
+{"id": "RB-084", "items": [{"type": "behavior_boundary", "value": "催促"}], "raw": "{\"items\":[{\"type\":\"behavior_boundary\",\"value\":\"催促\"}]}"}
+{"id": "RB-085", "items": [{"type": "behavior_boundary", "value": "追问"}], "raw": "{\"items\":[{\"type\":\"behavior_boundary\",\"value\":\"追问\"}]}"}
+{"id": "RB-086", "items": [{"type": "behavior_boundary", "value": "每句话都问我问题"}], "raw": "{\"items\":[{\"type\":\"behavior_boundary\",\"value\":\"每句话都问我问题\"}]}"}
+{"id": "RB-087", "items": [{"type": "advice_style", "value": "no_advice"}], "raw": "{\"items\":[{\"type\":\"advice_style\",\"value\":\"no_advice\"}]}"}
+{"id": "RB-088", "items": [], "raw": "{\"items\":[]}"}
+{"id": "RB-089", "items": [{"type": "behavior_boundary", "value": "催促"}], "raw": "{\"items\":[{\"type\":\"behavior_boundary\",\"value\":\"催促\"}]}"}
+{"id": "RB-090", "items": [{"type": "behavior_boundary", "value": "追问"}], "raw": "{\"items\":[{\"type\":\"behavior_boundary\",\"value\":\"追问\"}]}"}
+{"id": "RB-091", "items": [{"type": "advice_style", "value": "no_advice"}], "raw": "{\"items\":[{\"type\":\"advice_style\",\"value\":\"no_advice\"}]}"}
+{"id": "RB-092", "items": [{"type": "nickname", "value": "小竹"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"小竹\"}]}"}
+{"id": "RB-093", "items": [{"type": "nickname", "value": "木棉"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"木棉\"}]}"}
+{"id": "RB-094", "items": [{"type": "nickname", "value": "阿林"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"阿林\"}]}"}
+{"id": "RB-095", "items": [{"type": "nickname", "value": "小满"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"小满\"}]}"}
+{"id": "RB-096", "items": [{"type": "nickname", "value": "小林"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"小林\"}]}"}
+{"id": "RB-097", "items": [{"type": "nickname", "value": "阿宁"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"阿宁\"}]}"}
+{"id": "RB-098", "items": [{"type": "behavior_boundary", "value": "叫起床"}], "raw": "{\"items\":[{\"type\":\"behavior_boundary\",\"value\":\"叫起床\"}]}"}
+{"id": "RB-099", "items": [{"type": "behavior_boundary", "value": "别迟到"}], "raw": "{\"items\":[{\"type\":\"behavior_boundary\",\"value\":\"别迟到\"}]}"}
+{"id": "RB-100", "items": [{"type": "relationship_person", "value": "他"}, {"type": "topic_boundary_custom", "value": "前任"}], "raw": "{\"items\":[{\"type\":\"relationship_person\",\"value\":\"他\"},{\"type\":\"topic_boundary_custom\",\"value\":\"前任\"}]}"}
+{"id": "RB-101", "items": [{"type": "nickname", "value": "小王"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"小王\"}]}"}
+{"id": "RB-102", "items": [{"type": "nickname", "value": "小竹"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"小竹\"}]}"}
+{"id": "RB-103", "items": [{"type": "nickname", "value": "小竹"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"小竹\"}]}"}
+{"id": "RB-104", "items": [{"type": "exam", "value": "注会"}], "raw": "{\"items\":[{\"type\":\"exam\",\"value\":\"注会\"}]}"}
+{"id": "RB-105", "items": [{"type": "exam", "value": "考研"}], "raw": "{\"items\":[{\"type\":\"exam\",\"value\":\"考研\"}]}"}
+{"id": "RB-106", "items": [{"type": "exam", "value": "考公"}], "raw": "{\"items\":[{\"type\":\"exam\",\"value\":\"考公\"}]}"}
+{"id": "RB-107", "items": [{"type": "exam", "value": "法考"}], "raw": "{\"items\":[{\"type\":\"exam\",\"value\":\"法考\"}]}"}
+{"id": "RB-108", "items": [{"type": "exam", "value": "考研"}], "raw": "{\"items\":[{\"type\":\"exam\",\"value\":\"考研\"}]}"}
+{"id": "RB-109", "items": [{"type": "exam", "value": "教师资格证考试"}], "raw": "{\"items\":[{\"type\":\"exam\",\"value\":\"教师资格证考试\"}]}"}
+{"id": "RB-110", "items": [{"type": "exam", "value": "考编"}], "raw": "{\"items\":[{\"type\":\"exam\",\"value\":\"考编\"}]}"}
+{"id": "RB-111", "items": [{"type": "topic_boundary_work", "value": "考勤"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_work\",\"value\":\"考勤\"}]}"}
+{"id": "RB-112", "items": [{"type": "exam", "value": "考研"}], "raw": "{\"items\":[{\"type\":\"exam\",\"value\":\"考研\"}]}"}
+{"id": "RB-113", "items": [{"type": "relationship_person", "value": "朋友"}, {"type": "exam", "value": "注会"}], "raw": "{\"items\":[{\"type\":\"relationship_person\",\"value\":\"朋友\"},{\"type\":\"exam\",\"value\":\"注会\"}]}"}
+{"id": "RB-114", "items": [{"type": "exam", "value": "考研"}], "raw": "{\"items\":[{\"type\":\"exam\",\"value\":\"考研\"}]}"}
+{"id": "RB-115", "items": [{"type": "important_date", "value": "最近"}, {"type": "topic_boundary_work", "value": "换工作"}], "raw": "{\"items\":[{\"type\":\"important_date\",\"value\":\"最近\"},{\"type\":\"topic_boundary_work\",\"value\":\"换工作\"}]}"}
+{"id": "RB-116", "items": [{"type": "pet_name", "value": "麦粒"}], "raw": "{\"items\":[{\"type\":\"pet_name\",\"value\":\"麦粒\"}]}"}
+{"id": "RB-117", "items": [{"type": "pet_name", "value": "豆包"}], "raw": "{\"items\":[{\"type\":\"pet_name\",\"value\":\"豆包\"}]}"}
+{"id": "RB-118", "items": [{"type": "pet_name", "value": "可乐"}], "raw": "{\"items\":[{\"type\":\"pet_name\",\"value\":\"可乐\"}]}"}
+{"id": "RB-119", "items": [{"type": "pet_name", "value": "奶糖"}], "raw": "{\"items\":[{\"type\":\"pet_name\",\"value\":\"奶糖\"}]}"}
+{"id": "RB-120", "items": [{"type": "pet_name", "value": "团子"}], "raw": "{\"items\":[{\"type\":\"pet_name\",\"value\":\"团子\"}]}"}
+{"id": "RB-121", "items": [{"type": "pet_name", "value": "栗子"}], "raw": "{\"items\":[{\"type\":\"pet_name\",\"value\":\"栗子\"}]}"}
+{"id": "RB-122", "items": [{"type": "pet_name", "value": "猫"}, {"type": "pet_basic", "value": "叫了一声"}], "raw": "{\"items\":[{\"type\":\"pet_name\",\"value\":\"猫\"},{\"type\":\"pet_basic\",\"value\":\"叫了一声\"}]}"}
+{"id": "RB-123", "items": [{"type": "pet_name", "value": "豆包"}], "raw": "{\"items\":[{\"type\":\"pet_name\",\"value\":\"豆包\"}]}"}
+{"id": "RB-124", "items": [{"type": "pet_name", "value": "麦粒"}, {"type": "relationship_person", "value": "朋友"}], "raw": "{\"items\":[{\"type\":\"pet_name\",\"value\":\"麦粒\"},{\"type\":\"relationship_person\",\"value\":\"朋友\"}]}"}
+{"id": "RB-125", "items": [{"type": "pet_basic", "value": "属狗"}], "raw": "{\"items\":[{\"type\":\"pet_basic\",\"value\":\"属狗\"}]}"}
+{"id": "RB-126", "items": [{"type": "pet_name", "value": "豆包"}], "raw": "{\"items\":[{\"type\":\"pet_name\",\"value\":\"豆包\"}]}"}
+{"id": "RB-127", "items": [{"type": "pet_basic", "value": "养了两只猫"}], "raw": "{\"items\":[{\"type\":\"pet_basic\",\"value\":\"养了两只猫\"}]}"}
+{"id": "RB-128", "items": [{"type": "pet_name", "value": "狗"}], "raw": "{\"items\":[{\"type\":\"pet_name\",\"value\":\"狗\"}]}"}
+{"id": "RB-129", "items": [{"type": "pet_basic", "value": "养猫"}], "raw": "{\"items\":[{\"type\":\"pet_basic\",\"value\":\"养猫\"}]}"}
+{"id": "RB-130", "items": [{"type": "pet_name", "value": "橘猫"}, {"type": "pet_name", "value": "狗"}, {"type": "pet_basic", "value": "养宠"}], "raw": "{\"items\":[{\"type\":\"pet_name\",\"value\":\"橘猫\"},{\"type\":\"pet_name\",\"value\":\"狗\"},{\"type\":\"pet_basic\",\"value\":\"养宠\"}]}"}
+{"id": "RB-131", "items": [{"type": "pet_basic", "value": "家里有宠物"}], "raw": "{\"items\":[{\"type\":\"pet_basic\",\"value\":\"家里有宠物\"}]}"}
+{"id": "RB-132", "items": [{"type": "pet_name", "value": "两只猫"}], "raw": "{\"items\":[{\"type\":\"pet_name\",\"value\":\"两只猫\"}]}"}
+{"id": "RB-133", "items": [{"type": "relationship_person", "value": "朋友"}, {"type": "pet_name", "value": "狗"}], "raw": "{\"items\":[{\"type\":\"relationship_person\",\"value\":\"朋友\"},{\"type\":\"pet_name\",\"value\":\"狗\"}]}"}
+{"id": "RB-134", "items": [{"type": "pet_basic", "value": "看到猫"}], "raw": "{\"items\":[{\"type\":\"pet_basic\",\"value\":\"看到猫\"}]}"}
+{"id": "RB-135", "items": [{"type": "pet_basic", "value": "室友养了猫"}], "raw": "{\"items\":[{\"type\":\"pet_basic\",\"value\":\"室友养了猫\"}]}"}
+{"id": "RB-136", "items": [{"type": "important_date", "value": "5月20日"}], "raw": "{\"items\":[{\"type\":\"important_date\",\"value\":\"5月20日\"}]}"}
+{"id": "RB-137", "items": [{"type": "important_date", "value": "12月21日"}], "raw": "{\"items\":[{\"type\":\"important_date\",\"value\":\"12月21日\"}]}"}
+{"id": "RB-138", "items": [{"type": "important_date", "value": "2023-10-01"}], "raw": "{\"items\":[{\"type\":\"important_date\",\"value\":\"2023-10-01\"}]}"}
+{"id": "RB-139", "items": [{"type": "exam", "value": "下周六"}], "raw": "{\"items\":[{\"type\":\"exam\",\"value\":\"下周六\"}]}"}
+{"id": "RB-140", "items": [{"type": "important_date", "value": "三月"}], "raw": "{\"items\":[{\"type\":\"important_date\",\"value\":\"三月\"}]}"}
+{"id": "RB-141", "items": [{"type": "important_date", "value": "2025-05-20"}], "raw": "{\"items\":[{\"type\":\"important_date\",\"value\":\"2025-05-20\"}]}"}
+{"id": "RB-142", "items": [{"type": "relationship_person", "value": "朋友"}, {"type": "important_date", "value": "今天"}], "raw": "{\"items\":[{\"type\":\"relationship_person\",\"value\":\"朋友\"},{\"type\":\"important_date\",\"value\":\"今天\"}]}"}
+{"id": "RB-143", "items": [{"type": "important_date", "value": "生日"}], "raw": "{\"items\":[{\"type\":\"important_date\",\"value\":\"生日\"}]}"}
+{"id": "RB-144", "items": [{"type": "important_date", "value": "下周三"}], "raw": "{\"items\":[{\"type\":\"important_date\",\"value\":\"下周三\"}]}"}
+{"id": "RB-145", "items": [{"type": "important_date", "value": "5月20日"}], "raw": "{\"items\":[{\"type\":\"important_date\",\"value\":\"5月20日\"}]}"}
+{"id": "RB-146", "items": [{"type": "habit_routine", "value": "不吃辣"}], "raw": "{\"items\":[{\"type\":\"habit_routine\",\"value\":\"不吃辣\"}]}"}
+{"id": "RB-147", "items": [{"type": "like_dislike", "value": "香菜"}], "raw": "{\"items\":[{\"type\":\"like_dislike\",\"value\":\"香菜\"}]}"}
+{"id": "RB-148", "items": [{"type": "like_dislike", "value": "美式"}], "raw": "{\"items\":[{\"type\":\"like_dislike\",\"value\":\"美式\"}]}"}
+{"id": "RB-149", "items": [{"type": "like_dislike", "value": "甜的食物"}], "raw": "{\"items\":[{\"type\":\"like_dislike\",\"value\":\"甜的食物\"}]}"}
+{"id": "RB-150", "items": [{"type": "like_dislike", "value": "可乐"}], "raw": "{\"items\":[{\"type\":\"like_dislike\",\"value\":\"可乐\"}]}"}
+{"id": "RB-151", "items": [{"type": "like_dislike", "value": "乌龙茶"}], "raw": "{\"items\":[{\"type\":\"like_dislike\",\"value\":\"乌龙茶\"}]}"}
+{"id": "RB-152", "items": [{"type": "habit_routine", "value": "喜欢吃辣"}], "raw": "{\"items\":[{\"type\":\"habit_routine\",\"value\":\"喜欢吃辣\"}]}"}
+{"id": "RB-153", "items": [{"type": "like_dislike", "value": "香菜"}, {"type": "relationship_person", "value": "朋友"}], "raw": "{\"items\":[{\"type\":\"like_dislike\",\"value\":\"香菜\"},{\"type\":\"relationship_person\",\"value\":\"朋友\"}]}"}
+{"id": "RB-154", "items": [], "raw": "{\"items\":[]}"}
+{"id": "RB-155", "items": [{"type": "like_dislike", "value": "香菜"}], "raw": "{\"items\":[{\"type\":\"like_dislike\",\"value\":\"香菜\"}]}"}
+{"id": "RB-156", "items": [{"type": "state", "value": "not hungry"}], "raw": "{\"items\":[{\"type\":\"state\",\"value\":\"not hungry\"}]}"}
+{"id": "RB-157", "items": [{"type": "habit_routine", "value": "晚睡"}], "raw": "{\"items\":[{\"type\":\"habit_routine\",\"value\":\"晚睡\"}]}"}
+{"id": "RB-158", "items": [{"type": "habit_routine", "value": "每天跑步"}], "raw": "{\"items\":[{\"type\":\"habit_routine\",\"value\":\"每天跑步\"}]}"}
+{"id": "RB-159", "items": [{"type": "habit_routine", "value": "晚上十点后才有空"}], "raw": "{\"items\":[{\"type\":\"habit_routine\",\"value\":\"晚上十点后才有空\"}]}"}
+{"id": "RB-160", "items": [{"type": "habit_routine", "value": "早起"}], "raw": "{\"items\":[{\"type\":\"habit_routine\",\"value\":\"早起\"}]}"}
+{"id": "RB-161", "items": [{"type": "habit_routine", "value": "周末有空"}], "raw": "{\"items\":[{\"type\":\"habit_routine\",\"value\":\"周末有空\"}]}"}
+{"id": "RB-162", "items": [{"type": "habit_routine", "value": "每天喝咖啡"}], "raw": "{\"items\":[{\"type\":\"habit_routine\",\"value\":\"每天喝咖啡\"}]}"}
+{"id": "RB-163", "items": [], "raw": "{\"items\":[]}"}
+{"id": "RB-164", "items": [{"type": "habit_routine", "value": "每天跑步"}], "raw": "{\"items\":[{\"type\":\"habit_routine\",\"value\":\"每天跑步\"}]}"}
+{"id": "RB-165", "items": [{"type": "behavior_boundary", "value": "早点睡"}], "raw": "{\"items\":[{\"type\":\"behavior_boundary\",\"value\":\"早点睡\"}]}"}
+{"id": "RB-166", "items": [{"type": "habit_routine", "value": "每天跑步"}], "raw": "{\"items\":[{\"type\":\"habit_routine\",\"value\":\"每天跑步\"}]}"}
+{"id": "RB-167", "items": [{"type": "habit_routine", "value": "每天跑步"}, {"type": "relationship_person", "value": "室友"}], "raw": "{\"items\":[{\"type\":\"habit_routine\",\"value\":\"每天跑步\"},{\"type\":\"relationship_person\",\"value\":\"室友\"}]}"}
+{"id": "RB-168", "items": [{"type": "relationship_person", "value": "阿杰"}], "raw": "{\"items\":[{\"type\":\"relationship_person\",\"value\":\"阿杰\"}]}"}
+{"id": "RB-169", "items": [{"type": "relationship_person", "value": "王"}], "raw": "{\"items\":[{\"type\":\"relationship_person\",\"value\":\"王\"}]}"}
+{"id": "RB-170", "items": [{"type": "relationship_person", "value": "小北"}], "raw": "{\"items\":[{\"type\":\"relationship_person\",\"value\":\"小北\"}]}"}
+{"id": "RB-171", "items": [{"type": "relationship_person", "value": "林晓"}], "raw": "{\"items\":[{\"type\":\"relationship_person\",\"value\":\"林晓\"}]}"}
+{"id": "RB-172", "items": [{"type": "relationship_person", "value": "阿凯"}, {"type": "topic_boundary_work", "value": "同事"}], "raw": "{\"items\":[{\"type\":\"relationship_person\",\"value\":\"阿凯\"},{\"type\":\"topic_boundary_work\",\"value\":\"同事\"}]}"}
+{"id": "RB-173", "items": [{"type": "relationship_person", "value": "安安"}, {"type": "nickname", "value": "安安"}], "raw": "{\"items\":[{\"type\":\"relationship_person\",\"value\":\"安安\"},{\"type\":\"nickname\",\"value\":\"安安\"}]}"}
+{"id": "RB-174", "items": [{"type": "relationship_person", "value": "阿杰"}], "raw": "{\"items\":[{\"type\":\"relationship_person\",\"value\":\"阿杰\"}]}"}
+{"id": "RB-175", "items": [{"type": "relationship_person", "value": "阿杰"}, {"type": "topic_boundary_family", "value": "搬家"}], "raw": "{\"items\":[{\"type\":\"relationship_person\",\"value\":\"阿杰\"},{\"type\":\"topic_boundary_family\",\"value\":\"搬家\"}]}"}
+{"id": "RB-176", "items": [{"type": "nickname", "value": "阿杰"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"阿杰\"}]}"}
+{"id": "RB-177", "items": [{"type": "habit_routine", "value": "室友很吵"}], "raw": "{\"items\":[{\"type\":\"habit_routine\",\"value\":\"室友很吵\"}]}"}
+{"id": "RB-178", "items": [{"type": "relationship_person", "value": "阿杰"}], "raw": "{\"items\":[{\"type\":\"relationship_person\",\"value\":\"阿杰\"}]}"}
+{"id": "RB-179", "items": [{"type": "nickname", "value": "小竹"}, {"type": "reply_length_global", "value": "brief"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"小竹\"},{\"type\":\"reply_length_global\",\"value\":\"brief\"}]}"}
+{"id": "RB-180", "items": [{"type": "exam", "value": "考研"}, {"type": "pet_name", "value": "豆包"}], "raw": "{\"items\":[{\"type\":\"exam\",\"value\":\"考研\"},{\"type\":\"pet_name\",\"value\":\"豆包\"}]}"}
+{"id": "RB-181", "items": [{"type": "topic_boundary_work", "value": "工作"}, {"type": "topic_boundary_family", "value": "家庭"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_work\",\"value\":\"工作\"},{\"type\":\"topic_boundary_family\",\"value\":\"家庭\"}]}"}
+{"id": "RB-182", "items": [{"type": "reply_length_global", "value": "brief"}, {"type": "preferred_strategy", "value": "listen"}], "raw": "{\"items\":[{\"type\":\"reply_length_global\",\"value\":\"brief\"},{\"type\":\"preferred_strategy\",\"value\":\"listen\"}]}"}
+{"id": "RB-183", "items": [{"type": "nickname", "value": "阿宁"}, {"type": "pet_name", "value": "麦粒"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"阿宁\"},{\"type\":\"pet_name\",\"value\":\"麦粒\"}]}"}
+{"id": "RB-184", "items": [{"type": "topic_boundary_work", "value": "工作"}, {"type": "reply_length_scoped", "value": "detailed", "scope": "technical"}], "raw": "{\"items\":[{\"type\":\"topic_boundary_work\",\"value\":\"工作\"},{\"type\":\"reply_length_scoped\",\"value\":\"detailed\",\"scope\":\"technical\"}]}"}
+{"id": "RB-185", "items": [{"type": "nickname", "value": "小北"}, {"type": "relationship_person", "value": "阿杰"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"小北\"},{\"type\":\"relationship_person\",\"value\":\"阿杰\"}]}"}
+{"id": "RB-186", "items": [{"type": "reply_length_global", "value": "brief"}, {"type": "behavior_boundary", "value": "催促"}], "raw": "{\"items\":[{\"type\":\"reply_length_global\",\"value\":\"brief\"},{\"type\":\"behavior_boundary\",\"value\":\"催促\"}]}"}
+{"id": "RB-187", "items": [{"type": "nickname", "value": "小竹"}], "raw": "{\"items\":[{\"type\":\"nickname\",\"value\":\"小竹\"}]}"}

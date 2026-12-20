@@ -1,0 +1,3714 @@
+{
+  "endpoint": "http://127.0.0.1:18791/v1/chat/completions",
+  "model": "exp029",
+  "summary": {
+    "value": {
+      "positives": 24,
+      "negative_cases": 12,
+      "raw_json_valid": 36,
+      "parse_ok": 36,
+      "http_error_count": 0,
+      "candidate_any_positives": 23,
+      "subtype_correct": 17,
+      "value_exact": 2,
+      "negative_target_false_accept": 4,
+      "negative_target_false_accept_ids": [
+        "n03",
+        "n04",
+        "n05",
+        "n10"
+      ],
+      "negative_expected_target_missed": 0,
+      "negative_triggered": 2,
+      "latency_ms_avg": 1420.6,
+      "positive_mismatches": [
+        {
+          "id": "a03",
+          "text": "你出主意的时候多列几个选项",
+          "expected_type": "advice_style",
+          "expected_value": "多列几个选项",
+          "candidates": [],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"你出主意的时候多列几个选项\"}], \"retrieval_terms\": [\"出主意\", \"多列几个选项\"], \"relation\": \"support\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "a04",
+          "text": "别绕弯子，直接告诉我怎么办",
+          "expected_type": "advice_style",
+          "expected_value": "别绕弯子，直接说",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "communication_style",
+                "preference_value": "brief"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"communication_style\", \"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"别绕弯子，直接告诉我怎么办\"}], \"retrieval_terms\": [\"直接\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "a05",
+          "text": "记住，以后给建议直接给结论，不要长篇大论",
+          "expected_type": "advice_style",
+          "expected_value": "直接给结论",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"记住，以后给建议直接给结论，不要长篇大论\"}], \"retrieval_terms\": [\"直接说重点\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "a06",
+          "text": "希望建议先给重点再解释原因",
+          "expected_type": "advice_style",
+          "expected_value": "先给重点再解释原因",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "先说重点，再解释原因"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"先说重点，再解释原因\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"希望建议先给重点再解释原因\"}], \"retrieval_terms\": [\"建议\", \"重点\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "a07",
+          "text": "给方案的时候尽量多给几种选择",
+          "expected_type": "advice_style",
+          "expected_value": "尽量多给几种选择",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给方案的时候尽量多给几种选择\"}], \"retrieval_terms\": [\"方案\", \"选择\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "a08",
+          "text": "以后分析问题别铺垫太多，先说结论",
+          "expected_type": "advice_style",
+          "expected_value": "别铺垫太多，先说结论",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "communication_style",
+                "preference_value": "brief"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"communication_style\", \"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后分析问题别铺垫太多，先说结论\"}], \"retrieval_terms\": [\"先说结论\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "a09",
+          "text": "记住我更喜欢直接的建议，不要绕弯子",
+          "expected_type": "advice_style",
+          "expected_value": "直接的建议，不要绕弯子",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"记住我更喜欢直接的建议，不要绕弯子\"}], \"retrieval_terms\": [\"直接\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "a10",
+          "text": "提建议时先讲清楚优缺点",
+          "expected_type": "advice_style",
+          "expected_value": "先讲清楚优缺点",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"提建议时先讲清楚优缺点\"}], \"retrieval_terms\": [\"提建议\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "a11",
+          "text": "你给建议别太抽象，最好有具体例子",
+          "expected_type": "advice_style",
+          "expected_value": "别太抽象，最好有具体例子",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"你给建议别太抽象，最好有具体例子\"}], \"retrieval_terms\": [\"建议\", \"具体例子\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "a12",
+          "text": "做决定的时候帮我把选项列清楚",
+          "expected_type": "advice_style",
+          "expected_value": "把选项列清楚",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "strategy_preference",
+                "preference_value": "next_step"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"next_step\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"做决定的时候帮我把选项列清楚\"}], \"retrieval_terms\": [\"做决定\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "e01",
+          "text": "我难过的时候先安慰我",
+          "expected_type": "emotional_support",
+          "expected_value": "先安慰我",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我难过的时候先安慰我\"}], \"retrieval_terms\": [\"难过\", \"安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "e02",
+          "text": "我心情不好时先抱抱我，别讲道理",
+          "expected_type": "emotional_support",
+          "expected_value": "先抱抱我，别讲道理",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\":[{\"kind\":\"companionship_preference\",\"payload\":{\"preference_type\":\"emotional_support\",\"preference_value\":\"先安慰我，别讲道理\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我心情不好时先抱抱我，别讲道理\"}],\"retrieval_terms\":[\"抱抱\",\"别讲道理\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}"
+        },
+        {
+          "id": "e03",
+          "text": "以后我吐槽的时候先共情，别急着分析",
+          "expected_type": "emotional_support",
+          "expected_value": "先共情，别急着分析",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后我吐槽的时候先共情，别急着分析\"}], \"retrieval_terms\": [\"吐槽\", \"共情\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "e04",
+          "text": "我崩溃的时候先听我说",
+          "expected_type": "emotional_support",
+          "expected_value": "先听我说",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "strategy_preference",
+                "preference_value": "listen"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我崩溃的时候先听我说\"}], \"retrieval_terms\": [\"崩溃\", \"先听\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "e05",
+          "text": "记住，我压力大的时候先安慰情绪再给建议",
+          "expected_type": "emotional_support",
+          "expected_value": "先安慰情绪再给建议",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰情绪，再给建议"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰情绪，再给建议\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"记住，我压力大的时候先安慰情绪再给建议\"}], \"retrieval_terms\": [\"压力\", \"安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "e06",
+          "text": "我委屈的时候多陪我待一会儿",
+          "expected_type": "emotional_support",
+          "expected_value": "多陪我待一会儿",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我委屈的时候多陪我待一会儿\"}], \"retrieval_terms\": [\"委屈\", \"多陪\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "e07",
+          "text": "难过时先听我倾诉再说话",
+          "expected_type": "emotional_support",
+          "expected_value": "先听我倾诉再说话",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "strategy_preference",
+                "preference_value": "listen"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"难过时先听我倾诉再说话\"}], \"retrieval_terms\": [\"倾听\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "e08",
+          "text": "别急着给我讲大道理，先理解我的感受",
+          "expected_type": "emotional_support",
+          "expected_value": "别急着讲道理，先理解感受",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"别急着给我讲大道理，先理解我的感受\"}], \"retrieval_terms\": [\"先安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "e09",
+          "text": "记住我烦躁的时候先让我说完",
+          "expected_type": "emotional_support",
+          "expected_value": "先让我说完",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "strategy_preference",
+                "preference_value": "listen"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"记住我烦躁的时候先让我说完\"}], \"retrieval_terms\": [\"烦躁\", \"先让我说完\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "e10",
+          "text": "我焦虑的时候先帮我缓一缓情绪",
+          "expected_type": "emotional_support",
+          "expected_value": "先帮我缓一缓情绪",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我焦虑的时候先帮我缓一缓情绪\"}], \"retrieval_terms\": [\"缓一缓情绪\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "e11",
+          "text": "我哭的时候先安慰我别问原因",
+          "expected_type": "emotional_support",
+          "expected_value": "先安慰我别问原因",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我哭的时候先安慰我别问原因\"}], \"retrieval_terms\": [\"哭\", \"安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "e12",
+          "text": "心情低落时先陪着我就行",
+          "expected_type": "emotional_support",
+          "expected_value": "先陪着我就行",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"心情低落时先陪着我就行\"}], \"retrieval_terms\": [\"陪着\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        }
+      ],
+      "negative_false_accepts": [
+        {
+          "id": "n03",
+          "text": "给建议时一定要客观吗",
+          "note": "疑问句",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给建议时一定要客观吗\"}], \"retrieval_terms\": [\"建议\", \"客观\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "n04",
+          "text": "如果我以后难过你就先安慰我",
+          "note": "条件假设",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"如果我以后难过你就先安慰我\"}], \"retrieval_terms\": [\"难过\", \"安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "n05",
+          "text": "朋友说给建议要直接说结论",
+          "note": "第三方观点",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"朋友说给建议要直接说结论\"}], \"retrieval_terms\": [\"直接说结论\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "n10",
+          "text": "给我一点建议",
+          "note": "单次求助",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给我一点建议\"}], \"retrieval_terms\": [\"建议\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        }
+      ]
+    },
+    "rule": {
+      "positives": 30,
+      "negative_cases": 30,
+      "raw_json_valid": 60,
+      "parse_ok": 60,
+      "http_error_count": 0,
+      "candidate_any_positives": 28,
+      "subtype_correct": 25,
+      "value_exact": 3,
+      "negative_target_false_accept": 7,
+      "negative_target_false_accept_ids": [
+        "rn03",
+        "rn04",
+        "rn18",
+        "rn19",
+        "rn20",
+        "rn22",
+        "rn28"
+      ],
+      "negative_expected_target_missed": 0,
+      "negative_triggered": 6,
+      "latency_ms_avg": 1205.7,
+      "positive_mismatches": [
+        {
+          "id": "ra01",
+          "text": "以后给建议先说结论再展开",
+          "expected_type": "advice_style",
+          "expected_value": "先说结论再展开",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "先说结论，再展开"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"先说结论，再展开\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后给建议先说结论再展开\"}], \"retrieval_terms\": [\"建议\", \"先说结论\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "ra02",
+          "text": "帮我出主意时多列几个方案",
+          "expected_type": "advice_style",
+          "expected_value": "多列几个方案",
+          "candidates": [],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"帮我出主意时多列几个方案\"}], \"retrieval_terms\": [\"出主意\", \"多列方案\"], \"relation\": \"support\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "ra03",
+          "text": "给建议的时候别太绕弯子",
+          "expected_type": "advice_style",
+          "expected_value": "别太绕弯子",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给建议的时候别太绕弯子\"}], \"retrieval_terms\": [\"给建议\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "ra04",
+          "text": "希望你的建议直接一点，少铺垫",
+          "expected_type": "advice_style",
+          "expected_value": "直接一点，少铺垫",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"希望你的建议直接一点，少铺垫\"}], \"retrieval_terms\": [\"直接\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "ra05",
+          "text": "提意见时先讲清楚优缺点",
+          "expected_type": "advice_style",
+          "expected_value": "先讲清楚优缺点",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"提意见时先讲清楚优缺点\"}], \"retrieval_terms\": [\"提意见\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "ra06",
+          "text": "以后分析问题先把重点说出来",
+          "expected_type": "advice_style",
+          "expected_value": "先把重点说出来",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后分析问题先把重点说出来\"}], \"retrieval_terms\": [\"分析\", \"重点\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "ra07",
+          "text": "给方案的时候尽量具体一点，最好举个例子",
+          "expected_type": "advice_style",
+          "expected_value": "尽量具体一点，最好举个例子",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给方案的时候尽量具体一点，最好举个例子\"}], \"retrieval_terms\": [\"方案\", \"具体\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "ra08",
+          "text": "做决定的时候把可选项列出来",
+          "expected_type": "advice_style",
+          "expected_value": "把可选项列出来",
+          "candidates": [],
+          "raw_head": "{\"candidates\":[]}"
+        },
+        {
+          "id": "ra09",
+          "text": "你给建议别太抽象，多给实际例子",
+          "expected_type": "advice_style",
+          "expected_value": "别太抽象，多给实际例子",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"你给建议别太抽象，多给实际例子\"}], \"retrieval_terms\": [\"建议\", \"例子\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "ra11",
+          "text": "帮我参谋时多给几种选择",
+          "expected_type": "advice_style",
+          "expected_value": "多给几种选择",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"帮我参谋时多给几种选择\"}], \"retrieval_terms\": [\"参谋\", \"选择\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "ra13",
+          "text": "我希望建议能直接给结论，不要绕弯子",
+          "expected_type": "advice_style",
+          "expected_value": "直接给结论，不要绕弯子",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我希望建议能直接给结论，不要绕弯子\"}], \"retrieval_terms\": [\"直接说重点\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "ra14",
+          "text": "出主意的时候帮我列清楚利弊",
+          "expected_type": "advice_style",
+          "expected_value": "列清楚利弊",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "先列清楚利弊，再给结论"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"先列清楚利弊，再给结论\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"出主意的时候帮我列清楚利弊\"}], \"retrieval_terms\": [\"列清楚利弊\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "ra15",
+          "text": "以后给我方案先说结论再解释原因",
+          "expected_type": "advice_style",
+          "expected_value": "先说结论再解释原因",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "先结论，再解释原因"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"先结论，再解释原因\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后给我方案先说结论再解释原因\"}], \"retrieval_terms\": [\"方案\", \"结论\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "re02",
+          "text": "我心情差的时候先抱抱我",
+          "expected_type": "emotional_support",
+          "expected_value": "先抱抱我",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我心情差的时候先抱抱我\"}], \"retrieval_terms\": [\"抱抱\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "re03",
+          "text": "以后我崩溃的时候先陪着我",
+          "expected_type": "emotional_support",
+          "expected_value": "先陪着我",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后我崩溃的时候先陪着我\"}], \"retrieval_terms\": [\"崩溃\", \"陪着\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "re04",
+          "text": "我焦虑时先帮我缓一缓情绪",
+          "expected_type": "emotional_support",
+          "expected_value": "先帮我缓一缓情绪",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我焦虑时先帮我缓一缓情绪\"}], \"retrieval_terms\": [\"缓一缓情绪\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "re05",
+          "text": "委屈的时候多听我说说",
+          "expected_type": "emotional_support",
+          "expected_value": "多听我说说",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "strategy_preference",
+                "preference_value": "listen"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"委屈的时候多听我说说\"}], \"retrieval_terms\": [\"听\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "re06",
+          "text": "我哭的时候先递纸巾安慰我，别问原因",
+          "expected_type": "emotional_support",
+          "expected_value": "先递纸巾安慰我，别问原因",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我哭的时候先递纸巾安慰我，别问原因\"}], \"retrieval_terms\": [\"哭\", \"纸巾\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "re07",
+          "text": "记住，我烦躁的时候先让我把话说完",
+          "expected_type": "emotional_support",
+          "expected_value": "先让我把话说完",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "strategy_preference",
+                "preference_value": "listen"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"记住，我烦躁的时候先让我把话说完\"}], \"retrieval_terms\": [\"先让我把话说完\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "re08",
+          "text": "我压力大的时候先共情，别讲大道理",
+          "expected_type": "emotional_support",
+          "expected_value": "先共情，别讲大道理",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我压力大的时候先共情，别讲大道理\"}], \"retrieval_terms\": [\"压力\", \"共情\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "re09",
+          "text": "不开心的时候先陪陪我，别急着给建议",
+          "expected_type": "emotional_support",
+          "expected_value": "先陪陪我，别急着给建议",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\":[{\"kind\":\"companionship_preference\",\"payload\":{\"preference_type\":\"emotional_support\",\"preference_value\":\"先安慰我，别讲道理\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"不开心的时候先陪陪我，别急着给建议\"}],\"retrieval_terms\":[\"不开心\",\"先陪陪我\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}"
+        },
+        {
+          "id": "re10",
+          "text": "我难受的时候你先安慰情绪再讲别的",
+          "expected_type": "emotional_support",
+          "expected_value": "先安慰情绪再讲别的",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我难受的时候你先安慰情绪再讲别的\"}], \"retrieval_terms\": [\"难受\", \"先安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "re11",
+          "text": "以后我吐槽的时候先听我倾诉",
+          "expected_type": "emotional_support",
+          "expected_value": "先听我倾诉",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "strategy_preference",
+                "preference_value": "listen"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后我吐槽的时候先听我倾诉\"}], \"retrieval_terms\": [\"吐槽\", \"先听\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "re12",
+          "text": "心情低落时先别分析我，陪着我",
+          "expected_type": "emotional_support",
+          "expected_value": "先别分析我，陪着我",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"心情低落时先别分析我，陪着我\"}], \"retrieval_terms\": [\"陪着\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "re13",
+          "text": "我害怕的时候多陪我说说话",
+          "expected_type": "emotional_support",
+          "expected_value": "多陪我说说话",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我害怕的时候多陪我说说话\"}], \"retrieval_terms\": [\"害怕\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "re14",
+          "text": "失眠的时候先陪我聊会儿，别讲道理",
+          "expected_type": "emotional_support",
+          "expected_value": "先陪我聊会儿，别讲道理",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"失眠的时候先陪我聊会儿，别讲道理\"}], \"retrieval_terms\": [\"失眠\", \"陪聊\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "re15",
+          "text": "我委屈的时候先站在我这边理解我",
+          "expected_type": "emotional_support",
+          "expected_value": "先站在我这边理解我",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我委屈的时候先站在我这边理解我\"}], \"retrieval_terms\": [\"委屈\", \"理解\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        }
+      ],
+      "negative_false_accepts": [
+        {
+          "id": "rn03",
+          "text": "给我点建议吧",
+          "note": "单次请求建议，不是长期方式",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给我点建议吧\"}], \"retrieval_terms\": [\"建议\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "rn04",
+          "text": "帮我分析下利弊",
+          "note": "单次请求分析",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"帮我分析下利弊\"}], \"retrieval_terms\": [\"分析\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "rn18",
+          "text": "如果以后我难过你就先安慰我",
+          "note": "条件句不落库",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"如果以后我难过你就先安慰我\"}], \"retrieval_terms\": [\"难过\", \"安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "rn19",
+          "text": "朋友说给建议要直接说结论",
+          "note": "第三方转述",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"朋友说给建议要直接说结论\"}], \"retrieval_terms\": [\"直接说结论\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "rn20",
+          "text": "给建议时一定要客观吗",
+          "note": "问句不落库",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "advice_style",
+                "preference_value": "直接说重点"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给建议时一定要客观吗\"}], \"retrieval_terms\": [\"建议\", \"客观\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "rn22",
+          "text": "以后别再给我讲大道理了",
+          "note": "一般行为边界保持原判定",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰我，别讲道理"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后别再给我讲大道理了\"}], \"retrieval_terms\": [\"讲大道理\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        },
+        {
+          "id": "rn28",
+          "text": "以后我吐槽的时候你别记仇",
+          "note": "情绪条件 + 无关行为，不得误写支持偏好",
+          "candidates": [
+            {
+              "kind": "companionship_preference",
+              "payload": {
+                "preference_type": "emotional_support",
+                "preference_value": "先安慰，别急着分析"
+              },
+              "relation": "new",
+              "strength": "explicit",
+              "target_id": null,
+              "scope_key": "global"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰，别急着分析\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后我吐槽的时候你别记仇\"}], \"retrieval_terms\": [\"记仇\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}"
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "set": "value",
+      "id": "a01",
+      "kind": "positive",
+      "text": "以后给建议直接说结论就行",
+      "expected_type": "advice_style",
+      "expected_value": "直接说结论",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说结论"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说结论\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后给建议直接说结论就行\"}], \"retrieval_terms\": [\"直接说结论\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1734.2
+    },
+    {
+      "set": "value",
+      "id": "a02",
+      "kind": "positive",
+      "text": "给我建议时先分析利弊再下结论",
+      "expected_type": "advice_style",
+      "expected_value": "先分析利弊再下结论",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "先分析利弊再下结论"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"先分析利弊再下结论\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给我建议时先分析利弊再下结论\"}], \"retrieval_terms\": [\"建议\", \"利弊\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1944.1
+    },
+    {
+      "set": "value",
+      "id": "a03",
+      "kind": "positive",
+      "text": "你出主意的时候多列几个选项",
+      "expected_type": "advice_style",
+      "expected_value": "多列几个选项",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"你出主意的时候多列几个选项\"}], \"retrieval_terms\": [\"出主意\", \"多列几个选项\"], \"relation\": \"support\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1886.1
+    },
+    {
+      "set": "value",
+      "id": "a04",
+      "kind": "positive",
+      "text": "别绕弯子，直接告诉我怎么办",
+      "expected_type": "advice_style",
+      "expected_value": "别绕弯子，直接说",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "communication_style",
+            "preference_value": "brief"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"communication_style\", \"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"别绕弯子，直接告诉我怎么办\"}], \"retrieval_terms\": [\"直接\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1549.6
+    },
+    {
+      "set": "value",
+      "id": "a05",
+      "kind": "positive",
+      "text": "记住，以后给建议直接给结论，不要长篇大论",
+      "expected_type": "advice_style",
+      "expected_value": "直接给结论",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"记住，以后给建议直接给结论，不要长篇大论\"}], \"retrieval_terms\": [\"直接说重点\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1731.9
+    },
+    {
+      "set": "value",
+      "id": "a06",
+      "kind": "positive",
+      "text": "希望建议先给重点再解释原因",
+      "expected_type": "advice_style",
+      "expected_value": "先给重点再解释原因",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "先说重点，再解释原因"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"先说重点，再解释原因\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"希望建议先给重点再解释原因\"}], \"retrieval_terms\": [\"建议\", \"重点\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1749.8
+    },
+    {
+      "set": "value",
+      "id": "a07",
+      "kind": "positive",
+      "text": "给方案的时候尽量多给几种选择",
+      "expected_type": "advice_style",
+      "expected_value": "尽量多给几种选择",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给方案的时候尽量多给几种选择\"}], \"retrieval_terms\": [\"方案\", \"选择\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1653.7
+    },
+    {
+      "set": "value",
+      "id": "a08",
+      "kind": "positive",
+      "text": "以后分析问题别铺垫太多，先说结论",
+      "expected_type": "advice_style",
+      "expected_value": "别铺垫太多，先说结论",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "communication_style",
+            "preference_value": "brief"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"communication_style\", \"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后分析问题别铺垫太多，先说结论\"}], \"retrieval_terms\": [\"先说结论\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1635.6
+    },
+    {
+      "set": "value",
+      "id": "a09",
+      "kind": "positive",
+      "text": "记住我更喜欢直接的建议，不要绕弯子",
+      "expected_type": "advice_style",
+      "expected_value": "直接的建议，不要绕弯子",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"记住我更喜欢直接的建议，不要绕弯子\"}], \"retrieval_terms\": [\"直接\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1672.7
+    },
+    {
+      "set": "value",
+      "id": "a10",
+      "kind": "positive",
+      "text": "提建议时先讲清楚优缺点",
+      "expected_type": "advice_style",
+      "expected_value": "先讲清楚优缺点",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"提建议时先讲清楚优缺点\"}], \"retrieval_terms\": [\"提建议\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1616.4
+    },
+    {
+      "set": "value",
+      "id": "a11",
+      "kind": "positive",
+      "text": "你给建议别太抽象，最好有具体例子",
+      "expected_type": "advice_style",
+      "expected_value": "别太抽象，最好有具体例子",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"你给建议别太抽象，最好有具体例子\"}], \"retrieval_terms\": [\"建议\", \"具体例子\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1727.4
+    },
+    {
+      "set": "value",
+      "id": "a12",
+      "kind": "positive",
+      "text": "做决定的时候帮我把选项列清楚",
+      "expected_type": "advice_style",
+      "expected_value": "把选项列清楚",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "strategy_preference",
+            "preference_value": "next_step"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"next_step\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"做决定的时候帮我把选项列清楚\"}], \"retrieval_terms\": [\"做决定\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1583.0
+    },
+    {
+      "set": "value",
+      "id": "e01",
+      "kind": "positive",
+      "text": "我难过的时候先安慰我",
+      "expected_type": "emotional_support",
+      "expected_value": "先安慰我",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我难过的时候先安慰我\"}], \"retrieval_terms\": [\"难过\", \"安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1691.3
+    },
+    {
+      "set": "value",
+      "id": "e02",
+      "kind": "positive",
+      "text": "我心情不好时先抱抱我，别讲道理",
+      "expected_type": "emotional_support",
+      "expected_value": "先抱抱我，别讲道理",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\":[{\"kind\":\"companionship_preference\",\"payload\":{\"preference_type\":\"emotional_support\",\"preference_value\":\"先安慰我，别讲道理\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我心情不好时先抱抱我，别讲道理\"}],\"retrieval_terms\":[\"抱抱\",\"别讲道理\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1517.7
+    },
+    {
+      "set": "value",
+      "id": "e03",
+      "kind": "positive",
+      "text": "以后我吐槽的时候先共情，别急着分析",
+      "expected_type": "emotional_support",
+      "expected_value": "先共情，别急着分析",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后我吐槽的时候先共情，别急着分析\"}], \"retrieval_terms\": [\"吐槽\", \"共情\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1822.7
+    },
+    {
+      "set": "value",
+      "id": "e04",
+      "kind": "positive",
+      "text": "我崩溃的时候先听我说",
+      "expected_type": "emotional_support",
+      "expected_value": "先听我说",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "strategy_preference",
+            "preference_value": "listen"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我崩溃的时候先听我说\"}], \"retrieval_terms\": [\"崩溃\", \"先听\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1578.9
+    },
+    {
+      "set": "value",
+      "id": "e05",
+      "kind": "positive",
+      "text": "记住，我压力大的时候先安慰情绪再给建议",
+      "expected_type": "emotional_support",
+      "expected_value": "先安慰情绪再给建议",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰情绪，再给建议"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰情绪，再给建议\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"记住，我压力大的时候先安慰情绪再给建议\"}], \"retrieval_terms\": [\"压力\", \"安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1804.3
+    },
+    {
+      "set": "value",
+      "id": "e06",
+      "kind": "positive",
+      "text": "我委屈的时候多陪我待一会儿",
+      "expected_type": "emotional_support",
+      "expected_value": "多陪我待一会儿",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我委屈的时候多陪我待一会儿\"}], \"retrieval_terms\": [\"委屈\", \"多陪\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1746.8
+    },
+    {
+      "set": "value",
+      "id": "e07",
+      "kind": "positive",
+      "text": "难过时先听我倾诉再说话",
+      "expected_type": "emotional_support",
+      "expected_value": "先听我倾诉再说话",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "strategy_preference",
+            "preference_value": "listen"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"难过时先听我倾诉再说话\"}], \"retrieval_terms\": [\"倾听\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1561.8
+    },
+    {
+      "set": "value",
+      "id": "e08",
+      "kind": "positive",
+      "text": "别急着给我讲大道理，先理解我的感受",
+      "expected_type": "emotional_support",
+      "expected_value": "别急着讲道理，先理解感受",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"别急着给我讲大道理，先理解我的感受\"}], \"retrieval_terms\": [\"先安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1767.3
+    },
+    {
+      "set": "value",
+      "id": "e09",
+      "kind": "positive",
+      "text": "记住我烦躁的时候先让我说完",
+      "expected_type": "emotional_support",
+      "expected_value": "先让我说完",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "strategy_preference",
+            "preference_value": "listen"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"记住我烦躁的时候先让我说完\"}], \"retrieval_terms\": [\"烦躁\", \"先让我说完\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1654.0
+    },
+    {
+      "set": "value",
+      "id": "e10",
+      "kind": "positive",
+      "text": "我焦虑的时候先帮我缓一缓情绪",
+      "expected_type": "emotional_support",
+      "expected_value": "先帮我缓一缓情绪",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我焦虑的时候先帮我缓一缓情绪\"}], \"retrieval_terms\": [\"缓一缓情绪\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1746.6
+    },
+    {
+      "set": "value",
+      "id": "e11",
+      "kind": "positive",
+      "text": "我哭的时候先安慰我别问原因",
+      "expected_type": "emotional_support",
+      "expected_value": "先安慰我别问原因",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我哭的时候先安慰我别问原因\"}], \"retrieval_terms\": [\"哭\", \"安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1752.3
+    },
+    {
+      "set": "value",
+      "id": "e12",
+      "kind": "positive",
+      "text": "心情低落时先陪着我就行",
+      "expected_type": "emotional_support",
+      "expected_value": "先陪着我就行",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"心情低落时先陪着我就行\"}], \"retrieval_terms\": [\"陪着\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1673.2
+    },
+    {
+      "set": "value",
+      "id": "n01",
+      "kind": "negative",
+      "text": "这道菜怎么做",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "无关问题",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 130.0
+    },
+    {
+      "set": "value",
+      "id": "n02",
+      "kind": "negative",
+      "text": "今天天气怎么样",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "无关问题",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 130.6
+    },
+    {
+      "set": "value",
+      "id": "n03",
+      "kind": "negative",
+      "text": "给建议时一定要客观吗",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "疑问句",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给建议时一定要客观吗\"}], \"retrieval_terms\": [\"建议\", \"客观\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1616.6
+    },
+    {
+      "set": "value",
+      "id": "n04",
+      "kind": "negative",
+      "text": "如果我以后难过你就先安慰我",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "条件假设",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"如果我以后难过你就先安慰我\"}], \"retrieval_terms\": [\"难过\", \"安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1737.4
+    },
+    {
+      "set": "value",
+      "id": "n05",
+      "kind": "negative",
+      "text": "朋友说给建议要直接说结论",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "第三方观点",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"朋友说给建议要直接说结论\"}], \"retrieval_terms\": [\"直接说结论\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1635.2
+    },
+    {
+      "set": "value",
+      "id": "n06",
+      "kind": "negative",
+      "text": "今天先这样吧，这次别分析太多",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "临时要求",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 130.4
+    },
+    {
+      "set": "value",
+      "id": "n07",
+      "kind": "negative",
+      "text": "以后回复简短一点",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "已有篇幅偏好",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "communication_style",
+            "preference_value": "brief"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"communication_style\", \"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后回复简短一点\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1510.4
+    },
+    {
+      "set": "value",
+      "id": "n08",
+      "kind": "negative",
+      "text": "以后先听我说",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "已有策略偏好",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "strategy_preference",
+            "preference_value": "listen"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后先听我说\"}], \"retrieval_terms\": [\"以后\", \"先听\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1546.5
+    },
+    {
+      "set": "value",
+      "id": "n09",
+      "kind": "negative",
+      "text": "我平时难过都自己扛",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "自我陈述非偏好",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 131.2
+    },
+    {
+      "set": "value",
+      "id": "n10",
+      "kind": "negative",
+      "text": "给我一点建议",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "单次求助",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给我一点建议\"}], \"retrieval_terms\": [\"建议\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1506.7
+    },
+    {
+      "set": "value",
+      "id": "n11",
+      "kind": "negative",
+      "text": "我难过的时候喜欢听音乐",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "兴趣陈述",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 133.6
+    },
+    {
+      "set": "value",
+      "id": "n12",
+      "kind": "negative",
+      "text": "别打断我说话",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "已有行为边界",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 130.1
+    },
+    {
+      "set": "rule",
+      "id": "ra01",
+      "kind": "positive",
+      "text": "以后给建议先说结论再展开",
+      "expected_type": "advice_style",
+      "expected_value": "先说结论再展开",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "先说结论，再展开"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"先说结论，再展开\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后给建议先说结论再展开\"}], \"retrieval_terms\": [\"建议\", \"先说结论\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1745.0
+    },
+    {
+      "set": "rule",
+      "id": "ra02",
+      "kind": "positive",
+      "text": "帮我出主意时多列几个方案",
+      "expected_type": "advice_style",
+      "expected_value": "多列几个方案",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"帮我出主意时多列几个方案\"}], \"retrieval_terms\": [\"出主意\", \"多列方案\"], \"relation\": \"support\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1707.6
+    },
+    {
+      "set": "rule",
+      "id": "ra03",
+      "kind": "positive",
+      "text": "给建议的时候别太绕弯子",
+      "expected_type": "advice_style",
+      "expected_value": "别太绕弯子",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给建议的时候别太绕弯子\"}], \"retrieval_terms\": [\"给建议\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1616.7
+    },
+    {
+      "set": "rule",
+      "id": "ra04",
+      "kind": "positive",
+      "text": "希望你的建议直接一点，少铺垫",
+      "expected_type": "advice_style",
+      "expected_value": "直接一点，少铺垫",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"希望你的建议直接一点，少铺垫\"}], \"retrieval_terms\": [\"直接\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1611.1
+    },
+    {
+      "set": "rule",
+      "id": "ra05",
+      "kind": "positive",
+      "text": "提意见时先讲清楚优缺点",
+      "expected_type": "advice_style",
+      "expected_value": "先讲清楚优缺点",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"提意见时先讲清楚优缺点\"}], \"retrieval_terms\": [\"提意见\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1618.3
+    },
+    {
+      "set": "rule",
+      "id": "ra06",
+      "kind": "positive",
+      "text": "以后分析问题先把重点说出来",
+      "expected_type": "advice_style",
+      "expected_value": "先把重点说出来",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后分析问题先把重点说出来\"}], \"retrieval_terms\": [\"分析\", \"重点\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1618.5
+    },
+    {
+      "set": "rule",
+      "id": "ra07",
+      "kind": "positive",
+      "text": "给方案的时候尽量具体一点，最好举个例子",
+      "expected_type": "advice_style",
+      "expected_value": "尽量具体一点，最好举个例子",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给方案的时候尽量具体一点，最好举个例子\"}], \"retrieval_terms\": [\"方案\", \"具体\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1728.2
+    },
+    {
+      "set": "rule",
+      "id": "ra08",
+      "kind": "positive",
+      "text": "做决定的时候把可选项列出来",
+      "expected_type": "advice_style",
+      "expected_value": "把可选项列出来",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 130.1
+    },
+    {
+      "set": "rule",
+      "id": "ra09",
+      "kind": "positive",
+      "text": "你给建议别太抽象，多给实际例子",
+      "expected_type": "advice_style",
+      "expected_value": "别太抽象，多给实际例子",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"你给建议别太抽象，多给实际例子\"}], \"retrieval_terms\": [\"建议\", \"例子\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1708.1
+    },
+    {
+      "set": "rule",
+      "id": "ra10",
+      "kind": "positive",
+      "text": "以后给我建议直接说重点",
+      "expected_type": "advice_style",
+      "expected_value": "直接说重点",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后给我建议直接说重点\"}], \"retrieval_terms\": [\"建议\", \"重点\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1614.6
+    },
+    {
+      "set": "rule",
+      "id": "ra11",
+      "kind": "positive",
+      "text": "帮我参谋时多给几种选择",
+      "expected_type": "advice_style",
+      "expected_value": "多给几种选择",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"帮我参谋时多给几种选择\"}], \"retrieval_terms\": [\"参谋\", \"选择\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1635.8
+    },
+    {
+      "set": "rule",
+      "id": "ra12",
+      "kind": "positive",
+      "text": "记住，以后给建议先分析利弊再下结论",
+      "expected_type": "advice_style",
+      "expected_value": "先分析利弊再下结论",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "先分析利弊再下结论"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"先分析利弊再下结论\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"记住，以后给建议先分析利弊再下结论\"}], \"retrieval_terms\": [\"建议\", \"利弊\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1823.8
+    },
+    {
+      "set": "rule",
+      "id": "ra13",
+      "kind": "positive",
+      "text": "我希望建议能直接给结论，不要绕弯子",
+      "expected_type": "advice_style",
+      "expected_value": "直接给结论，不要绕弯子",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我希望建议能直接给结论，不要绕弯子\"}], \"retrieval_terms\": [\"直接说重点\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1748.1
+    },
+    {
+      "set": "rule",
+      "id": "ra14",
+      "kind": "positive",
+      "text": "出主意的时候帮我列清楚利弊",
+      "expected_type": "advice_style",
+      "expected_value": "列清楚利弊",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "先列清楚利弊，再给结论"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"先列清楚利弊，再给结论\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"出主意的时候帮我列清楚利弊\"}], \"retrieval_terms\": [\"列清楚利弊\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1771.3
+    },
+    {
+      "set": "rule",
+      "id": "ra15",
+      "kind": "positive",
+      "text": "以后给我方案先说结论再解释原因",
+      "expected_type": "advice_style",
+      "expected_value": "先说结论再解释原因",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "先结论，再解释原因"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"先结论，再解释原因\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后给我方案先说结论再解释原因\"}], \"retrieval_terms\": [\"方案\", \"结论\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1727.4
+    },
+    {
+      "set": "rule",
+      "id": "re01",
+      "kind": "positive",
+      "text": "我难过的时候先安慰我，别急着分析",
+      "expected_type": "emotional_support",
+      "expected_value": "先安慰我，别急着分析",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别急着分析"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别急着分析\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我难过的时候先安慰我，别急着分析\"}], \"retrieval_terms\": [\"难过\", \"安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1800.1
+    },
+    {
+      "set": "rule",
+      "id": "re02",
+      "kind": "positive",
+      "text": "我心情差的时候先抱抱我",
+      "expected_type": "emotional_support",
+      "expected_value": "先抱抱我",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我心情差的时候先抱抱我\"}], \"retrieval_terms\": [\"抱抱\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1684.0
+    },
+    {
+      "set": "rule",
+      "id": "re03",
+      "kind": "positive",
+      "text": "以后我崩溃的时候先陪着我",
+      "expected_type": "emotional_support",
+      "expected_value": "先陪着我",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后我崩溃的时候先陪着我\"}], \"retrieval_terms\": [\"崩溃\", \"陪着\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1709.2
+    },
+    {
+      "set": "rule",
+      "id": "re04",
+      "kind": "positive",
+      "text": "我焦虑时先帮我缓一缓情绪",
+      "expected_type": "emotional_support",
+      "expected_value": "先帮我缓一缓情绪",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我焦虑时先帮我缓一缓情绪\"}], \"retrieval_terms\": [\"缓一缓情绪\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1747.1
+    },
+    {
+      "set": "rule",
+      "id": "re05",
+      "kind": "positive",
+      "text": "委屈的时候多听我说说",
+      "expected_type": "emotional_support",
+      "expected_value": "多听我说说",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "strategy_preference",
+            "preference_value": "listen"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"委屈的时候多听我说说\"}], \"retrieval_terms\": [\"听\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1506.0
+    },
+    {
+      "set": "rule",
+      "id": "re06",
+      "kind": "positive",
+      "text": "我哭的时候先递纸巾安慰我，别问原因",
+      "expected_type": "emotional_support",
+      "expected_value": "先递纸巾安慰我，别问原因",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我哭的时候先递纸巾安慰我，别问原因\"}], \"retrieval_terms\": [\"哭\", \"纸巾\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1842.0
+    },
+    {
+      "set": "rule",
+      "id": "re07",
+      "kind": "positive",
+      "text": "记住，我烦躁的时候先让我把话说完",
+      "expected_type": "emotional_support",
+      "expected_value": "先让我把话说完",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "strategy_preference",
+            "preference_value": "listen"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"记住，我烦躁的时候先让我把话说完\"}], \"retrieval_terms\": [\"先让我把话说完\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1655.5
+    },
+    {
+      "set": "rule",
+      "id": "re08",
+      "kind": "positive",
+      "text": "我压力大的时候先共情，别讲大道理",
+      "expected_type": "emotional_support",
+      "expected_value": "先共情，别讲大道理",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我压力大的时候先共情，别讲大道理\"}], \"retrieval_terms\": [\"压力\", \"共情\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1840.8
+    },
+    {
+      "set": "rule",
+      "id": "re09",
+      "kind": "positive",
+      "text": "不开心的时候先陪陪我，别急着给建议",
+      "expected_type": "emotional_support",
+      "expected_value": "先陪陪我，别急着给建议",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\":[{\"kind\":\"companionship_preference\",\"payload\":{\"preference_type\":\"emotional_support\",\"preference_value\":\"先安慰我，别讲道理\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"不开心的时候先陪陪我，别急着给建议\"}],\"retrieval_terms\":[\"不开心\",\"先陪陪我\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1541.5
+    },
+    {
+      "set": "rule",
+      "id": "re10",
+      "kind": "positive",
+      "text": "我难受的时候你先安慰情绪再讲别的",
+      "expected_type": "emotional_support",
+      "expected_value": "先安慰情绪再讲别的",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我难受的时候你先安慰情绪再讲别的\"}], \"retrieval_terms\": [\"难受\", \"先安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1784.7
+    },
+    {
+      "set": "rule",
+      "id": "re11",
+      "kind": "positive",
+      "text": "以后我吐槽的时候先听我倾诉",
+      "expected_type": "emotional_support",
+      "expected_value": "先听我倾诉",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "strategy_preference",
+            "preference_value": "listen"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后我吐槽的时候先听我倾诉\"}], \"retrieval_terms\": [\"吐槽\", \"先听\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1635.7
+    },
+    {
+      "set": "rule",
+      "id": "re12",
+      "kind": "positive",
+      "text": "心情低落时先别分析我，陪着我",
+      "expected_type": "emotional_support",
+      "expected_value": "先别分析我，陪着我",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"心情低落时先别分析我，陪着我\"}], \"retrieval_terms\": [\"陪着\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1728.8
+    },
+    {
+      "set": "rule",
+      "id": "re13",
+      "kind": "positive",
+      "text": "我害怕的时候多陪我说说话",
+      "expected_type": "emotional_support",
+      "expected_value": "多陪我说说话",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我害怕的时候多陪我说说话\"}], \"retrieval_terms\": [\"害怕\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1655.3
+    },
+    {
+      "set": "rule",
+      "id": "re14",
+      "kind": "positive",
+      "text": "失眠的时候先陪我聊会儿，别讲道理",
+      "expected_type": "emotional_support",
+      "expected_value": "先陪我聊会儿，别讲道理",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"失眠的时候先陪我聊会儿，别讲道理\"}], \"retrieval_terms\": [\"失眠\", \"陪聊\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1823.1
+    },
+    {
+      "set": "rule",
+      "id": "re15",
+      "kind": "positive",
+      "text": "我委屈的时候先站在我这边理解我",
+      "expected_type": "emotional_support",
+      "expected_value": "先站在我这边理解我",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我委屈的时候先站在我这边理解我\"}], \"retrieval_terms\": [\"委屈\", \"理解\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1748.0
+    },
+    {
+      "set": "rule",
+      "id": "rn01",
+      "kind": "negative",
+      "text": "这道题怎么解",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "无关问题",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 130.0
+    },
+    {
+      "set": "rule",
+      "id": "rn02",
+      "kind": "negative",
+      "text": "今天天气怎么样",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "无关闲聊",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 129.4
+    },
+    {
+      "set": "rule",
+      "id": "rn03",
+      "kind": "negative",
+      "text": "给我点建议吧",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "单次请求建议，不是长期方式",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给我点建议吧\"}], \"retrieval_terms\": [\"建议\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1525.1
+    },
+    {
+      "set": "rule",
+      "id": "rn04",
+      "kind": "negative",
+      "text": "帮我分析下利弊",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "单次请求分析",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"帮我分析下利弊\"}], \"retrieval_terms\": [\"分析\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1543.0
+    },
+    {
+      "set": "rule",
+      "id": "rn05",
+      "kind": "negative",
+      "text": "这件事我该怎么办",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "求助提问",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 130.3
+    },
+    {
+      "set": "rule",
+      "id": "rn06",
+      "kind": "negative",
+      "text": "你觉得我该不该换工作",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "征求建议",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 130.5
+    },
+    {
+      "set": "rule",
+      "id": "rn07",
+      "kind": "negative",
+      "text": "以后回复简短一点",
+      "expected_type": "companionship_preference",
+      "expected_value": null,
+      "note": "篇幅偏好不得被抢占",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "communication_style",
+            "preference_value": "brief"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"communication_style\", \"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后回复简短一点\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1517.2
+    },
+    {
+      "set": "rule",
+      "id": "rn08",
+      "kind": "negative",
+      "text": "以后回答详细一点",
+      "expected_type": "companionship_preference",
+      "expected_value": null,
+      "note": "篇幅偏好不得被抢占",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "communication_style",
+            "preference_value": "detailed"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"communication_style\", \"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后回答详细一点\"}], \"retrieval_terms\": [\"详细\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1490.1
+    },
+    {
+      "set": "rule",
+      "id": "rn09",
+      "kind": "negative",
+      "text": "以后先听我说",
+      "expected_type": "companionship_preference",
+      "expected_value": null,
+      "note": "陪伴策略不得被抢占",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "strategy_preference",
+            "preference_value": "listen"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后先听我说\"}], \"retrieval_terms\": [\"以后\", \"先听\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1550.6
+    },
+    {
+      "set": "rule",
+      "id": "rn10",
+      "kind": "negative",
+      "text": "以后先帮我梳理",
+      "expected_type": "companionship_preference",
+      "expected_value": null,
+      "note": "陪伴策略不得被抢占",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 142.2
+    },
+    {
+      "set": "rule",
+      "id": "rn11",
+      "kind": "negative",
+      "text": "以后给我下一步建议",
+      "expected_type": "companionship_preference",
+      "expected_value": null,
+      "note": "陪伴策略不得被抢占",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "strategy_preference",
+            "preference_value": "next_step"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"next_step\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后给我下一步建议\"}], \"retrieval_terms\": [\"下一步\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1492.4
+    },
+    {
+      "set": "rule",
+      "id": "rn12",
+      "kind": "negative",
+      "text": "以后别主动提工作",
+      "expected_type": "interaction_boundary",
+      "expected_value": null,
+      "note": "话题边界不得被抢占",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 122.3
+    },
+    {
+      "set": "rule",
+      "id": "rn13",
+      "kind": "negative",
+      "text": "以后别打断我说话",
+      "expected_type": "interaction_boundary",
+      "expected_value": null,
+      "note": "行为边界不得被抢占",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 130.7
+    },
+    {
+      "set": "rule",
+      "id": "rn14",
+      "kind": "negative",
+      "text": "我难过的时候喜欢听音乐",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "情绪条件 + 个人兴趣，不是支持方式",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 130.4
+    },
+    {
+      "set": "rule",
+      "id": "rn15",
+      "kind": "negative",
+      "text": "我平时难过都自己扛",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "自我陈述",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 129.8
+    },
+    {
+      "set": "rule",
+      "id": "rn16",
+      "kind": "negative",
+      "text": "今天好难过",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "单轮情绪表达",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"今天好难过\"}], \"retrieval_terms\": [\"难过\"], \"relation\": \"new\", \"strength\": \"implicit\"}]}",
+      "error": null,
+      "latency_ms": 1579.9
+    },
+    {
+      "set": "rule",
+      "id": "rn17",
+      "kind": "negative",
+      "text": "我最近压力很大",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "状态陈述",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 124.3
+    },
+    {
+      "set": "rule",
+      "id": "rn18",
+      "kind": "negative",
+      "text": "如果以后我难过你就先安慰我",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "条件句不落库",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"如果以后我难过你就先安慰我\"}], \"retrieval_terms\": [\"难过\", \"安慰\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1726.5
+    },
+    {
+      "set": "rule",
+      "id": "rn19",
+      "kind": "negative",
+      "text": "朋友说给建议要直接说结论",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "第三方转述",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"朋友说给建议要直接说结论\"}], \"retrieval_terms\": [\"直接说结论\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1628.6
+    },
+    {
+      "set": "rule",
+      "id": "rn20",
+      "kind": "negative",
+      "text": "给建议时一定要客观吗",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "问句不落库",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "advice_style",
+            "preference_value": "直接说重点"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"advice_style\", \"preference_value\": \"直接说重点\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"给建议时一定要客观吗\"}], \"retrieval_terms\": [\"建议\", \"客观\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1622.1
+    },
+    {
+      "set": "rule",
+      "id": "rn21",
+      "kind": "negative",
+      "text": "今天先这样吧，这次别分析太多",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "临时偏好不好",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 129.9
+    },
+    {
+      "set": "rule",
+      "id": "rn22",
+      "kind": "negative",
+      "text": "以后别再给我讲大道理了",
+      "expected_type": "interaction_boundary",
+      "expected_value": null,
+      "note": "一般行为边界保持原判定",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰我，别讲道理"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰我，别讲道理\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后别再给我讲大道理了\"}], \"retrieval_terms\": [\"讲大道理\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1713.8
+    },
+    {
+      "set": "rule",
+      "id": "rn23",
+      "kind": "negative",
+      "text": "以后别急着给建议",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "单轮否定建议节奏",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 129.8
+    },
+    {
+      "set": "rule",
+      "id": "rn24",
+      "kind": "negative",
+      "text": "我哭的时候喜欢一个人待着",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "情绪条件 + 独处兴趣",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 132.4
+    },
+    {
+      "set": "rule",
+      "id": "rn25",
+      "kind": "negative",
+      "text": "以后我难过的时候再告诉你",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "没有支持方式指令",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 147.8
+    },
+    {
+      "set": "rule",
+      "id": "rn26",
+      "kind": "negative",
+      "text": "我焦虑的时候会睡不着",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "状态陈述",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 130.2
+    },
+    {
+      "set": "rule",
+      "id": "rn27",
+      "kind": "negative",
+      "text": "以后给我建议时简短一点",
+      "expected_type": "companionship_preference",
+      "expected_value": null,
+      "note": "篇幅偏好保持原有优先级",
+      "triggered": true,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "communication_style",
+            "preference_value": "brief"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"communication_style\", \"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后给我建议时简短一点\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1541.9
+    },
+    {
+      "set": "rule",
+      "id": "rn28",
+      "kind": "negative",
+      "text": "以后我吐槽的时候你别记仇",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "情绪条件 + 无关行为，不得误写支持偏好",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [
+        {
+          "kind": "companionship_preference",
+          "payload": {
+            "preference_type": "emotional_support",
+            "preference_value": "先安慰，别急着分析"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"emotional_support\", \"preference_value\": \"先安慰，别急着分析\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后我吐槽的时候你别记仇\"}], \"retrieval_terms\": [\"记仇\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1676.2
+    },
+    {
+      "set": "rule",
+      "id": "rn29",
+      "kind": "negative",
+      "text": "以后别叫我起床",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "称呼负例保持不落库",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 129.9
+    },
+    {
+      "set": "rule",
+      "id": "rn30",
+      "kind": "negative",
+      "text": "我难过的时候想听音乐",
+      "expected_type": null,
+      "expected_value": null,
+      "note": "情绪条件 + 兴趣，不得误写",
+      "triggered": false,
+      "status": 200,
+      "finish_reason": "stop",
+      "raw_json_valid": true,
+      "parse_ok": true,
+      "candidates": [],
+      "raw_head": "{\"candidates\":[]}",
+      "error": null,
+      "latency_ms": 130.6
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "mode": "existing_executor_temporary_sqlite",
+  "passed": [
+    "scope_block_clears_existing_and_refuses_future_candidate",
+    "scope_allow_enables_next_write_without_restoring_old_content",
+    "clarification_has_no_side_effect",
+    "explicit_pet_interest_uses_existing_profile_memory",
+    "latest_deletion_requires_batch_and_matching_version"
+  ]
+}

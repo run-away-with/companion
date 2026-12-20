@@ -1,0 +1,578 @@
+{
+  "dataset": "/root/xuan/第二阶段/测试/新数据集/偏好子类规则提取-独立金标-2026-12-20.json",
+  "current": {
+    "summary": {
+      "positives": 30,
+      "subtype_correct": 0,
+      "value_exact": 0,
+      "subtype_accuracy": 0.0,
+      "value_accuracy": 0.0,
+      "negatives": 30,
+      "false_positive_cases": [],
+      "false_positive_rate": 0.0,
+      "conflict_preserved": 30,
+      "conflict_broken_cases": []
+    },
+    "positives": [
+      {
+        "id": "ra01",
+        "expected_type": "advice_style",
+        "expected_value": "先说结论再展开",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra02",
+        "expected_type": "advice_style",
+        "expected_value": "多列几个方案",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra03",
+        "expected_type": "advice_style",
+        "expected_value": "别太绕弯子",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra04",
+        "expected_type": "advice_style",
+        "expected_value": "直接一点，少铺垫",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra05",
+        "expected_type": "advice_style",
+        "expected_value": "先讲清楚优缺点",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra06",
+        "expected_type": "advice_style",
+        "expected_value": "先把重点说出来",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra07",
+        "expected_type": "advice_style",
+        "expected_value": "尽量具体一点，最好举个例子",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra08",
+        "expected_type": "advice_style",
+        "expected_value": "把可选项列出来",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra09",
+        "expected_type": "advice_style",
+        "expected_value": "别太抽象，多给实际例子",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra10",
+        "expected_type": "advice_style",
+        "expected_value": "直接说重点",
+        "predicted": [
+          {
+            "type_id": "companionship_preference",
+            "operation": "set",
+            "subtype": "strategy_preference",
+            "value": "next_step"
+          }
+        ],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra11",
+        "expected_type": "advice_style",
+        "expected_value": "多给几种选择",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra12",
+        "expected_type": "advice_style",
+        "expected_value": "先分析利弊再下结论",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra13",
+        "expected_type": "advice_style",
+        "expected_value": "直接给结论，不要绕弯子",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra14",
+        "expected_type": "advice_style",
+        "expected_value": "列清楚利弊",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "ra15",
+        "expected_type": "advice_style",
+        "expected_value": "先说结论再解释原因",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re01",
+        "expected_type": "emotional_support",
+        "expected_value": "先安慰我，别急着分析",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re02",
+        "expected_type": "emotional_support",
+        "expected_value": "先抱抱我",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re03",
+        "expected_type": "emotional_support",
+        "expected_value": "先陪着我",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re04",
+        "expected_type": "emotional_support",
+        "expected_value": "先帮我缓一缓情绪",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re05",
+        "expected_type": "emotional_support",
+        "expected_value": "多听我说说",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re06",
+        "expected_type": "emotional_support",
+        "expected_value": "先递纸巾安慰我，别问原因",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re07",
+        "expected_type": "emotional_support",
+        "expected_value": "先让我把话说完",
+        "predicted": [
+          {
+            "type_id": "companionship_preference",
+            "operation": "set",
+            "subtype": "strategy_preference",
+            "value": "listen"
+          }
+        ],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re08",
+        "expected_type": "emotional_support",
+        "expected_value": "先共情，别讲大道理",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re09",
+        "expected_type": "emotional_support",
+        "expected_value": "先陪陪我，别急着给建议",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re10",
+        "expected_type": "emotional_support",
+        "expected_value": "先安慰情绪再讲别的",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re11",
+        "expected_type": "emotional_support",
+        "expected_value": "先听我倾诉",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re12",
+        "expected_type": "emotional_support",
+        "expected_value": "先别分析我，陪着我",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re13",
+        "expected_type": "emotional_support",
+        "expected_value": "多陪我说说话",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re14",
+        "expected_type": "emotional_support",
+        "expected_value": "先陪我聊会儿，别讲道理",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      },
+      {
+        "id": "re15",
+        "expected_type": "emotional_support",
+        "expected_value": "先站在我这边理解我",
+        "predicted": [],
+        "subtype_ok": false,
+        "value_ok": false
+      }
+    ],
+    "negatives": [
+      {
+        "id": "rn01",
+        "utterance": "这道题怎么解",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn02",
+        "utterance": "今天天气怎么样",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn03",
+        "utterance": "给我点建议吧",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn04",
+        "utterance": "帮我分析下利弊",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn05",
+        "utterance": "这件事我该怎么办",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn06",
+        "utterance": "你觉得我该不该换工作",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn07",
+        "utterance": "以后回复简短一点",
+        "predicted": [
+          {
+            "type_id": "companionship_preference",
+            "operation": "set",
+            "subtype": "communication_style",
+            "value": "brief"
+          }
+        ],
+        "expected_type": "companionship_preference",
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn08",
+        "utterance": "以后回答详细一点",
+        "predicted": [
+          {
+            "type_id": "companionship_preference",
+            "operation": "set",
+            "subtype": "communication_style",
+            "value": "detailed"
+          }
+        ],
+        "expected_type": "companionship_preference",
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn09",
+        "utterance": "以后先听我说",
+        "predicted": [
+          {
+            "type_id": "companionship_preference",
+            "operation": "set",
+            "subtype": "strategy_preference",
+            "value": "listen"
+          }
+        ],
+        "expected_type": "companionship_preference",
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn10",
+        "utterance": "以后先帮我梳理",
+        "predicted": [
+          {
+            "type_id": "companionship_preference",
+            "operation": "set",
+            "subtype": "strategy_preference",
+            "value": "reflect"
+          }
+        ],
+        "expected_type": "companionship_preference",
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn11",
+        "utterance": "以后给我下一步建议",
+        "predicted": [
+          {
+            "type_id": "companionship_preference",
+            "operation": "set",
+            "subtype": "strategy_preference",
+            "value": "next_step"
+          }
+        ],
+        "expected_type": "companionship_preference",
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn12",
+        "utterance": "以后别主动提工作",
+        "predicted": [
+          {
+            "type_id": "interaction_boundary",
+            "operation": "set",
+            "subtype": "topic_restriction",
+            "value": null
+          }
+        ],
+        "expected_type": "interaction_boundary",
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn13",
+        "utterance": "以后别打断我说话",
+        "predicted": [
+          {
+            "type_id": "interaction_boundary",
+            "operation": "set",
+            "subtype": "behavior_restriction",
+            "value": null
+          }
+        ],
+        "expected_type": "interaction_boundary",
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn14",
+        "utterance": "我难过的时候喜欢听音乐",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn15",
+        "utterance": "我平时难过都自己扛",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn16",
+        "utterance": "今天好难过",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn17",
+        "utterance": "我最近压力很大",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn18",
+        "utterance": "如果以后我难过你就先安慰我",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn19",
+        "utterance": "朋友说给建议要直接说结论",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn20",
+        "utterance": "给建议时一定要客观吗",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn21",
+        "utterance": "今天先这样吧，这次别分析太多",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn22",
+        "utterance": "以后别再给我讲大道理了",
+        "predicted": [
+          {
+            "type_id": "interaction_boundary",
+            "operation": "set",
+            "subtype": "behavior_restriction",
+            "value": null
+          }
+        ],
+        "expected_type": "interaction_boundary",
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn23",
+        "utterance": "以后别急着给建议",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn24",
+        "utterance": "我哭的时候喜欢一个人待着",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn25",
+        "utterance": "以后我难过的时候再告诉你",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn26",
+        "utterance": "我焦虑的时候会睡不着",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn27",
+        "utterance": "以后给我建议时简短一点",
+        "predicted": [
+          {
+            "type_id": "companionship_preference",
+            "operation": "set",
+            "subtype": "communication_style",
+            "value": "brief"
+          }
+        ],
+        "expected_type": "companionship_preference",
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn28",
+        "utterance": "以后我吐槽的时候你别记仇",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn29",
+        "utterance": "以后别叫我起床",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      },
+      {
+        "id": "rn30",
+        "utterance": "我难过的时候想听音乐",
+        "predicted": [],
+        "expected_type": null,
+        "target_hit": false,
+        "conflict_ok": true
+      }
+    ]
+  }
+}

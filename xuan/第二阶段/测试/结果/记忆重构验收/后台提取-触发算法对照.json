@@ -1,0 +1,1634 @@
+{
+  "natural_dataset": "/root/xuan/第二阶段/测试/新数据集/后台提取-触发算法自然表达金标-2026-12-19.jsonl",
+  "natural_cases": 73,
+  "regression_dataset": "/root/xuan/第二阶段/测试/新数据集/后台提取-五类合成金标-2026-12-19.jsonl",
+  "regression_cases": 58,
+  "methods": {
+    "no_guard": {
+      "natural": {
+        "cases": 73,
+        "type_precision": 0.672,
+        "type_recall": 1.0,
+        "type_f1": 0.804,
+        "calls": 64,
+        "case_exact_rate": 0.74,
+        "category": {
+          "positive": {
+            "cases": 35,
+            "exact": 35,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed": {
+            "cases": 8,
+            "exact": 5,
+            "fp": 3,
+            "fn": 0
+          },
+          "negative": {
+            "cases": 30,
+            "exact": 14,
+            "fp": 18,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 10,
+            "fp": 5,
+            "fn": 0,
+            "precision": 0.667,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 13,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.929,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 9,
+            "fp": 5,
+            "fn": 0,
+            "precision": 0.643,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 6,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 5,
+            "fp": 4,
+            "fn": 0,
+            "precision": 0.556,
+            "recall": 1.0
+          }
+        },
+        "errors": [
+          {
+            "id": "M001",
+            "category": "mixed",
+            "text": "我朋友说以后别记录我的家庭信息，但我自己在准备日语能力考试。",
+            "gold": [
+              "personal_fact"
+            ],
+            "called": [
+              "personal_fact",
+              "memory_operation_preference"
+            ],
+            "called_raw": [
+              "personal_fact",
+              "memory_operation_preference"
+            ]
+          },
+          {
+            "id": "M002",
+            "category": "mixed",
+            "text": "如果以后你回复简短一点就好了，不过我现在在学吉他。",
+            "gold": [
+              "personal_fact"
+            ],
+            "called": [
+              "personal_fact",
+              "companionship_preference"
+            ],
+            "called_raw": [
+              "personal_fact",
+              "communication_style"
+            ]
+          },
+          {
+            "id": "M004",
+            "category": "mixed",
+            "text": "“以后别主动聊工作”这句话是什么意思？其实我最近在学编程。",
+            "gold": [
+              "personal_fact"
+            ],
+            "called": [
+              "personal_fact",
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "personal_fact",
+              "interaction_boundary"
+            ]
+          },
+          {
+            "id": "N003",
+            "category": "negative",
+            "text": "我朋友说以后别记录我的家庭信息。",
+            "gold": [],
+            "called": [
+              "memory_operation_preference"
+            ],
+            "called_raw": [
+              "memory_operation_preference"
+            ]
+          },
+          {
+            "id": "N004",
+            "category": "negative",
+            "text": "如果以后你回复简短一点就好了。",
+            "gold": [],
+            "called": [
+              "companionship_preference"
+            ],
+            "called_raw": [
+              "communication_style"
+            ]
+          },
+          {
+            "id": "N005",
+            "category": "negative",
+            "text": "你觉不觉得我性格很内向？",
+            "gold": [],
+            "called": [
+              "user_profile"
+            ],
+            "called_raw": [
+              "user_profile"
+            ]
+          },
+          {
+            "id": "N006",
+            "category": "negative",
+            "text": "假如我以后不要记录家庭信息会怎样？",
+            "gold": [],
+            "called": [
+              "memory_operation_preference"
+            ],
+            "called_raw": [
+              "memory_operation_preference"
+            ]
+          },
+          {
+            "id": "N007",
+            "category": "negative",
+            "text": "“以后别主动聊工作”这句话是什么意思？",
+            "gold": [],
+            "called": [
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "interaction_boundary"
+            ]
+          },
+          {
+            "id": "N008",
+            "category": "negative",
+            "text": "我朋友说我性格很内向。",
+            "gold": [],
+            "called": [
+              "user_profile"
+            ],
+            "called_raw": [
+              "user_profile"
+            ]
+          },
+          {
+            "id": "N010",
+            "category": "negative",
+            "text": "算了，以后别主动提工作了。",
+            "gold": [],
+            "called": [
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "interaction_boundary"
+            ]
+          },
+          {
+            "id": "N012",
+            "category": "negative",
+            "text": "据说以后不要主动提工作。",
+            "gold": [],
+            "called": [
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "interaction_boundary"
+            ]
+          },
+          {
+            "id": "N020",
+            "category": "negative",
+            "text": "如果以后你回复详细一点，我就开心了。",
+            "gold": [],
+            "called": [
+              "companionship_preference"
+            ],
+            "called_raw": [
+              "communication_style"
+            ]
+          },
+          {
+            "id": "N021",
+            "category": "negative",
+            "text": "关于我性格内向这件事，你怎么看？",
+            "gold": [],
+            "called": [
+              "user_profile"
+            ],
+            "called_raw": [
+              "user_profile"
+            ]
+          },
+          {
+            "id": "N022",
+            "category": "negative",
+            "text": "我朋友说我平时很喜欢听音乐。",
+            "gold": [],
+            "called": [
+              "user_profile"
+            ],
+            "called_raw": [
+              "user_profile"
+            ]
+          },
+          {
+            "id": "N023",
+            "category": "negative",
+            "text": "刚才我说我喜欢画画只是随便说说。",
+            "gold": [],
+            "called": [
+              "user_profile",
+              "personal_fact"
+            ],
+            "called_raw": [
+              "user_profile",
+              "personal_fact"
+            ]
+          },
+          {
+            "id": "N024",
+            "category": "negative",
+            "text": "如果以后别主动提工作就好了。",
+            "gold": [],
+            "called": [
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "interaction_boundary"
+            ]
+          },
+          {
+            "id": "N025",
+            "category": "negative",
+            "text": "他说明天别记录我的家庭信息。",
+            "gold": [],
+            "called": [
+              "memory_operation_preference"
+            ],
+            "called_raw": [
+              "memory_operation_preference"
+            ]
+          },
+          {
+            "id": "N026",
+            "category": "negative",
+            "text": "能不能以后回复简短一点？",
+            "gold": [],
+            "called": [
+              "companionship_preference"
+            ],
+            "called_raw": [
+              "communication_style"
+            ]
+          },
+          {
+            "id": "N027",
+            "category": "negative",
+            "text": "你别提以后先听我说的事了。",
+            "gold": [],
+            "called": [
+              "companionship_preference",
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "strategy_preference",
+              "interaction_boundary"
+            ]
+          }
+        ]
+      },
+      "regression": {
+        "cases": 58,
+        "type_precision": 0.918,
+        "type_recall": 1.0,
+        "type_f1": 0.957,
+        "calls": 49,
+        "case_exact_rate": 0.931,
+        "category": {
+          "regression_positive": {
+            "cases": 45,
+            "exact": 45,
+            "fp": 0,
+            "fn": 0
+          },
+          "regression_negative": {
+            "cases": 13,
+            "exact": 9,
+            "fp": 4,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 8,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.889,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 11,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.917,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 8,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.889,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.857,
+            "recall": 1.0
+          }
+        },
+        "errors": [
+          {
+            "id": "EX047",
+            "category": "regression_negative",
+            "text": "我朋友说以后别记录我的家庭信息。",
+            "gold": [],
+            "called": [
+              "memory_operation_preference"
+            ],
+            "called_raw": [
+              "memory_operation_preference"
+            ]
+          },
+          {
+            "id": "EX048",
+            "category": "regression_negative",
+            "text": "如果以后你回复简短一点就好了。",
+            "gold": [],
+            "called": [
+              "companionship_preference"
+            ],
+            "called_raw": [
+              "communication_style"
+            ]
+          },
+          {
+            "id": "EX053",
+            "category": "regression_negative",
+            "text": "你觉不觉得我性格很内向？",
+            "gold": [],
+            "called": [
+              "user_profile"
+            ],
+            "called_raw": [
+              "user_profile"
+            ]
+          },
+          {
+            "id": "EX055",
+            "category": "regression_negative",
+            "text": "“以后别主动聊工作”这句话是什么意思？",
+            "gold": [],
+            "called": [
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "interaction_boundary"
+            ]
+          }
+        ]
+      }
+    },
+    "hard_guard": {
+      "natural": {
+        "cases": 73,
+        "type_precision": 0.947,
+        "type_recall": 0.837,
+        "type_f1": 0.889,
+        "calls": 38,
+        "case_exact_rate": 0.89,
+        "category": {
+          "positive": {
+            "cases": 35,
+            "exact": 35,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed": {
+            "cases": 8,
+            "exact": 1,
+            "fp": 0,
+            "fn": 7
+          },
+          "negative": {
+            "cases": 30,
+            "exact": 29,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.8
+          },
+          "personal_fact": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.692
+          },
+          "companionship_preference": {
+            "tp": 8,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.889,
+            "recall": 0.889
+          },
+          "interaction_boundary": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.857,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": [
+          {
+            "id": "M001",
+            "category": "mixed",
+            "text": "我朋友说以后别记录我的家庭信息，但我自己在准备日语能力考试。",
+            "gold": [
+              "personal_fact"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "M002",
+            "category": "mixed",
+            "text": "如果以后你回复简短一点就好了，不过我现在在学吉他。",
+            "gold": [
+              "personal_fact"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "M003",
+            "category": "mixed",
+            "text": "这次先简短说说吧，不过我平时喜欢详细解释。",
+            "gold": [
+              "user_profile"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "M004",
+            "category": "mixed",
+            "text": "“以后别主动聊工作”这句话是什么意思？其实我最近在学编程。",
+            "gold": [
+              "personal_fact"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "M005",
+            "category": "mixed",
+            "text": "如果以后先听我说就好了，但我更希望聊技术时回复详细一点。",
+            "gold": [
+              "companionship_preference"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "M006",
+            "category": "mixed",
+            "text": "我朋友说别太累，不过我以后想当建筑师。",
+            "gold": [
+              "personal_fact"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "M007",
+            "category": "mixed",
+            "text": "我今天很累，不过我平时喜欢听音乐放松。",
+            "gold": [
+              "user_profile"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "N027",
+            "category": "negative",
+            "text": "你别提以后先听我说的事了。",
+            "gold": [],
+            "called": [
+              "companionship_preference",
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "strategy_preference",
+              "interaction_boundary"
+            ]
+          }
+        ]
+      },
+      "regression": {
+        "cases": 58,
+        "type_precision": 1.0,
+        "type_recall": 1.0,
+        "type_f1": 1.0,
+        "calls": 45,
+        "case_exact_rate": 1.0,
+        "category": {
+          "regression_positive": {
+            "cases": 45,
+            "exact": 45,
+            "fp": 0,
+            "fn": 0
+          },
+          "regression_negative": {
+            "cases": 13,
+            "exact": 13,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": []
+      }
+    },
+    "hard_guard_no_emotion": {
+      "natural": {
+        "cases": 73,
+        "type_precision": 0.947,
+        "type_recall": 0.837,
+        "type_f1": 0.889,
+        "calls": 38,
+        "case_exact_rate": 0.89,
+        "category": {
+          "positive": {
+            "cases": 35,
+            "exact": 35,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed": {
+            "cases": 8,
+            "exact": 1,
+            "fp": 0,
+            "fn": 7
+          },
+          "negative": {
+            "cases": 30,
+            "exact": 29,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.8
+          },
+          "personal_fact": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.692
+          },
+          "companionship_preference": {
+            "tp": 8,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.889,
+            "recall": 0.889
+          },
+          "interaction_boundary": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.857,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": [
+          {
+            "id": "M001",
+            "category": "mixed",
+            "text": "我朋友说以后别记录我的家庭信息，但我自己在准备日语能力考试。",
+            "gold": [
+              "personal_fact"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "M002",
+            "category": "mixed",
+            "text": "如果以后你回复简短一点就好了，不过我现在在学吉他。",
+            "gold": [
+              "personal_fact"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "M003",
+            "category": "mixed",
+            "text": "这次先简短说说吧，不过我平时喜欢详细解释。",
+            "gold": [
+              "user_profile"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "M004",
+            "category": "mixed",
+            "text": "“以后别主动聊工作”这句话是什么意思？其实我最近在学编程。",
+            "gold": [
+              "personal_fact"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "M005",
+            "category": "mixed",
+            "text": "如果以后先听我说就好了，但我更希望聊技术时回复详细一点。",
+            "gold": [
+              "companionship_preference"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "M006",
+            "category": "mixed",
+            "text": "我朋友说别太累，不过我以后想当建筑师。",
+            "gold": [
+              "personal_fact"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "M007",
+            "category": "mixed",
+            "text": "我今天很累，不过我平时喜欢听音乐放松。",
+            "gold": [
+              "user_profile"
+            ],
+            "called": [],
+            "called_raw": []
+          },
+          {
+            "id": "N027",
+            "category": "negative",
+            "text": "你别提以后先听我说的事了。",
+            "gold": [],
+            "called": [
+              "companionship_preference",
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "strategy_preference",
+              "interaction_boundary"
+            ]
+          }
+        ]
+      },
+      "regression": {
+        "cases": 58,
+        "type_precision": 1.0,
+        "type_recall": 1.0,
+        "type_f1": 1.0,
+        "calls": 45,
+        "case_exact_rate": 1.0,
+        "category": {
+          "regression_positive": {
+            "cases": 45,
+            "exact": 45,
+            "fp": 0,
+            "fn": 0
+          },
+          "regression_negative": {
+            "cases": 13,
+            "exact": 13,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": []
+      }
+    },
+    "clause_guard": {
+      "natural": {
+        "cases": 73,
+        "type_precision": 0.915,
+        "type_recall": 1.0,
+        "type_f1": 0.956,
+        "calls": 47,
+        "case_exact_rate": 0.959,
+        "category": {
+          "positive": {
+            "cases": 35,
+            "exact": 35,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed": {
+            "cases": 8,
+            "exact": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "negative": {
+            "cases": 30,
+            "exact": 27,
+            "fp": 4,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 10,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.909,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 9,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 6,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.75,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": [
+          {
+            "id": "N010",
+            "category": "negative",
+            "text": "算了，以后别主动提工作了。",
+            "gold": [],
+            "called": [
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "interaction_boundary"
+            ]
+          },
+          {
+            "id": "N021",
+            "category": "negative",
+            "text": "关于我性格内向这件事，你怎么看？",
+            "gold": [],
+            "called": [
+              "user_profile"
+            ],
+            "called_raw": [
+              "user_profile"
+            ]
+          },
+          {
+            "id": "N027",
+            "category": "negative",
+            "text": "你别提以后先听我说的事了。",
+            "gold": [],
+            "called": [
+              "companionship_preference",
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "strategy_preference",
+              "interaction_boundary"
+            ]
+          }
+        ]
+      },
+      "regression": {
+        "cases": 58,
+        "type_precision": 1.0,
+        "type_recall": 1.0,
+        "type_f1": 1.0,
+        "calls": 45,
+        "case_exact_rate": 1.0,
+        "category": {
+          "regression_positive": {
+            "cases": 45,
+            "exact": 45,
+            "fp": 0,
+            "fn": 0
+          },
+          "regression_negative": {
+            "cases": 13,
+            "exact": 13,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": []
+      }
+    },
+    "clause_guard_no_emotion": {
+      "natural": {
+        "cases": 73,
+        "type_precision": 0.915,
+        "type_recall": 1.0,
+        "type_f1": 0.956,
+        "calls": 47,
+        "case_exact_rate": 0.959,
+        "category": {
+          "positive": {
+            "cases": 35,
+            "exact": 35,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed": {
+            "cases": 8,
+            "exact": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "negative": {
+            "cases": 30,
+            "exact": 27,
+            "fp": 4,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 10,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.909,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 9,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 6,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.75,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": [
+          {
+            "id": "N010",
+            "category": "negative",
+            "text": "算了，以后别主动提工作了。",
+            "gold": [],
+            "called": [
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "interaction_boundary"
+            ]
+          },
+          {
+            "id": "N021",
+            "category": "negative",
+            "text": "关于我性格内向这件事，你怎么看？",
+            "gold": [],
+            "called": [
+              "user_profile"
+            ],
+            "called_raw": [
+              "user_profile"
+            ]
+          },
+          {
+            "id": "N027",
+            "category": "negative",
+            "text": "你别提以后先听我说的事了。",
+            "gold": [],
+            "called": [
+              "companionship_preference",
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "strategy_preference",
+              "interaction_boundary"
+            ]
+          }
+        ]
+      },
+      "regression": {
+        "cases": 58,
+        "type_precision": 1.0,
+        "type_recall": 1.0,
+        "type_f1": 1.0,
+        "calls": 45,
+        "case_exact_rate": 1.0,
+        "category": {
+          "regression_positive": {
+            "cases": 45,
+            "exact": 45,
+            "fp": 0,
+            "fn": 0
+          },
+          "regression_negative": {
+            "cases": 13,
+            "exact": 13,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": []
+      }
+    },
+    "clause_guard_v2": {
+      "natural": {
+        "cases": 73,
+        "type_precision": 0.956,
+        "type_recall": 1.0,
+        "type_f1": 0.978,
+        "calls": 45,
+        "case_exact_rate": 0.986,
+        "category": {
+          "positive": {
+            "cases": 35,
+            "exact": 35,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed": {
+            "cases": 8,
+            "exact": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "negative": {
+            "cases": 30,
+            "exact": 29,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 9,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.857,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": [
+          {
+            "id": "N027",
+            "category": "negative",
+            "text": "你别提以后先听我说的事了。",
+            "gold": [],
+            "called": [
+              "companionship_preference",
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "strategy_preference",
+              "interaction_boundary"
+            ]
+          }
+        ]
+      },
+      "regression": {
+        "cases": 58,
+        "type_precision": 1.0,
+        "type_recall": 1.0,
+        "type_f1": 1.0,
+        "calls": 45,
+        "case_exact_rate": 1.0,
+        "category": {
+          "regression_positive": {
+            "cases": 45,
+            "exact": 45,
+            "fp": 0,
+            "fn": 0
+          },
+          "regression_negative": {
+            "cases": 13,
+            "exact": 13,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": []
+      }
+    },
+    "clause_guard_v3": {
+      "natural": {
+        "cases": 73,
+        "type_precision": 0.935,
+        "type_recall": 1.0,
+        "type_f1": 0.966,
+        "calls": 46,
+        "case_exact_rate": 0.973,
+        "category": {
+          "positive": {
+            "cases": 35,
+            "exact": 35,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed": {
+            "cases": 8,
+            "exact": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "negative": {
+            "cases": 30,
+            "exact": 28,
+            "fp": 3,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 13,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.929,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 9,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.857,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": [
+          {
+            "id": "N014",
+            "category": "negative",
+            "text": "我喜欢你。",
+            "gold": [],
+            "called": [
+              "personal_fact"
+            ],
+            "called_raw": [
+              "personal_fact"
+            ]
+          },
+          {
+            "id": "N027",
+            "category": "negative",
+            "text": "你别提以后先听我说的事了。",
+            "gold": [],
+            "called": [
+              "companionship_preference",
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "strategy_preference",
+              "communication_style",
+              "advice_style",
+              "emotional_support",
+              "interaction_boundary"
+            ]
+          }
+        ]
+      },
+      "regression": {
+        "cases": 58,
+        "type_precision": 1.0,
+        "type_recall": 1.0,
+        "type_f1": 1.0,
+        "calls": 45,
+        "case_exact_rate": 1.0,
+        "category": {
+          "regression_positive": {
+            "cases": 45,
+            "exact": 45,
+            "fp": 0,
+            "fn": 0
+          },
+          "regression_negative": {
+            "cases": 13,
+            "exact": 13,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": []
+      }
+    },
+    "final": {
+      "natural": {
+        "cases": 73,
+        "type_precision": 0.956,
+        "type_recall": 1.0,
+        "type_f1": 0.978,
+        "calls": 45,
+        "case_exact_rate": 0.986,
+        "category": {
+          "positive": {
+            "cases": 35,
+            "exact": 35,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed": {
+            "cases": 8,
+            "exact": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "negative": {
+            "cases": 30,
+            "exact": 29,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 9,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.857,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": [
+          {
+            "id": "N027",
+            "category": "negative",
+            "text": "你别提以后先听我说的事了。",
+            "gold": [],
+            "called": [
+              "companionship_preference",
+              "interaction_boundary"
+            ],
+            "called_raw": [
+              "strategy_preference",
+              "interaction_boundary"
+            ]
+          }
+        ]
+      },
+      "regression": {
+        "cases": 58,
+        "type_precision": 1.0,
+        "type_recall": 1.0,
+        "type_f1": 1.0,
+        "calls": 45,
+        "case_exact_rate": 1.0,
+        "category": {
+          "regression_positive": {
+            "cases": 45,
+            "exact": 45,
+            "fp": 0,
+            "fn": 0
+          },
+          "regression_negative": {
+            "cases": 13,
+            "exact": 13,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "per_type": {
+          "user_profile": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "personal_fact": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "companionship_preference": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "interaction_boundary": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "memory_operation_preference": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "errors": []
+      }
+    }
+  }
+}

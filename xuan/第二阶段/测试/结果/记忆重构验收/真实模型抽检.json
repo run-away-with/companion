@@ -1,0 +1,236 @@
+{
+  "typed": [
+    {
+      "kind": "personal_fact",
+      "text": "我正在准备日语能力考试。",
+      "expected": "日语",
+      "accepted": [
+        {
+          "payload": {
+            "subtype": "general",
+            "fact_value": "正在准备日语能力考试"
+          },
+          "scope_key": "global"
+        }
+      ],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"正在准备日语能力考试\"}, \"evidence\": [{\"turn_id\": \"smoke\", \"text\": \"我正在准备日语能力考试。\"}], \"retrieval_terms\": [\"日语能力考试\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "seconds": 1.65
+    },
+    {
+      "kind": "personal_fact",
+      "text": "我参加了一个长期摄影项目。",
+      "expected": "摄影",
+      "accepted": [
+        {
+          "payload": {
+            "subtype": "general",
+            "fact_value": "参加了一个长期摄影项目"
+          },
+          "scope_key": "global"
+        }
+      ],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"参加了一个长期摄影项目\"}, \"evidence\": [{\"turn_id\": \"smoke\", \"text\": \"我参加了一个长期摄影项目。\"}], \"retrieval_terms\": [\"长期\", \"摄影\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "seconds": 1.612
+    },
+    {
+      "kind": "personal_fact",
+      "text": "我今天好累。",
+      "expected": null,
+      "accepted": [],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\":[]}",
+      "seconds": 0.172
+    },
+    {
+      "kind": "user_profile",
+      "text": "我一直很喜欢弹吉他和听歌。",
+      "expected": "music",
+      "accepted": [
+        {
+          "payload": {
+            "dimension": "interests",
+            "value": "music"
+          },
+          "scope_key": "global"
+        }
+      ],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"interests\",\"value\":\"music\"},\"evidence\":[{\"turn_id\":\"smoke\",\"text\":\"我一直很喜欢弹吉他和听歌。\"}],\"retrieval_terms\":[\"吉他\",\"听歌\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+      "seconds": 1.176
+    },
+    {
+      "kind": "user_profile",
+      "text": "我说话比较直接。",
+      "expected": "direct",
+      "accepted": [
+        {
+          "payload": {
+            "dimension": "style",
+            "value": "direct"
+          },
+          "scope_key": "global"
+        }
+      ],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"style\",\"value\":\"direct\"},\"evidence\":[{\"turn_id\":\"smoke\",\"text\":\"我说话比较直接。\"}],\"retrieval_terms\":[\"direct\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+      "seconds": 1.06
+    },
+    {
+      "kind": "user_profile",
+      "text": "我的朋友很喜欢音乐。",
+      "expected": null,
+      "accepted": [],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\":[]}",
+      "seconds": 0.133
+    },
+    {
+      "kind": "strategy_preference",
+      "text": "以后先听我把话说完。",
+      "expected": "listen",
+      "accepted": [
+        {
+          "payload": {
+            "preference_value": "listen"
+          },
+          "scope_key": "global"
+        }
+      ],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"listen\"},\"evidence\":[{\"turn_id\":\"smoke\",\"text\":\"以后先听我把话说完。\"}],\"retrieval_terms\":[\"以后\",\"听完\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+      "seconds": 1.1
+    },
+    {
+      "kind": "communication_style",
+      "text": "以后聊旅行时，希望你回复详细一点。",
+      "expected": "detailed",
+      "accepted": [
+        {
+          "payload": {
+            "preference_value": "detailed"
+          },
+          "scope_key": "旅行"
+        }
+      ],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"smoke\", \"text\": \"以后聊旅行时，希望你回复详细一点。\"}], \"retrieval_terms\": [\"旅行\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "seconds": 1.441
+    },
+    {
+      "kind": "communication_style",
+      "text": "这次先简短说说。",
+      "expected": null,
+      "accepted": [],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"smoke\", \"text\": \"这次先简短说说。\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "seconds": 1.372
+    },
+    {
+      "kind": "interaction_boundary",
+      "text": "以后请别主动聊我的家庭。",
+      "expected": "topic_restriction",
+      "accepted": [
+        {
+          "payload": {
+            "boundary_type": "topic_restriction",
+            "boundary_value": "家庭",
+            "topic_key": "家庭"
+          },
+          "scope_key": "global"
+        }
+      ],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\": [{\"kind\": \"interaction_boundary\", \"payload\": {\"boundary_type\": \"topic_restriction\", \"topic_key\": \"家庭\", \"boundary_value\": \"家庭\"}, \"evidence\": [{\"turn_id\": \"smoke\", \"text\": \"以后请别主动聊我的家庭。\"}], \"retrieval_terms\": [\"家庭\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "seconds": 1.651
+    },
+    {
+      "kind": "interaction_boundary",
+      "text": "以后别打断我说话。",
+      "expected": "打断",
+      "accepted": [
+        {
+          "payload": {
+            "boundary_type": "behavior_restriction",
+            "boundary_value": "打断说话"
+          },
+          "scope_key": "global"
+        }
+      ],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\": [{\"kind\": \"interaction_boundary\", \"payload\": {\"boundary_type\": \"behavior_restriction\", \"boundary_value\": \"打断说话\"}, \"evidence\": [{\"turn_id\": \"smoke\", \"text\": \"以后别打断我说话。\"}], \"retrieval_terms\": [\"打断\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "seconds": 1.5
+    },
+    {
+      "kind": "interaction_boundary",
+      "text": "我今天不想聊工作。",
+      "expected": null,
+      "accepted": [],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\": [{\"kind\": \"interaction_boundary\", \"payload\": {\"boundary_type\": \"topic_restriction\", \"topic_key\": \"工作\", \"boundary_value\": \"工作\"}, \"evidence\": [{\"turn_id\": \"smoke\", \"text\": \"我今天不想聊工作。\"}], \"retrieval_terms\": [\"工作\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "seconds": 1.608
+    },
+    {
+      "kind": "memory_operation_preference",
+      "text": "以后不要记录我的家庭信息。",
+      "expected": "avoid_recording",
+      "accepted": [
+        {
+          "payload": {
+            "operation": "avoid_recording",
+            "target": "家庭信息"
+          },
+          "scope_key": "global"
+        }
+      ],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\": [{\"kind\": \"memory_operation_preference\", \"payload\": {\"operation\": \"avoid_recording\", \"target\": \"家庭信息\"}, \"evidence\": [{\"turn_id\": \"smoke\", \"text\": \"以后不要记录我的家庭信息。\"}], \"retrieval_terms\": [\"家庭信息\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "seconds": 1.534
+    },
+    {
+      "kind": "memory_operation_preference",
+      "text": "以后可以记录我的学习信息。",
+      "expected": "allow_recording",
+      "accepted": [
+        {
+          "payload": {
+            "operation": "allow_recording",
+            "target": "学习信息"
+          },
+          "scope_key": "global"
+        }
+      ],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\": [{\"kind\": \"memory_operation_preference\", \"payload\": {\"operation\": \"allow_recording\", \"target\": \"学习信息\"}, \"evidence\": [{\"turn_id\": \"smoke\", \"text\": \"以后可以记录我的学习信息。\"}], \"retrieval_terms\": [\"学习\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "seconds": 1.491
+    },
+    {
+      "kind": "memory_operation_preference",
+      "text": "请忘记刚才那条。",
+      "expected": null,
+      "accepted": [],
+      "valid_json": true,
+      "passed": true,
+      "raw": "{\"candidates\":[]}",
+      "seconds": 0.133
+    }
+  ],
+  "ordinary": {
+    "reply_text": "好，今天先不用硬撑着。想从哪件事说起都可以，我听着。"
+  }
+}

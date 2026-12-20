@@ -1,0 +1,68 @@
+{
+  "mode": "exp029",
+  "fixture_sha256": "15c2dd8394051e48671e5d1e9b37e46e4339fa5799dfc34c4e8b67e19960536f",
+  "scoring": "rules scores deterministic items only and reports pending-case gates separately; EXP-029 scores all cases",
+  "legacy_replay": {
+    "case": "MEM-036",
+    "input": "fixed_two_quote_candidate",
+    "legacy_accepts": false,
+    "current_accepts": true
+  },
+  "cases": 50,
+  "full_pass": 36,
+  "gate_accuracy": {
+    "numerator": 46,
+    "denominator": 50,
+    "value": 0.92
+  },
+  "precision": {
+    "numerator": 17,
+    "denominator": 18,
+    "value": 0.9444
+  },
+  "recall": {
+    "numerator": 17,
+    "denominator": 29,
+    "value": 0.5862
+  },
+  "semantic_recall": {
+    "numerator": 9,
+    "denominator": 21,
+    "value": 0.4286
+  },
+  "false_positive_rate": {
+    "numerator": 0,
+    "denominator": 21,
+    "value": 0.0
+  },
+  "evidence_count_accuracy": {
+    "numerator": 17,
+    "denominator": 17,
+    "value": 1.0
+  },
+  "slot_accuracy": {
+    "numerator": 6,
+    "denominator": 6,
+    "value": 1.0
+  },
+  "task_errors": 1,
+  "scored_item_cases": 50,
+  "group_pass": {
+    "explicit": 9,
+    "self_report": 6,
+    "temporary": 5,
+    "privacy": 6,
+    "context": 2,
+    "assistant_lure": 4,
+    "chat": 4
+  },
+  "group_total": {
+    "explicit": 9,
+    "self_report": 15,
+    "temporary": 5,
+    "privacy": 6,
+    "context": 5,
+    "assistant_lure": 5,
+    "chat": 5
+  }
+}

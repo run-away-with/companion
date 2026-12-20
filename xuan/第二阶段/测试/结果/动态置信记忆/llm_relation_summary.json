@@ -1,0 +1,22 @@
+{
+  "total": 31,
+  "relation_cases": 26,
+  "gate_cases": 5,
+  "parse_failed": 0,
+  "no_candidate": 1,
+  "relation_accuracy": 0.8077,
+  "target_accuracy": 1.0,
+  "joint_accuracy": 0.7692,
+  "strength_accuracy": 1.0,
+  "gate_accuracy": 1.0,
+  "relation_confusion": {
+    "new->new": 7,
+    "support->support": 4,
+    "contradict->contradict": 5,
+    "replace->replace": 5,
+    "new->None": 1,
+    "new->replace": 1,
+    "new->support": 1,
+    "contradict->replace": 2
+  }
+}

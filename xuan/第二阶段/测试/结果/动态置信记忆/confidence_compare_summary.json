@@ -1,0 +1,660 @@
+{
+  "dataset": "/root/xuan/第二阶段/测试/新数据集/动态置信记忆实验-2026-12-17.jsonl",
+  "scenario_count": 36,
+  "calibration_count": 18,
+  "holdout_count": 18,
+  "single_score": {
+    "selected_mode": "linear",
+    "best_calibration": {
+      "params": {
+        "decay_mode": "linear",
+        "support": 1.0,
+        "activation": 2.5,
+        "decay_per_day": 0.02,
+        "retention": 0.5,
+        "half_life": null
+      },
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_rate": 1.0,
+        "exact_count": 44,
+        "checkpoints": 44,
+        "false_activation_rate": 0.0,
+        "false_activation": 0,
+        "closed_winner_accuracy": 1.0,
+        "closed_correct": 0,
+        "closed_total": 0
+      },
+      "objective": 3.0,
+      "parameter_count": 4
+    },
+    "holdout": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_rate": 1.0,
+      "exact_count": 43,
+      "checkpoints": 43,
+      "false_activation_rate": 0.0,
+      "false_activation": 0,
+      "closed_winner_accuracy": 1.0,
+      "closed_correct": 13,
+      "closed_total": 13
+    },
+    "parameter_count": 4,
+    "linear": {
+      "best_calibration": {
+        "params": {
+          "decay_mode": "linear",
+          "support": 1.0,
+          "activation": 2.5,
+          "decay_per_day": 0.02,
+          "retention": 0.5,
+          "half_life": null
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_rate": 1.0,
+          "exact_count": 44,
+          "checkpoints": 44,
+          "false_activation_rate": 0.0,
+          "false_activation": 0,
+          "closed_winner_accuracy": 1.0,
+          "closed_correct": 0,
+          "closed_total": 0
+        },
+        "objective": 3.0,
+        "parameter_count": 4
+      },
+      "top_calibration": [
+        {
+          "params": {
+            "decay_mode": "linear",
+            "support": 1.0,
+            "activation": 2.5,
+            "decay_per_day": 0.02,
+            "retention": 0.5,
+            "half_life": null
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_rate": 1.0,
+            "exact_count": 44,
+            "checkpoints": 44,
+            "false_activation_rate": 0.0,
+            "false_activation": 0,
+            "closed_winner_accuracy": 1.0,
+            "closed_correct": 0,
+            "closed_total": 0
+          },
+          "objective": 3.0,
+          "parameter_count": 4
+        },
+        {
+          "params": {
+            "decay_mode": "linear",
+            "support": 1.0,
+            "activation": 2.5,
+            "decay_per_day": 0.03,
+            "retention": 0.5,
+            "half_life": null
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_rate": 1.0,
+            "exact_count": 44,
+            "checkpoints": 44,
+            "false_activation_rate": 0.0,
+            "false_activation": 0,
+            "closed_winner_accuracy": 1.0,
+            "closed_correct": 0,
+            "closed_total": 0
+          },
+          "objective": 3.0,
+          "parameter_count": 4
+        },
+        {
+          "params": {
+            "decay_mode": "linear",
+            "support": 1.2,
+            "activation": 2.5,
+            "decay_per_day": 0.02,
+            "retention": 0.5,
+            "half_life": null
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_rate": 1.0,
+            "exact_count": 44,
+            "checkpoints": 44,
+            "false_activation_rate": 0.0,
+            "false_activation": 0,
+            "closed_winner_accuracy": 1.0,
+            "closed_correct": 0,
+            "closed_total": 0
+          },
+          "objective": 3.0,
+          "parameter_count": 4
+        },
+        {
+          "params": {
+            "decay_mode": "linear",
+            "support": 1.2,
+            "activation": 2.5,
+            "decay_per_day": 0.03,
+            "retention": 0.5,
+            "half_life": null
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_rate": 1.0,
+            "exact_count": 44,
+            "checkpoints": 44,
+            "false_activation_rate": 0.0,
+            "false_activation": 0,
+            "closed_winner_accuracy": 1.0,
+            "closed_correct": 0,
+            "closed_total": 0
+          },
+          "objective": 3.0,
+          "parameter_count": 4
+        },
+        {
+          "params": {
+            "decay_mode": "linear",
+            "support": 1.2,
+            "activation": 2.5,
+            "decay_per_day": 0.05,
+            "retention": 0.5,
+            "half_life": null
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_rate": 1.0,
+            "exact_count": 44,
+            "checkpoints": 44,
+            "false_activation_rate": 0.0,
+            "false_activation": 0,
+            "closed_winner_accuracy": 1.0,
+            "closed_correct": 0,
+            "closed_total": 0
+          },
+          "objective": 3.0,
+          "parameter_count": 4
+        }
+      ],
+      "holdout": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_rate": 1.0,
+        "exact_count": 43,
+        "checkpoints": 43,
+        "false_activation_rate": 0.0,
+        "false_activation": 0,
+        "closed_winner_accuracy": 1.0,
+        "closed_correct": 13,
+        "closed_total": 13
+      }
+    },
+    "exponential": {
+      "best_calibration": {
+        "params": {
+          "decay_mode": "exponential",
+          "support": 1.0,
+          "activation": 2.5,
+          "decay_per_day": null,
+          "retention": 0.3,
+          "half_life": 30
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_rate": 1.0,
+          "exact_count": 44,
+          "checkpoints": 44,
+          "false_activation_rate": 0.0,
+          "false_activation": 0,
+          "closed_winner_accuracy": 1.0,
+          "closed_correct": 0,
+          "closed_total": 0
+        },
+        "objective": 3.0,
+        "parameter_count": 4
+      },
+      "top_calibration": [
+        {
+          "params": {
+            "decay_mode": "exponential",
+            "support": 1.0,
+            "activation": 2.5,
+            "decay_per_day": null,
+            "retention": 0.3,
+            "half_life": 30
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_rate": 1.0,
+            "exact_count": 44,
+            "checkpoints": 44,
+            "false_activation_rate": 0.0,
+            "false_activation": 0,
+            "closed_winner_accuracy": 1.0,
+            "closed_correct": 0,
+            "closed_total": 0
+          },
+          "objective": 3.0,
+          "parameter_count": 4
+        },
+        {
+          "params": {
+            "decay_mode": "exponential",
+            "support": 1.0,
+            "activation": 2.5,
+            "decay_per_day": null,
+            "retention": 0.5,
+            "half_life": 60
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_rate": 1.0,
+            "exact_count": 44,
+            "checkpoints": 44,
+            "false_activation_rate": 0.0,
+            "false_activation": 0,
+            "closed_winner_accuracy": 1.0,
+            "closed_correct": 0,
+            "closed_total": 0
+          },
+          "objective": 3.0,
+          "parameter_count": 4
+        },
+        {
+          "params": {
+            "decay_mode": "exponential",
+            "support": 1.2,
+            "activation": 2.5,
+            "decay_per_day": null,
+            "retention": 0.3,
+            "half_life": 30
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_rate": 1.0,
+            "exact_count": 44,
+            "checkpoints": 44,
+            "false_activation_rate": 0.0,
+            "false_activation": 0,
+            "closed_winner_accuracy": 1.0,
+            "closed_correct": 0,
+            "closed_total": 0
+          },
+          "objective": 3.0,
+          "parameter_count": 4
+        },
+        {
+          "params": {
+            "decay_mode": "exponential",
+            "support": 1.2,
+            "activation": 2.5,
+            "decay_per_day": null,
+            "retention": 0.5,
+            "half_life": 60
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_rate": 1.0,
+            "exact_count": 44,
+            "checkpoints": 44,
+            "false_activation_rate": 0.0,
+            "false_activation": 0,
+            "closed_winner_accuracy": 1.0,
+            "closed_correct": 0,
+            "closed_total": 0
+          },
+          "objective": 3.0,
+          "parameter_count": 4
+        },
+        {
+          "params": {
+            "decay_mode": "exponential",
+            "support": 1.2,
+            "activation": 2.5,
+            "decay_per_day": null,
+            "retention": 0.8,
+            "half_life": 60
+          },
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_rate": 1.0,
+            "exact_count": 44,
+            "checkpoints": 44,
+            "false_activation_rate": 0.0,
+            "false_activation": 0,
+            "closed_winner_accuracy": 1.0,
+            "closed_correct": 0,
+            "closed_total": 0
+          },
+          "objective": 3.0,
+          "parameter_count": 4
+        }
+      ],
+      "holdout": {
+        "precision": 1.0,
+        "recall": 0.9688,
+        "f1": 0.9841,
+        "exact_rate": 0.9767,
+        "exact_count": 42,
+        "checkpoints": 43,
+        "false_activation_rate": 0.0,
+        "false_activation": 0,
+        "closed_winner_accuracy": 1.0,
+        "closed_correct": 13,
+        "closed_total": 13
+      }
+    }
+  },
+  "multi_metric": {
+    "best_calibration": {
+      "params": {
+        "support": 1.0,
+        "activation": 2.5,
+        "half_life": 60,
+        "min_recency": 0.2,
+        "min_consistency": 0.4
+      },
+      "metrics": {
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1": 0.9796,
+        "exact_rate": 0.9773,
+        "exact_count": 43,
+        "checkpoints": 44,
+        "false_activation_rate": 0.0,
+        "false_activation": 0,
+        "closed_winner_accuracy": 1.0,
+        "closed_correct": 0,
+        "closed_total": 0
+      },
+      "objective": 2.9569,
+      "parameter_count": 5
+    },
+    "top_calibration": [
+      {
+        "params": {
+          "support": 1.0,
+          "activation": 2.5,
+          "half_life": 60,
+          "min_recency": 0.2,
+          "min_consistency": 0.4
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 0.96,
+          "f1": 0.9796,
+          "exact_rate": 0.9773,
+          "exact_count": 43,
+          "checkpoints": 44,
+          "false_activation_rate": 0.0,
+          "false_activation": 0,
+          "closed_winner_accuracy": 1.0,
+          "closed_correct": 0,
+          "closed_total": 0
+        },
+        "objective": 2.9569,
+        "parameter_count": 5
+      },
+      {
+        "params": {
+          "support": 1.0,
+          "activation": 2.5,
+          "half_life": 60,
+          "min_recency": 0.2,
+          "min_consistency": 0.5
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 0.96,
+          "f1": 0.9796,
+          "exact_rate": 0.9773,
+          "exact_count": 43,
+          "checkpoints": 44,
+          "false_activation_rate": 0.0,
+          "false_activation": 0,
+          "closed_winner_accuracy": 1.0,
+          "closed_correct": 0,
+          "closed_total": 0
+        },
+        "objective": 2.9569,
+        "parameter_count": 5
+      },
+      {
+        "params": {
+          "support": 1.0,
+          "activation": 2.5,
+          "half_life": 60,
+          "min_recency": 0.2,
+          "min_consistency": 0.6
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 0.96,
+          "f1": 0.9796,
+          "exact_rate": 0.9773,
+          "exact_count": 43,
+          "checkpoints": 44,
+          "false_activation_rate": 0.0,
+          "false_activation": 0,
+          "closed_winner_accuracy": 1.0,
+          "closed_correct": 0,
+          "closed_total": 0
+        },
+        "objective": 2.9569,
+        "parameter_count": 5
+      },
+      {
+        "params": {
+          "support": 1.0,
+          "activation": 2.5,
+          "half_life": 120,
+          "min_recency": 0.5,
+          "min_consistency": 0.4
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 0.96,
+          "f1": 0.9796,
+          "exact_rate": 0.9773,
+          "exact_count": 43,
+          "checkpoints": 44,
+          "false_activation_rate": 0.0,
+          "false_activation": 0,
+          "closed_winner_accuracy": 1.0,
+          "closed_correct": 0,
+          "closed_total": 0
+        },
+        "objective": 2.9569,
+        "parameter_count": 5
+      },
+      {
+        "params": {
+          "support": 1.0,
+          "activation": 2.5,
+          "half_life": 120,
+          "min_recency": 0.5,
+          "min_consistency": 0.5
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 0.96,
+          "f1": 0.9796,
+          "exact_rate": 0.9773,
+          "exact_count": 43,
+          "checkpoints": 44,
+          "false_activation_rate": 0.0,
+          "false_activation": 0,
+          "closed_winner_accuracy": 1.0,
+          "closed_correct": 0,
+          "closed_total": 0
+        },
+        "objective": 2.9569,
+        "parameter_count": 5
+      }
+    ],
+    "holdout": {
+      "precision": 1.0,
+      "recall": 0.9062,
+      "f1": 0.9508,
+      "exact_rate": 0.9302,
+      "exact_count": 40,
+      "checkpoints": 43,
+      "false_activation_rate": 0.0,
+      "false_activation": 0,
+      "closed_winner_accuracy": 1.0,
+      "closed_correct": 13,
+      "closed_total": 13
+    },
+    "parameter_count": 5
+  },
+  "ablation": {
+    "single_score_full": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_rate": 1.0,
+      "exact_count": 87,
+      "checkpoints": 87,
+      "false_activation_rate": 0.0,
+      "false_activation": 0,
+      "closed_winner_accuracy": 1.0,
+      "closed_correct": 13,
+      "closed_total": 13
+    },
+    "no_turn_dedup": {
+      "precision": 0.9194,
+      "recall": 1.0,
+      "f1": 0.958,
+      "exact_rate": 0.9425,
+      "exact_count": 82,
+      "checkpoints": 87,
+      "false_activation_rate": 0.1471,
+      "false_activation": 5,
+      "closed_winner_accuracy": 1.0,
+      "closed_correct": 13,
+      "closed_total": 13
+    },
+    "count_non_user_echo": {
+      "precision": 0.9048,
+      "recall": 1.0,
+      "f1": 0.95,
+      "exact_rate": 0.931,
+      "exact_count": 81,
+      "checkpoints": 87,
+      "false_activation_rate": 0.1765,
+      "false_activation": 6,
+      "closed_winner_accuracy": 1.0,
+      "closed_correct": 13,
+      "closed_total": 13
+    }
+  },
+  "feedback_shadow": {
+    "no_writeback": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_corrections": 0
+    },
+    "all_context_contradict": {
+      "tp": 4,
+      "fp": 6,
+      "fn": 0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714,
+      "false_corrections": 6
+    },
+    "user_raw_any_contradict": {
+      "tp": 4,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8,
+      "false_corrections": 2
+    },
+    "user_raw_durable_contradict": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_corrections": 0
+    }
+  },
+  "relation_noise_sensitivity": {
+    "oracle_relation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_rate": 1.0,
+      "exact_count": 43,
+      "checkpoints": 43,
+      "false_activation_rate": 0.0,
+      "false_activation": 0,
+      "closed_winner_accuracy": 1.0,
+      "closed_correct": 13,
+      "closed_total": 13
+    },
+    "noise_trials": [
+      {
+        "false_contradiction_rate": 0.0,
+        "mean_f1": 1.0,
+        "min_f1": 1.0
+      },
+      {
+        "false_contradiction_rate": 0.05,
+        "mean_f1": 0.9114,
+        "min_f1": 0.8276
+      },
+      {
+        "false_contradiction_rate": 0.1,
+        "mean_f1": 0.8285,
+        "min_f1": 0.717
+      },
+      {
+        "false_contradiction_rate": 0.2,
+        "mean_f1": 0.6352,
+        "min_f1": 0.4889
+      }
+    ]
+  }
+}

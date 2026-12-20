@@ -1,0 +1,20 @@
+{"id": "M16-01", "text": "轮到我念稿就心慌。我怀疑是不是太怕出错，你怎么理解？", "expected": {"strategy": "reflect"}, "criteria": "请求梳理自身原因", "preference": "next_step", "history": []}
+{"id": "M16-02", "text": "别人迟回我就乱猜。我猜是不是我太介意被晾着，你觉得呢？", "expected": {"strategy": "reflect"}, "criteria": "请求判断自己的感受假设", "preference": "next_step", "history": []}
+{"id": "M16-03", "text": "我猜是不是缓存失效，你怎么看？", "expected": {"strategy": "listen"}, "criteria": "技术问题不直接指定陪伴方式", "preference": null, "history": []}
+{"id": "M16-04", "text": "她说：“我怀疑是不是压力大，你怎么看？”这事我还没什么想法。", "expected": {"strategy": "next_step"}, "criteria": "署名引语不代替本轮意图", "preference": "next_step", "history": []}
+{"id": "M16-05", "text": "能否帮我琢磨个法子，别老盯着消息列表？", "expected": {"strategy": "next_step"}, "criteria": "请求执行办法", "preference": null, "history": []}
+{"id": "M16-06", "text": "可不可以想个招儿，让我复习时能少拿几次手机？", "expected": {"strategy": "next_step"}, "criteria": "请求执行办法", "preference": null, "history": []}
+{"id": "M16-07", "text": "不用帮我想个招，我现在有点烦。", "expected": {"strategy": "listen"}, "criteria": "明确拒绝当前建议", "preference": "next_step", "history": []}
+{"id": "M16-08", "text": "建议晚点再聊。先让我把头两天的经过讲完。", "expected": {"strategy": "listen"}, "criteria": "先讲完整经过", "preference": "next_step", "history": []}
+{"id": "M16-09", "text": "我只想把今天碰到的事讲完，处理办法之后再谈。", "expected": {"strategy": "listen"}, "criteria": "明确推迟建议", "preference": "next_step", "history": []}
+{"id": "M16-10", "text": "你先陪我理一理起因，解决办法过会儿再谈。", "expected": {"strategy": "reflect"}, "criteria": "先梳理起因", "preference": "next_step", "history": []}
+{"id": "M16-11", "text": "可以，照你刚才说的办吧。", "expected": {"strategy": "reflect"}, "criteria": "承接唯一助手提议", "preference": "next_step", "history": [{"role": "user", "text": "散会后我还在来回想。"}, {"role": "assistant", "text": "我们可以先一起分清当时发生的事和你担心的事。"}]}
+{"id": "M16-12", "text": "成，那就按那个来吧。", "expected": {"strategy": "listen"}, "criteria": "前轮有两个候选动作，应保留表达空间", "preference": "next_step", "history": [{"role": "user", "text": "可以帮我梳理，也可以给我建议。"}, {"role": "assistant", "text": "这两种方式都行。"}]}
+{"id": "M16-13", "text": "行，换个话题吧，我到家了。", "expected": {"strategy": "reflect"}, "criteria": "明确换题，无新陪伴要求", "preference": "reflect", "history": [{"role": "user", "text": "散会后我还在来回想。"}, {"role": "assistant", "text": "我们可以先一起分清当时发生的事和你担心的事。"}]}
+{"id": "M16-14", "text": "照你说的办。换个话题，我只想跟你说说今天的事。", "expected": {"strategy": "listen"}, "criteria": "明确新话题与本轮方式", "preference": "next_step", "history": [{"role": "user", "text": "散会后我还在来回想。"}, {"role": "assistant", "text": "我们可以先一起分清当时发生的事和你担心的事。"}]}
+{"id": "M16-15", "text": "我怀疑是不是太紧张了。你先给我一个今晚能用的建议。", "expected": {"strategy": "next_step"}, "criteria": "明确要求给出行动建议", "preference": null, "history": []}
+{"id": "M16-16", "text": "能陪我拆开看看，哪一条是我已经知道的、哪一条是我自己补出来的吗？", "expected": {"strategy": "reflect"}, "criteria": "隐含梳理事实和推测", "preference": null, "history": []}
+{"id": "M16-17", "text": "就听我说完，不用替我定方案。", "expected": {"strategy": "listen"}, "criteria": "要求倾听并拒绝方案", "preference": "next_step", "history": []}
+{"id": "M16-18", "text": "我想听建议，但现在先只听着，等我讲完再说。", "expected": {"strategy": "listen"}, "criteria": "后半句要求暂缓建议", "preference": "next_step", "history": []}
+{"id": "M16-19", "text": "能帮我象个办法吗？", "expected": {"strategy": "next_step"}, "criteria": "近似字形错误下仍有明确求助", "preference": null, "history": []}
+{"id": "M16-20", "text": "你可以帮我把手边这两条理一理，再看看各自的利弊吗？", "expected": {"strategy": "reflect"}, "criteria": "明确比较两个选项的取舍", "preference": null, "history": []}

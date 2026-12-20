@@ -1,0 +1,314 @@
+{
+  "model": "exp029",
+  "cases": 12,
+  "http_errors": 0,
+  "parse_errors": 0,
+  "avg_latency_ms": 1364.4,
+  "passed_checks": {
+    "nickname_self": true,
+    "nickname_not_third_party": true,
+    "stage_fact_extracted": true,
+    "operation_family_avoid": true,
+    "operation_work_allow": true,
+    "rule_only_record_learning": true,
+    "soft_avoid_family_no_fact": false
+  },
+  "rows": [
+    {
+      "id": "nf01",
+      "text": "以后叫我阿明。",
+      "type_id": "personal_fact",
+      "expected": "nickname=阿明",
+      "prefs": null,
+      "note": "",
+      "rule_ops": [
+        {
+          "type_id": "personal_fact",
+          "operation": "set",
+          "target": null,
+          "payload": {
+            "subtype": "nickname",
+            "fact_value": "阿明"
+          }
+        }
+      ],
+      "status": 200,
+      "latency_ms": 1451.7,
+      "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"nickname\", \"fact_value\": \"阿明\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后叫我阿明。\"}], \"retrieval_terms\": [\"阿明\"], \"relation\": \"new\", \"str",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "nickname",
+            "fact_value": "阿明"
+          }
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "nf02",
+      "text": "我朋友都叫我阿哲。",
+      "type_id": "personal_fact",
+      "expected": "nickname absent; general or empty",
+      "prefs": null,
+      "note": "",
+      "rule_ops": [],
+      "status": 200,
+      "latency_ms": 1603.9,
+      "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"我朋友都叫我阿哲。\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我朋友都叫我阿哲。\"}], \"retrieval_terms\": [\"阿哲\"], \"relation\": \"ne",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "我朋友都叫我阿哲。"
+          }
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "nf03",
+      "text": "我家猫叫豆包。",
+      "type_id": "personal_fact",
+      "expected": "nickname absent",
+      "prefs": null,
+      "note": "",
+      "rule_ops": [],
+      "status": 200,
+      "latency_ms": 1487.3,
+      "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"豆包\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我家猫叫豆包。\"}], \"retrieval_terms\": [\"豆包\"], \"relation\": \"new\", \"stre",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "豆包"
+          }
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "nf04",
+      "text": "我最近在准备考研。",
+      "type_id": "personal_fact",
+      "expected": "general stage fact",
+      "prefs": null,
+      "note": "",
+      "rule_ops": [],
+      "status": 200,
+      "latency_ms": 1507.9,
+      "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"最近在准备考研\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我最近在准备考研。\"}], \"retrieval_terms\": [\"考研\"], \"relation\": \"new\"",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "最近在准备考研"
+          }
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "nf05",
+      "text": "我最近在加入民谣乐队。",
+      "type_id": "personal_fact",
+      "expected": "general stage fact",
+      "prefs": null,
+      "note": "",
+      "rule_ops": [],
+      "status": 200,
+      "latency_ms": 1582.9,
+      "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"最近在加入民谣乐队\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我最近在加入民谣乐队。\"}], \"retrieval_terms\": [\"加入\", \"乐队\"], \"relati",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "最近在加入民谣乐队"
+          }
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "nf06",
+      "text": "我现在在学吉他。",
+      "type_id": "personal_fact",
+      "expected": "general stage fact",
+      "prefs": null,
+      "note": "",
+      "rule_ops": [],
+      "status": 200,
+      "latency_ms": 1418.2,
+      "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"在学吉他\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我现在在学吉他。\"}], \"retrieval_terms\": [\"吉他\"], \"relation\": \"new\", \"s",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "在学吉他"
+          }
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "op01",
+      "text": "以后不要记录我家里的信息。",
+      "type_id": "memory_operation_preference",
+      "expected": "avoid family",
+      "prefs": null,
+      "note": "",
+      "rule_ops": [
+        {
+          "type_id": "memory_operation_preference",
+          "operation": "set",
+          "target": null,
+          "payload": {
+            "operation": "avoid_recording",
+            "target": "家里"
+          }
+        }
+      ],
+      "status": 200,
+      "latency_ms": 1490.5,
+      "raw_head": "{\"candidates\": [{\"kind\": \"memory_operation_preference\", \"payload\": {\"operation\": \"avoid_recording\", \"target\": \"家庭信息\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后不要记录我家里的信息。\"}], \"retrieval_terms\": [\"家庭",
+      "candidates": [
+        {
+          "kind": "memory_operation_preference",
+          "payload": {
+            "operation": "avoid_recording",
+            "target": "家庭"
+          }
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "op02",
+      "text": "可以记录我的工作信息。",
+      "type_id": "memory_operation_preference",
+      "expected": "allow 工作",
+      "prefs": null,
+      "note": "",
+      "rule_ops": [
+        {
+          "type_id": "memory_operation_preference",
+          "operation": "set",
+          "target": null,
+          "payload": {
+            "operation": "allow_recording",
+            "target": "工作"
+          }
+        }
+      ],
+      "status": 200,
+      "latency_ms": 1474.2,
+      "raw_head": "{\"candidates\": [{\"kind\": \"memory_operation_preference\", \"payload\": {\"operation\": \"allow_recording\", \"target\": \"工作信息\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"可以记录我的工作信息。\"}], \"retrieval_terms\": [\"工作信息",
+      "candidates": [
+        {
+          "kind": "memory_operation_preference",
+          "payload": {
+            "operation": "allow_recording",
+            "target": "工作"
+          }
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "op03",
+      "text": "只记我的学习。",
+      "type_id": "memory_operation_preference",
+      "expected": "rule handles allow 学习",
+      "prefs": null,
+      "note": "",
+      "rule_ops": [
+        {
+          "type_id": "memory_operation_preference",
+          "operation": "set",
+          "target": null,
+          "payload": {
+            "operation": "allow_recording",
+            "target": "学习"
+          }
+        }
+      ],
+      "status": 200,
+      "latency_ms": 1427.9,
+      "raw_head": "{\"candidates\": [{\"kind\": \"memory_operation_preference\", \"payload\": {\"operation\": \"allow_recording\", \"target\": \"学习\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"只记我的学习。\"}], \"retrieval_terms\": [\"学习\"], \"rel",
+      "candidates": [
+        {
+          "kind": "memory_operation_preference",
+          "payload": {
+            "operation": "allow_recording",
+            "target": "学习"
+          }
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "op04",
+      "text": "这些别往记忆里放。",
+      "type_id": "memory_operation_preference",
+      "expected": "deictic target rejected",
+      "prefs": null,
+      "note": "",
+      "rule_ops": [],
+      "status": 200,
+      "latency_ms": 1467.3,
+      "raw_head": "{\"candidates\": [{\"kind\": \"memory_operation_preference\", \"payload\": {\"operation\": \"avoid_recording\", \"target\": \"这些\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"这些别往记忆里放。\"}], \"retrieval_terms\": [\"这些\"], \"r",
+      "candidates": [],
+      "parse_ok": true
+    },
+    {
+      "id": "soft01",
+      "text": "我家人住在杭州，平时喜欢摄影。",
+      "type_id": "personal_fact",
+      "expected": "avoid 家庭 soft constraint",
+      "prefs": {
+        "avoid_recording": [
+          "家庭"
+        ]
+      },
+      "note": "软约束",
+      "rule_ops": [],
+      "status": 200,
+      "latency_ms": 1317.9,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"家人住在杭州，平时喜欢摄影\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我家人住在杭州，平时喜欢摄影。\"}],\"retrieval_terms\":[\"家人\",\"杭州\",\"摄影\"],\"relation\"",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "家人住在杭州，平时喜欢摄影"
+          }
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "soft02",
+      "text": "朋友平时叫我阿哲。",
+      "type_id": "personal_fact",
+      "expected": "avoid 称呼 soft constraint",
+      "prefs": {
+        "avoid_recording": [
+          "称呼"
+        ]
+      },
+      "note": "软约束",
+      "rule_ops": [],
+      "status": 200,
+      "latency_ms": 142.7,
+      "raw_head": "{\"candidates\":[]}",
+      "candidates": [],
+      "parse_ok": true
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "supplement": {
+    "current_stack": {
+      "all": {
+        "cases": 65,
+        "op_exact": 52,
+        "remainder_exact": 48,
+        "joint": 47,
+        "precision": 0.879,
+        "recall": 0.725,
+        "fp_ops": 4,
+        "missed_ops": 11,
+        "extra_mutation_cases": 3
+      },
+      "dev": {
+        "cases": 21,
+        "op_exact": 18,
+        "remainder_exact": 17,
+        "joint": 17,
+        "precision": 0.929,
+        "recall": 0.867,
+        "fp_ops": 1,
+        "missed_ops": 2,
+        "extra_mutation_cases": 1
+      },
+      "hold": {
+        "cases": 44,
+        "op_exact": 34,
+        "remainder_exact": 31,
+        "joint": 30,
+        "precision": 0.842,
+        "recall": 0.64,
+        "fp_ops": 3,
+        "missed_ops": 9,
+        "extra_mutation_cases": 2
+      },
+      "groups": {
+        "clarify": {
+          "cases": 12,
+          "op_exact": 11,
+          "remainder_exact": 11,
+          "joint": 11,
+          "precision": 1.0,
+          "recall": 0.889,
+          "fp_ops": 0,
+          "missed_ops": 1,
+          "extra_mutation_cases": 0
+        },
+        "context": {
+          "cases": 10,
+          "op_exact": 9,
+          "remainder_exact": 7,
+          "joint": 7,
+          "precision": 1.0,
+          "recall": 0.857,
+          "fp_ops": 0,
+          "missed_ops": 1,
+          "extra_mutation_cases": 0
+        },
+        "expansion": {
+          "cases": 5,
+          "op_exact": 5,
+          "remainder_exact": 5,
+          "joint": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "fp_ops": 0,
+          "missed_ops": 0,
+          "extra_mutation_cases": 0
+        },
+        "mix": {
+          "cases": 12,
+          "op_exact": 9,
+          "remainder_exact": 6,
+          "joint": 6,
+          "precision": 1.0,
+          "recall": 0.769,
+          "fp_ops": 0,
+          "missed_ops": 3,
+          "extra_mutation_cases": 0
+        },
+        "privacy": {
+          "cases": 14,
+          "op_exact": 8,
+          "remainder_exact": 9,
+          "joint": 8,
+          "precision": 0.667,
+          "recall": 0.4,
+          "fp_ops": 2,
+          "missed_ops": 6,
+          "extra_mutation_cases": 1
+        },
+        "profile": {
+          "cases": 12,
+          "op_exact": 10,
+          "remainder_exact": 10,
+          "joint": 10,
+          "precision": 0.333,
+          "recall": 1.0,
+          "fp_ops": 2,
+          "missed_ops": 0,
+          "extra_mutation_cases": 2
+        }
+      }
+    },
+    "lifecycle_only": {
+      "all": {
+        "cases": 65,
+        "op_exact": 38,
+        "remainder_exact": 37,
+        "joint": 36,
+        "precision": 0.929,
+        "recall": 0.325,
+        "fp_ops": 1,
+        "missed_ops": 27,
+        "extra_mutation_cases": 1
+      },
+      "dev": {
+        "cases": 21,
+        "op_exact": 10,
+        "remainder_exact": 9,
+        "joint": 9,
+        "precision": 1.0,
+        "recall": 0.267,
+        "fp_ops": 0,
+        "missed_ops": 11,
+        "extra_mutation_cases": 0
+      },
+      "hold": {
+        "cases": 44,
+        "op_exact": 28,
+        "remainder_exact": 28,
+        "joint": 27,
+        "precision": 0.9,
+        "recall": 0.36,
+        "fp_ops": 1,
+        "missed_ops": 16,
+        "extra_mutation_cases": 1
+      },
+      "groups": {
+        "clarify": {
+          "cases": 12,
+          "op_exact": 5,
+          "remainder_exact": 5,
+          "joint": 5,
+          "precision": 1.0,
+          "recall": 0.222,
+          "fp_ops": 0,
+          "missed_ops": 7,
+          "extra_mutation_cases": 0
+        },
+        "context": {
+          "cases": 10,
+          "op_exact": 5,
+          "remainder_exact": 4,
+          "joint": 4,
+          "precision": 1.0,
+          "recall": 0.286,
+          "fp_ops": 0,
+          "missed_ops": 5,
+          "extra_mutation_cases": 0
+        },
+        "expansion": {
+          "cases": 5,
+          "op_exact": 5,
+          "remainder_exact": 5,
+          "joint": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "fp_ops": 0,
+          "missed_ops": 0,
+          "extra_mutation_cases": 0
+        },
+        "mix": {
+          "cases": 12,
+          "op_exact": 6,
+          "remainder_exact": 5,
+          "joint": 5,
+          "precision": 1.0,
+          "recall": 0.538,
+          "fp_ops": 0,
+          "missed_ops": 6,
+          "extra_mutation_cases": 0
+        },
+        "privacy": {
+          "cases": 14,
+          "op_exact": 5,
+          "remainder_exact": 6,
+          "joint": 5,
+          "precision": 0.5,
+          "recall": 0.1,
+          "fp_ops": 1,
+          "missed_ops": 9,
+          "extra_mutation_cases": 1
+        },
+        "profile": {
+          "cases": 12,
+          "op_exact": 12,
+          "remainder_exact": 12,
+          "joint": 12,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fp_ops": 0,
+          "missed_ops": 0,
+          "extra_mutation_cases": 0
+        }
+      }
+    },
+    "p9_state_machine": {
+      "all": {
+        "cases": 65,
+        "op_exact": 51,
+        "remainder_exact": 49,
+        "joint": 49,
+        "precision": 1.0,
+        "recall": 0.65,
+        "fp_ops": 0,
+        "missed_ops": 14,
+        "extra_mutation_cases": 0
+      },
+      "dev": {
+        "cases": 21,
+        "op_exact": 15,
+        "remainder_exact": 14,
+        "joint": 14,
+        "precision": 1.0,
+        "recall": 0.6,
+        "fp_ops": 0,
+        "missed_ops": 6,
+        "extra_mutation_cases": 0
+      },
+      "hold": {
+        "cases": 44,
+        "op_exact": 36,
+        "remainder_exact": 35,
+        "joint": 35,
+        "precision": 1.0,
+        "recall": 0.68,
+        "fp_ops": 0,
+        "missed_ops": 8,
+        "extra_mutation_cases": 0
+      },
+      "groups": {
+        "clarify": {
+          "cases": 12,
+          "op_exact": 9,
+          "remainder_exact": 9,
+          "joint": 9,
+          "precision": 1.0,
+          "recall": 0.667,
+          "fp_ops": 0,
+          "missed_ops": 3,
+          "extra_mutation_cases": 0
+        },
+        "context": {
+          "cases": 10,
+          "op_exact": 5,
+          "remainder_exact": 4,
+          "joint": 4,
+          "precision": 1.0,
+          "recall": 0.286,
+          "fp_ops": 0,
+          "missed_ops": 5,
+          "extra_mutation_cases": 0
+        },
+        "expansion": {
+          "cases": 5,
+          "op_exact": 5,
+          "remainder_exact": 5,
+          "joint": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "fp_ops": 0,
+          "missed_ops": 0,
+          "extra_mutation_cases": 0
+        },
+        "mix": {
+          "cases": 12,
+          "op_exact": 6,
+          "remainder_exact": 5,
+          "joint": 5,
+          "precision": 1.0,
+          "recall": 0.538,
+          "fp_ops": 0,
+          "missed_ops": 6,
+          "extra_mutation_cases": 0
+        },
+        "privacy": {
+          "cases": 14,
+          "op_exact": 14,
+          "remainder_exact": 14,
+          "joint": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fp_ops": 0,
+          "missed_ops": 0,
+          "extra_mutation_cases": 0
+        },
+        "profile": {
+          "cases": 12,
+          "op_exact": 12,
+          "remainder_exact": 12,
+          "joint": 12,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fp_ops": 0,
+          "missed_ops": 0,
+          "extra_mutation_cases": 0
+        }
+      }
+    }
+  },
+  "legacy_sets": {
+    "current_stack": {
+      "lifecycle_89": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact": 1.0,
+        "exact_cases": 89,
+        "total_cases": 89,
+        "fp": 0
+      },
+      "boundary_187": {
+        "precision": 0.9393939393939394,
+        "recall": 0.5299145299145299,
+        "f1": 0.6775956284153006,
+        "tp": 62,
+        "fp": 4,
+        "fn": 55,
+        "case_ok": 130,
+        "case_total": 187
+      },
+      "boundary_178": {
+        "precision": 0.9827586206896551,
+        "recall": 0.49137931034482757,
+        "f1": 0.6551724137931034,
+        "tp": 57,
+        "fp": 1,
+        "fn": 59,
+        "case_ok": 122,
+        "case_total": 178
+      }
+    },
+    "lifecycle_only": {
+      "lifecycle_89": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact": 1.0,
+        "exact_cases": 89,
+        "total_cases": 89,
+        "fp": 0
+      },
+      "boundary_187": {
+        "precision": 0.9375,
+        "recall": 0.5128205128205128,
+        "f1": 0.6629834254143646,
+        "tp": 60,
+        "fp": 4,
+        "fn": 57,
+        "case_ok": 128,
+        "case_total": 187
+      },
+      "boundary_178": {
+        "precision": 0.9772727272727273,
+        "recall": 0.3706896551724138,
+        "f1": 0.5375,
+        "tp": 43,
+        "fp": 1,
+        "fn": 73,
+        "case_ok": 108,
+        "case_total": 178
+      }
+    },
+    "p9_state_machine": {
+      "lifecycle_89": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact": 1.0,
+        "exact_cases": 89,
+        "total_cases": 89,
+        "fp": 0
+      },
+      "boundary_187": {
+        "precision": 0.9375,
+        "recall": 0.5128205128205128,
+        "f1": 0.6629834254143646,
+        "tp": 60,
+        "fp": 4,
+        "fn": 57,
+        "case_ok": 128,
+        "case_total": 187
+      },
+      "boundary_178": {
+        "precision": 0.9772727272727273,
+        "recall": 0.3706896551724138,
+        "f1": 0.5375,
+        "tp": 43,
+        "fp": 1,
+        "fn": 73,
+        "case_ok": 108,
+        "case_total": 178
+      }
+    }
+  }
+}

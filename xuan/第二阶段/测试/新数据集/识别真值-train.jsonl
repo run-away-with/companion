@@ -1,0 +1,320 @@
+{"case_id": "rec-train-train_conv_000045-t5", "emotion_label": "anger", "user_profile": {"interests": ["games"], "personality_traits": [], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_000070-t17", "emotion_label": "joy", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_000103-t7", "emotion_label": "anger", "user_profile": {"interests": ["career_development"], "personality_traits": ["assertive"], "style": ["brief"]}}
+{"case_id": "rec-train-train_conv_000116-t7", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": ["assertive", "sensitive"], "style": ["formal", "rational"]}}
+{"case_id": "rec-train-train_conv_000125-t5", "emotion_label": "pride", "user_profile": {"interests": ["sports_fitness"], "personality_traits": ["emotionally_stable", "sensitive"], "style": ["colloquial", "humorous"]}}
+{"case_id": "rec-train-train_conv_000132-t19", "emotion_label": "fear", "user_profile": {"interests": [], "personality_traits": ["conservative", "sensitive"], "style": ["indirect", "emoji_user"]}}
+{"case_id": "rec-train-train_conv_000132-t5", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": ["indirect"]}}
+{"case_id": "rec-train-train_conv_000136-t5", "emotion_label": "pride", "user_profile": {"interests": ["art_design"], "personality_traits": [], "style": ["colloquial", "rational"]}}
+{"case_id": "rec-train-train_conv_000148-t7", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": ["assertive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_000162-t7", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_000204-t11", "emotion_label": "joy", "user_profile": {"interests": [], "personality_traits": ["emotionally_stable", "casual"], "style": ["colloquial"]}}
+{"case_id": "rec-train-train_conv_000205-t7", "emotion_label": "fear", "user_profile": {"interests": ["career_development"], "personality_traits": ["high_conscientiousness", "sensitive", "introverted"], "style": ["rational", "high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_000240-t9", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_000280-t15", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": [], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_000297-t13", "emotion_label": "loneliness", "user_profile": {"interests": ["social"], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_000300-t9", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_000323-t7", "emotion_label": "anger", "user_profile": {"interests": [], "personality_traits": ["assertive"], "style": ["detailed", "direct"]}}
+{"case_id": "rec-train-train_conv_000327-t3", "emotion_label": "neutral", "user_profile": {"interests": ["art_design"], "personality_traits": [], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_000331-t11", "emotion_label": "joy", "user_profile": {"interests": ["games"], "personality_traits": ["emotionally_stable"], "style": ["high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_000345-t15", "emotion_label": "joy", "user_profile": {"interests": ["art_design"], "personality_traits": ["high_conscientiousness", "sensitive"], "style": ["high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_000374-t7", "emotion_label": "disgust", "user_profile": {"interests": ["social"], "personality_traits": ["assertive", "sensitive"], "style": ["high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_000378-t13", "emotion_label": "relaxed", "user_profile": {"interests": ["career_development"], "personality_traits": ["emotionally_stable", "sensitive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_000394-t9", "emotion_label": "neutral", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["rational", "brief"]}}
+{"case_id": "rec-train-train_conv_000428-t9", "emotion_label": "anger", "user_profile": {"interests": ["study_exam"], "personality_traits": ["sensitive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_000569-t15", "emotion_label": "relaxed", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["detailed"]}}
+{"case_id": "rec-train-train_conv_000584-t1", "emotion_label": "anger", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_000596-t5", "emotion_label": "neutral", "user_profile": {"interests": ["social"], "personality_traits": ["assertive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_000641-t3", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["detailed"]}}
+{"case_id": "rec-train-train_conv_000694-t9", "emotion_label": "disgust", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_000810-t5", "emotion_label": "anger", "user_profile": {"interests": ["career_development"], "personality_traits": ["emotionally_stable", "sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_000851-t9", "emotion_label": "joy", "user_profile": {"interests": [], "personality_traits": ["emotionally_stable"], "style": ["colloquial"]}}
+{"case_id": "rec-train-train_conv_000876-t13", "emotion_label": "surprise", "user_profile": {"interests": ["career_development"], "personality_traits": ["sensitive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_000895-t5", "emotion_label": "anger", "user_profile": {"interests": [], "personality_traits": [], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_000918-t11", "emotion_label": "relaxed", "user_profile": {"interests": ["social"], "personality_traits": ["sensitive"], "style": ["high_emotional_expression", "emoji_user"]}}
+{"case_id": "rec-train-train_conv_000929-t15", "emotion_label": "pride", "user_profile": {"interests": [], "personality_traits": ["assertive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_000952-t3", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_001001-t17", "emotion_label": "joy", "user_profile": {"interests": ["study_exam"], "personality_traits": ["emotionally_stable", "sensitive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_001039-t5", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": [], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_001047-t7", "emotion_label": "relaxed", "user_profile": {"interests": ["pets"], "personality_traits": ["sensitive"], "style": ["colloquial"]}}
+{"case_id": "rec-train-train_conv_001082-t33", "emotion_label": "neutral", "user_profile": {"interests": ["career_development"], "personality_traits": ["sensitive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_001091-t9", "emotion_label": "fear", "user_profile": {"interests": ["pets"], "personality_traits": ["sensitive"], "style": ["high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_001170-t9", "emotion_label": "disgust", "user_profile": {"interests": ["career_development"], "personality_traits": ["high_conscientiousness", "sensitive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_001175-t7", "emotion_label": "care", "user_profile": {"interests": ["social"], "personality_traits": ["sensitive", "agreeable"], "style": ["rational", "direct"]}}
+{"case_id": "rec-train-train_conv_001176-t5", "emotion_label": "surprise", "user_profile": {"interests": ["career_development"], "personality_traits": ["sensitive", "high_conscientiousness"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_001202-t5", "emotion_label": "fear", "user_profile": {"interests": [], "personality_traits": ["extroverted"], "style": ["colloquial"]}}
+{"case_id": "rec-train-train_conv_001243-t5", "emotion_label": "fear", "user_profile": {"interests": ["sports_fitness"], "personality_traits": ["high_conscientiousness"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_001310-t13", "emotion_label": "neutral", "user_profile": {"interests": ["reading_writing"], "personality_traits": ["introverted"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_001312-t9", "emotion_label": "care", "user_profile": {"interests": ["pets"], "personality_traits": ["agreeable"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_001322-t5", "emotion_label": "gratitude", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["detailed", "high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_001337-t5", "emotion_label": "disgust", "user_profile": {"interests": ["games"], "personality_traits": ["sensitive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_001359-t11", "emotion_label": "gratitude", "user_profile": {"interests": ["career_development"], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_001424-t27", "emotion_label": "anger", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_001444-t5", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": ["sensitive", "high_conscientiousness"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_001642-t3", "emotion_label": "fear", "user_profile": {"interests": ["social"], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_001656-t9", "emotion_label": "helplessness", "user_profile": {"interests": ["career_development"], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_001668-t5", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_001710-t11", "emotion_label": "care", "user_profile": {"interests": ["reading_writing", "music"], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_001712-t13", "emotion_label": "gratitude", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["colloquial"]}}
+{"case_id": "rec-train-train_conv_001714-t1", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": [], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_001721-t1", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_001739-t3", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_001749-t13", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": ["introverted", "sensitive"], "style": ["brief"]}}
+{"case_id": "rec-train-train_conv_001788-t15", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_001790-t15", "emotion_label": "neutral", "user_profile": {"interests": [], "personality_traits": ["conservative"], "style": []}}
+{"case_id": "rec-train-train_conv_001791-t17", "emotion_label": "neutral", "user_profile": {"interests": [], "personality_traits": ["sensitive", "agreeable"], "style": []}}
+{"case_id": "rec-train-train_conv_001800-t5", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": ["conservative"], "style": ["rational", "detailed"]}}
+{"case_id": "rec-train-train_conv_001844-t7", "emotion_label": "neutral", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_001859-t15", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_001908-t9", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": ["conservative"], "style": []}}
+{"case_id": "rec-train-train_conv_001926-t23", "emotion_label": "care", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["detailed"]}}
+{"case_id": "rec-train-train_conv_001947-t7", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_001965-t5", "emotion_label": "fear", "user_profile": {"interests": [], "personality_traits": [], "style": ["detailed"]}}
+{"case_id": "rec-train-train_conv_001971-t11", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": [], "style": ["rational", "detailed"]}}
+{"case_id": "rec-train-train_conv_002011-t23", "emotion_label": "disgust", "user_profile": {"interests": [], "personality_traits": [], "style": ["direct", "rational"]}}
+{"case_id": "rec-train-train_conv_002034-t47", "emotion_label": "care", "user_profile": {"interests": ["study_exam"], "personality_traits": ["sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_002102-t7", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": [], "style": ["brief"]}}
+{"case_id": "rec-train-train_conv_002104-t3", "emotion_label": "neutral", "user_profile": {"interests": [], "personality_traits": [], "style": ["brief"]}}
+{"case_id": "rec-train-train_conv_002124-t5", "emotion_label": "helplessness", "user_profile": {"interests": ["social"], "personality_traits": ["sensitive"], "style": ["high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_002144-t9", "emotion_label": "surprise", "user_profile": {"interests": ["games"], "personality_traits": ["introverted"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_002154-t5", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_002366-t3", "emotion_label": "neutral", "user_profile": {"interests": ["social"], "personality_traits": ["sensitive", "conservative"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_002367-t5", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["colloquial", "direct"]}}
+{"case_id": "rec-train-train_conv_002463-t9", "emotion_label": "surprise", "user_profile": {"interests": ["sports_fitness"], "personality_traits": ["high_conscientiousness"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_002469-t15", "emotion_label": "gratitude", "user_profile": {"interests": ["travel_outdoor"], "personality_traits": ["assertive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_002480-t21", "emotion_label": "shame", "user_profile": {"interests": ["art_design"], "personality_traits": ["high_conscientiousness", "sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_002515-t11", "emotion_label": "neutral", "user_profile": {"interests": ["study_exam"], "personality_traits": ["sensitive"], "style": ["colloquial", "direct"]}}
+{"case_id": "rec-train-train_conv_002539-t9", "emotion_label": "disgust", "user_profile": {"interests": [], "personality_traits": ["conservative", "agreeable"], "style": ["indirect"]}}
+{"case_id": "rec-train-train_conv_002557-t5", "emotion_label": "care", "user_profile": {"interests": ["social"], "personality_traits": ["agreeable"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_002585-t9", "emotion_label": "helplessness", "user_profile": {"interests": ["study_exam"], "personality_traits": ["high_conscientiousness", "sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_002596-t11", "emotion_label": "care", "user_profile": {"interests": [], "personality_traits": ["agreeable"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_002626-t5", "emotion_label": "disgust", "user_profile": {"interests": ["career_development"], "personality_traits": [], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_002630-t21", "emotion_label": "disgust", "user_profile": {"interests": ["career_development"], "personality_traits": ["sensitive", "assertive"], "style": ["high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_002647-t7", "emotion_label": "joy", "user_profile": {"interests": [], "personality_traits": ["open"], "style": ["high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_002854-t11", "emotion_label": "shame", "user_profile": {"interests": ["career_development"], "personality_traits": ["high_conscientiousness", "sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_002873-t5", "emotion_label": "fear", "user_profile": {"interests": [], "personality_traits": ["sensitive", "high_conscientiousness"], "style": ["brief", "rational"]}}
+{"case_id": "rec-train-train_conv_002903-t17", "emotion_label": "helplessness", "user_profile": {"interests": ["pets"], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_002964-t11", "emotion_label": "fear", "user_profile": {"interests": [], "personality_traits": ["sensitive", "introverted"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_002973-t13", "emotion_label": "shame", "user_profile": {"interests": ["career_development"], "personality_traits": ["high_conscientiousness", "sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_002995-t11", "emotion_label": "disgust", "user_profile": {"interests": ["career_development"], "personality_traits": ["assertive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_003030-t31", "emotion_label": "neutral", "user_profile": {"interests": ["music"], "personality_traits": ["emotionally_stable", "sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_003040-t25", "emotion_label": "gratitude", "user_profile": {"interests": ["pets"], "personality_traits": ["emotionally_stable"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_003053-t7", "emotion_label": "surprise", "user_profile": {"interests": ["games"], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_003064-t3", "emotion_label": "neutral", "user_profile": {"interests": ["art_design"], "personality_traits": [], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_003172-t5", "emotion_label": "disgust", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_003182-t7", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": ["high_conscientiousness"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_003262-t3", "emotion_label": "pride", "user_profile": {"interests": ["study_exam"], "personality_traits": ["emotionally_stable"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_003276-t37", "emotion_label": "joy", "user_profile": {"interests": ["career_development"], "personality_traits": ["conservative", "sensitive"], "style": ["brief"]}}
+{"case_id": "rec-train-train_conv_003322-t31", "emotion_label": "gratitude", "user_profile": {"interests": [], "personality_traits": ["high_conscientiousness"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_003401-t11", "emotion_label": "neutral", "user_profile": {"interests": ["career_development"], "personality_traits": ["emotionally_stable"], "style": ["colloquial"]}}
+{"case_id": "rec-train-train_conv_003409-t11", "emotion_label": "fear", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_003430-t5", "emotion_label": "neutral", "user_profile": {"interests": ["sports_fitness"], "personality_traits": ["sensitive"], "style": ["direct", "brief"]}}
+{"case_id": "rec-train-train_conv_003480-t3", "emotion_label": "disgust", "user_profile": {"interests": ["social"], "personality_traits": [], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_003540-t9", "emotion_label": "surprise", "user_profile": {"interests": ["music"], "personality_traits": ["sensitive", "high_conscientiousness"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_003596-t11", "emotion_label": "shame", "user_profile": {"interests": ["career_development"], "personality_traits": ["sensitive", "high_conscientiousness"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_003598-t11", "emotion_label": "joy", "user_profile": {"interests": [], "personality_traits": ["high_conscientiousness", "sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_003627-t11", "emotion_label": "anger", "user_profile": {"interests": [], "personality_traits": ["high_conscientiousness"], "style": ["direct", "high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_003667-t15", "emotion_label": "disgust", "user_profile": {"interests": [], "personality_traits": ["assertive"], "style": []}}
+{"case_id": "rec-train-train_conv_003711-t15", "emotion_label": "sadness", "user_profile": {"interests": ["pets"], "personality_traits": ["introverted", "sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_003719-t19", "emotion_label": "neutral", "user_profile": {"interests": ["career_development"], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_003720-t7", "emotion_label": "joy", "user_profile": {"interests": [], "personality_traits": ["emotionally_stable"], "style": []}}
+{"case_id": "rec-train-train_conv_003781-t7", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_003787-t17", "emotion_label": "care", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_003856-t27", "emotion_label": "joy", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_003938-t1", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004090-t1", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004113-t5", "emotion_label": "anger", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004174-t7", "emotion_label": "care", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004272-t35", "emotion_label": "gratitude", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004298-t9", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004303-t9", "emotion_label": "relaxed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004325-t7", "emotion_label": "care", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004373-t3", "emotion_label": "anger", "user_profile": {"interests": [], "personality_traits": [], "style": ["high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_004405-t25", "emotion_label": "relaxed", "user_profile": {"interests": [], "personality_traits": [], "style": ["high_emotional_expression", "colloquial"]}}
+{"case_id": "rec-train-train_conv_004433-t3", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004461-t9", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004495-t41", "emotion_label": "relaxed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004504-t7", "emotion_label": "shame", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004565-t15", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004573-t39", "emotion_label": "relaxed", "user_profile": {"interests": [], "personality_traits": ["high_conscientiousness", "assertive"], "style": []}}
+{"case_id": "rec-train-train_conv_004591-t5", "emotion_label": "anger", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004594-t23", "emotion_label": "pride", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004601-t5", "emotion_label": "shame", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["detailed"]}}
+{"case_id": "rec-train-train_conv_004622-t3", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004623-t7", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004642-t13", "emotion_label": "gratitude", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004658-t15", "emotion_label": "relaxed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004704-t5", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004713-t5", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004714-t5", "emotion_label": "anger", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004725-t5", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004735-t17", "emotion_label": "joy", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004766-t13", "emotion_label": "relaxed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004787-t5", "emotion_label": "care", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004810-t7", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004812-t11", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004822-t7", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004852-t19", "emotion_label": "gratitude", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004878-t3", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004879-t9", "emotion_label": "joy", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004883-t23", "emotion_label": "pride", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004937-t23", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004977-t5", "emotion_label": "shame", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004981-t17", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_004985-t21", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_004993-t9", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005004-t9", "emotion_label": "shame", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005024-t5", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005046-t5", "emotion_label": "anger", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005053-t19", "emotion_label": "gratitude", "user_profile": {"interests": [], "personality_traits": [], "style": ["rational", "direct"]}}
+{"case_id": "rec-train-train_conv_005079-t9", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005082-t9", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005092-t5", "emotion_label": "shame", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005103-t19", "emotion_label": "gratitude", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005109-t9", "emotion_label": "sadness", "user_profile": {"interests": ["sports_fitness"], "personality_traits": [], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_005124-t23", "emotion_label": "gratitude", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005157-t9", "emotion_label": "joy", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005163-t21", "emotion_label": "shame", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005165-t5", "emotion_label": "shame", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005199-t19", "emotion_label": "fear", "user_profile": {"interests": [], "personality_traits": [], "style": ["high_emotional_expression", "rational"]}}
+{"case_id": "rec-train-train_conv_005223-t11", "emotion_label": "joy", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005237-t7", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": ["sensitive", "conservative"], "style": ["rational", "indirect"]}}
+{"case_id": "rec-train-train_conv_005289-t11", "emotion_label": "fear", "user_profile": {"interests": [], "personality_traits": [], "style": ["high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_005307-t21", "emotion_label": "shame", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005328-t21", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005332-t9", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005397-t29", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005405-t25", "emotion_label": "gratitude", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005416-t19", "emotion_label": "relaxed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005453-t11", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005457-t21", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005462-t13", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005469-t5", "emotion_label": "disgust", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005478-t29", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005499-t25", "emotion_label": "pride", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005502-t3", "emotion_label": "anger", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005527-t9", "emotion_label": "shame", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005537-t15", "emotion_label": "pride", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005561-t7", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005570-t21", "emotion_label": "shame", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005591-t3", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005596-t19", "emotion_label": "pride", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005654-t29", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005658-t5", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005676-t25", "emotion_label": "joy", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005678-t23", "emotion_label": "pride", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005699-t3", "emotion_label": "shame", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005771-t7", "emotion_label": "anger", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005772-t15", "emotion_label": "fear", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005783-t7", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005808-t13", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005839-t13", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005846-t5", "emotion_label": "disgust", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005847-t27", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005848-t19", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005853-t5", "emotion_label": "fear", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005887-t1", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005891-t5", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005895-t9", "emotion_label": "shame", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005925-t29", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005945-t31", "emotion_label": "pride", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005947-t47", "emotion_label": "relaxed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_005984-t1", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": ["conservative", "sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_006026-t13", "emotion_label": "relaxed", "user_profile": {"interests": ["pets"], "personality_traits": ["conservative"], "style": []}}
+{"case_id": "rec-train-train_conv_006055-t3", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_006080-t11", "emotion_label": "care", "user_profile": {"interests": ["pets"], "personality_traits": ["agreeable", "high_conscientiousness"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_006106-t3", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_006112-t5", "emotion_label": "care", "user_profile": {"interests": [], "personality_traits": ["agreeable"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_006194-t15", "emotion_label": "pride", "user_profile": {"interests": [], "personality_traits": ["conservative"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_006230-t5", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_006247-t23", "emotion_label": "relaxed", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_006368-t7", "emotion_label": "anxiety", "user_profile": {"interests": ["sports_fitness"], "personality_traits": ["conservative", "sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_006374-t5", "emotion_label": "relaxed", "user_profile": {"interests": [], "personality_traits": ["conservative", "sensitive"], "style": ["rational", "formal"]}}
+{"case_id": "rec-train-train_conv_006415-t3", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": [], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_006431-t19", "emotion_label": "relaxed", "user_profile": {"interests": [], "personality_traits": [], "style": ["detailed"]}}
+{"case_id": "rec-train-train_conv_006437-t5", "emotion_label": "helplessness", "user_profile": {"interests": ["games"], "personality_traits": ["conservative"], "style": []}}
+{"case_id": "rec-train-train_conv_006446-t7", "emotion_label": "fear", "user_profile": {"interests": ["pets"], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_006456-t3", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": ["high_conscientiousness"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_006473-t3", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_006535-t7", "emotion_label": "shame", "user_profile": {"interests": ["art_design"], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_006537-t5", "emotion_label": "care", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_006572-t3", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_006574-t33", "emotion_label": "mixed", "user_profile": {"interests": ["sports_fitness"], "personality_traits": ["sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_006577-t13", "emotion_label": "gratitude", "user_profile": {"interests": [], "personality_traits": [], "style": ["indirect"]}}
+{"case_id": "rec-train-train_conv_006582-t7", "emotion_label": "mixed", "user_profile": {"interests": ["sports_fitness", "pets"], "personality_traits": ["conservative"], "style": []}}
+{"case_id": "rec-train-train_conv_006609-t7", "emotion_label": "gratitude", "user_profile": {"interests": ["art_design"], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_006655-t15", "emotion_label": "relaxed", "user_profile": {"interests": ["career_development"], "personality_traits": ["sensitive", "high_conscientiousness"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_006668-t7", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": ["agreeable"], "style": ["rational", "detailed"]}}
+{"case_id": "rec-train-train_conv_006742-t3", "emotion_label": "fear", "user_profile": {"interests": [], "personality_traits": [], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_006766-t13", "emotion_label": "pride", "user_profile": {"interests": ["music"], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_006769-t5", "emotion_label": "fear", "user_profile": {"interests": ["sports_fitness"], "personality_traits": ["sensitive", "conservative"], "style": ["detailed"]}}
+{"case_id": "rec-train-train_conv_006789-t11", "emotion_label": "neutral", "user_profile": {"interests": ["career_development"], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_006799-t7", "emotion_label": "joy", "user_profile": {"interests": [], "personality_traits": ["introverted"], "style": []}}
+{"case_id": "rec-train-train_conv_006812-t5", "emotion_label": "neutral", "user_profile": {"interests": [], "personality_traits": [], "style": ["brief"]}}
+{"case_id": "rec-train-train_conv_006837-t1", "emotion_label": "pride", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["colloquial"]}}
+{"case_id": "rec-train-train_conv_006875-t1", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": [], "style": ["brief"]}}
+{"case_id": "rec-train-train_conv_006885-t3", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_006928-t5", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": [], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_006986-t3", "emotion_label": "shame", "user_profile": {"interests": ["sports_fitness"], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_007026-t11", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_007084-t1", "emotion_label": "anger", "user_profile": {"interests": ["games"], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_007116-t15", "emotion_label": "relaxed", "user_profile": {"interests": [], "personality_traits": ["assertive"], "style": ["rational", "brief"]}}
+{"case_id": "rec-train-train_conv_007133-t9", "emotion_label": "joy", "user_profile": {"interests": ["study_exam"], "personality_traits": [], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_007145-t11", "emotion_label": "gratitude", "user_profile": {"interests": ["sports_fitness"], "personality_traits": ["sensitive"], "style": ["colloquial"]}}
+{"case_id": "rec-train-train_conv_007152-t9", "emotion_label": "neutral", "user_profile": {"interests": [], "personality_traits": ["conservative"], "style": ["brief"]}}
+{"case_id": "rec-train-train_conv_007156-t7", "emotion_label": "disgust", "user_profile": {"interests": [], "personality_traits": [], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_007159-t5", "emotion_label": "helplessness", "user_profile": {"interests": [], "personality_traits": [], "style": ["brief"]}}
+{"case_id": "rec-train-train_conv_007189-t1", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_007208-t15", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_007209-t23", "emotion_label": "joy", "user_profile": {"interests": ["pets"], "personality_traits": ["high_conscientiousness"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_007255-t9", "emotion_label": "care", "user_profile": {"interests": [], "personality_traits": ["high_conscientiousness"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_007280-t9", "emotion_label": "anger", "user_profile": {"interests": ["games"], "personality_traits": [], "style": ["direct", "brief"]}}
+{"case_id": "rec-train-train_conv_007345-t21", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": ["sensitive", "assertive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_007375-t11", "emotion_label": "pride", "user_profile": {"interests": [], "personality_traits": ["high_conscientiousness"], "style": ["formal", "rational"]}}
+{"case_id": "rec-train-train_conv_007399-t3", "emotion_label": "fear", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_007415-t15", "emotion_label": "gratitude", "user_profile": {"interests": ["study_exam"], "personality_traits": ["high_conscientiousness"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_007429-t7", "emotion_label": "care", "user_profile": {"interests": [], "personality_traits": ["agreeable", "assertive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_007447-t5", "emotion_label": "anger", "user_profile": {"interests": [], "personality_traits": ["conservative", "sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_007479-t23", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": ["introverted"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_007503-t5", "emotion_label": "sadness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_007563-t11", "emotion_label": "mixed", "user_profile": {"interests": ["art_design"], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_007569-t11", "emotion_label": "disgust", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_007570-t15", "emotion_label": "anger", "user_profile": {"interests": ["games"], "personality_traits": ["agreeable"], "style": ["brief", "direct"]}}
+{"case_id": "rec-train-train_conv_007608-t17", "emotion_label": "sadness", "user_profile": {"interests": ["career_development"], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_007664-t7", "emotion_label": "neutral", "user_profile": {"interests": [], "personality_traits": [], "style": ["brief"]}}
+{"case_id": "rec-train-train_conv_007678-t19", "emotion_label": "gratitude", "user_profile": {"interests": [], "personality_traits": [], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_007703-t37", "emotion_label": "relaxed", "user_profile": {"interests": ["travel_outdoor"], "personality_traits": ["high_conscientiousness"], "style": ["rational", "colloquial"]}}
+{"case_id": "rec-train-train_conv_007730-t17", "emotion_label": "care", "user_profile": {"interests": ["games"], "personality_traits": ["sensitive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_007749-t5", "emotion_label": "anxiety", "user_profile": {"interests": ["art_design"], "personality_traits": [], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_007767-t7", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_007780-t11", "emotion_label": "mixed", "user_profile": {"interests": ["career_development"], "personality_traits": ["sensitive"], "style": ["detailed"]}}
+{"case_id": "rec-train-train_conv_007784-t23", "emotion_label": "pride", "user_profile": {"interests": [], "personality_traits": ["high_conscientiousness"], "style": ["detailed"]}}
+{"case_id": "rec-train-train_conv_007787-t11", "emotion_label": "pride", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_007796-t9", "emotion_label": "gratitude", "user_profile": {"interests": ["study_exam"], "personality_traits": [], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_007804-t19", "emotion_label": "pride", "user_profile": {"interests": ["career_development"], "personality_traits": ["high_conscientiousness"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_007805-t3", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_007819-t5", "emotion_label": "shame", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_007844-t15", "emotion_label": "care", "user_profile": {"interests": [], "personality_traits": ["agreeable"], "style": ["detailed"]}}
+{"case_id": "rec-train-train_conv_007855-t5", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_007861-t7", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": ["agreeable"], "style": ["rational"]}}
+{"case_id": "rec-train-train_conv_007876-t15", "emotion_label": "mixed", "user_profile": {"interests": ["games"], "personality_traits": ["sensitive"], "style": ["detailed"]}}
+{"case_id": "rec-train-train_conv_007884-t11", "emotion_label": "relaxed", "user_profile": {"interests": ["sports_fitness"], "personality_traits": [], "style": ["indirect"]}}
+{"case_id": "rec-train-train_conv_007896-t7", "emotion_label": "surprise", "user_profile": {"interests": [], "personality_traits": ["conservative"], "style": ["rational", "formal"]}}
+{"case_id": "rec-train-train_conv_007898-t17", "emotion_label": "pride", "user_profile": {"interests": ["art_design"], "personality_traits": [], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_007918-t25", "emotion_label": "gratitude", "user_profile": {"interests": [], "personality_traits": ["high_conscientiousness"], "style": []}}
+{"case_id": "rec-train-train_conv_007927-t13", "emotion_label": "fear", "user_profile": {"interests": ["study_exam"], "personality_traits": ["sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_007972-t15", "emotion_label": "fear", "user_profile": {"interests": [], "personality_traits": ["conservative"], "style": []}}
+{"case_id": "rec-train-train_conv_008014-t9", "emotion_label": "disgust", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_008015-t7", "emotion_label": "disgust", "user_profile": {"interests": [], "personality_traits": [], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_008057-t9", "emotion_label": "pride", "user_profile": {"interests": ["sports_fitness"], "personality_traits": [], "style": ["brief"]}}
+{"case_id": "rec-train-train_conv_008112-t13", "emotion_label": "helplessness", "user_profile": {"interests": ["sports_fitness"], "personality_traits": ["sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_008122-t15", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["indirect"]}}
+{"case_id": "rec-train-train_conv_008128-t23", "emotion_label": "care", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_008134-t35", "emotion_label": "disgust", "user_profile": {"interests": [], "personality_traits": ["sensitive"], "style": ["direct"]}}
+{"case_id": "rec-train-train_conv_008179-t39", "emotion_label": "care", "user_profile": {"interests": ["career_development"], "personality_traits": ["agreeable", "high_conscientiousness"], "style": ["brief"]}}
+{"case_id": "rec-train-train_conv_008192-t27", "emotion_label": "shame", "user_profile": {"interests": ["pets"], "personality_traits": ["sensitive"], "style": []}}
+{"case_id": "rec-train-train_conv_008204-t11", "emotion_label": "loneliness", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_008225-t9", "emotion_label": "anxiety", "user_profile": {"interests": [], "personality_traits": [], "style": []}}
+{"case_id": "rec-train-train_conv_008259-t15", "emotion_label": "mixed", "user_profile": {"interests": [], "personality_traits": ["introverted"], "style": ["high_emotional_expression"]}}
+{"case_id": "rec-train-train_conv_008271-t11", "emotion_label": "joy", "user_profile": {"interests": ["sports_fitness"], "personality_traits": [], "style": ["brief", "direct"]}}
+{"case_id": "rec-train-train_conv_008313-t27", "emotion_label": "disgust", "user_profile": {"interests": [], "personality_traits": [], "style": []}}

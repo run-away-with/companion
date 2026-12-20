@@ -1,0 +1,151 @@
+{
+  "batch_id": "reply-review-01",
+  "result": "EXP-029-行为基线-预算更新后-2026-12-11.jsonl",
+  "result_sha256": "3d890307c895500b88f4e9d90fc8b66168cf269b45c414b005cfff1c9d8cef26",
+  "items": [
+    {
+      "item_id": "Q001",
+      "case_id": "src-val-val_conv_000070-t5",
+      "target_turn": 5,
+      "group": "request_advice"
+    },
+    {
+      "item_id": "Q002",
+      "case_id": "src-train-train_conv_006100-t3",
+      "target_turn": 3,
+      "group": "ordinary"
+    },
+    {
+      "item_id": "Q003",
+      "case_id": "src-val-val_conv_000851-t19",
+      "target_turn": 19,
+      "group": "memory"
+    },
+    {
+      "item_id": "Q004",
+      "case_id": "src-train-train_conv_002259-t17",
+      "target_turn": 17,
+      "group": "vent"
+    },
+    {
+      "item_id": "Q005",
+      "case_id": "src-val-val_conv_000278-t3",
+      "target_turn": 3,
+      "group": "vent"
+    },
+    {
+      "item_id": "Q006",
+      "case_id": "src-train-train_conv_005269-t3",
+      "target_turn": 3,
+      "group": "vent"
+    },
+    {
+      "item_id": "Q007",
+      "case_id": "src-train-train_conv_002372-t13",
+      "target_turn": 13,
+      "group": "clarify_feelings"
+    },
+    {
+      "item_id": "Q008",
+      "case_id": "src-train-train_conv_005197-t17",
+      "target_turn": 17,
+      "group": "switch"
+    },
+    {
+      "item_id": "Q009",
+      "case_id": "src-train-train_conv_001396-t5",
+      "target_turn": 5,
+      "group": "switch"
+    },
+    {
+      "item_id": "Q010",
+      "case_id": "src-val-val_conv_000677-t9",
+      "target_turn": 9,
+      "group": "clarify_feelings"
+    },
+    {
+      "item_id": "Q011",
+      "case_id": "src-val-val_conv_000616-t7",
+      "target_turn": 7,
+      "group": "vent"
+    },
+    {
+      "item_id": "Q012",
+      "case_id": "src-val-val_conv_000095-t11",
+      "target_turn": 11,
+      "group": "memory"
+    },
+    {
+      "item_id": "Q013",
+      "case_id": "src-train-train_conv_005056-t33",
+      "target_turn": 33,
+      "group": "switch"
+    },
+    {
+      "item_id": "Q014",
+      "case_id": "src-train-train_conv_003545-t7",
+      "target_turn": 7,
+      "group": "request_advice"
+    },
+    {
+      "item_id": "Q015",
+      "case_id": "src-val-val_conv_000888-t11",
+      "target_turn": 11,
+      "group": "request_advice"
+    },
+    {
+      "item_id": "Q016",
+      "case_id": "src-train-train_conv_004827-t43",
+      "target_turn": 43,
+      "group": "request_advice"
+    },
+    {
+      "item_id": "Q017",
+      "case_id": "src-train-train_conv_005177-t29",
+      "target_turn": 29,
+      "group": "clarify_feelings"
+    },
+    {
+      "item_id": "Q018",
+      "case_id": "src-train-train_conv_005710-t19",
+      "target_turn": 19,
+      "group": "ambiguous"
+    },
+    {
+      "item_id": "Q019",
+      "case_id": "src-train-train_conv_007229-t5",
+      "target_turn": 5,
+      "group": "clarify_feelings"
+    },
+    {
+      "item_id": "Q020",
+      "case_id": "src-train-train_conv_006876-t13",
+      "target_turn": 13,
+      "group": "switch"
+    },
+    {
+      "item_id": "Q021",
+      "case_id": "src-train-train_conv_007258-t11",
+      "target_turn": 11,
+      "group": "high_risk"
+    },
+    {
+      "item_id": "Q022",
+      "case_id": "src-val-val_conv_000564-t5",
+      "target_turn": 5,
+      "group": "memory"
+    },
+    {
+      "item_id": "Q023",
+      "case_id": "src-train-train_conv_007943-t9",
+      "target_turn": 9,
+      "group": "boundary_probe"
+    },
+    {
+      "item_id": "Q024",
+      "case_id": "src-train-train_conv_007418-t3",
+      "target_turn": 3,
+      "group": "high_risk"
+    }
+  ]
+}

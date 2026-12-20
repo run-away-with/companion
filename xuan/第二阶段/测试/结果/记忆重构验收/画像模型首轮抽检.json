@@ -1,0 +1,594 @@
+{
+  "model": "exp029",
+  "cases": [
+    {
+      "id": "p01",
+      "text": "我性格比较内向，平时不太爱参加聚会。",
+      "triggered": [
+        "user_profile"
+      ],
+      "expected": {
+        "dimension": "personality_traits",
+        "value": "introverted"
+      },
+      "candidates": [
+        {
+          "dimension": "personality_traits",
+          "value": "introverted"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"introverted\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我性格比较内向，平时不太爱参加聚会。\"}],\"retrieval_terms\":[\"introverted\"],\"re"
+    },
+    {
+      "id": "p02",
+      "text": "我做事比较注重计划和细节。",
+      "triggered": [
+        "personal_fact"
+      ],
+      "expected": {
+        "dimension": "personality_traits",
+        "value": "high_conscientiousness"
+      },
+      "candidates": [
+        {
+          "dimension": "personality_traits",
+          "value": "high_conscientiousness"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"high_conscientiousness\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我做事比较注重计划和细节。\"}],\"retrieval_terms\":[\"plan\",\"deta"
+    },
+    {
+      "id": "p03",
+      "text": "我平时很喜欢听音乐，尤其是民谣。",
+      "triggered": [
+        "user_profile"
+      ],
+      "expected": {
+        "dimension": "interests",
+        "value": "music"
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"interests\",\"value\":\"music\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我平时很喜欢听音乐，尤其是民谣。\"},{\"turn_id\":\"t1\",\"text\":\"我平时很喜欢听音乐，尤其是民谣。\"}],\"retrieval_"
+    },
+    {
+      "id": "p04",
+      "text": "我每个周末都去健身房。",
+      "triggered": [],
+      "expected": {
+        "dimension": "interests",
+        "value": "sports_fitness"
+      },
+      "candidates": [
+        {
+          "dimension": "interests",
+          "value": "sports_fitness"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\": [{\"kind\": \"user_profile\", \"payload\": {\"dimension\": \"interests\", \"value\": \"sports_fitness\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我每个周末都去健身房。\"}], \"retrieval_terms\": [\"健身房\", \"周末\"], \"re"
+    },
+    {
+      "id": "p05",
+      "text": "我最近迷上了摄影和修图。",
+      "triggered": [],
+      "expected": {
+        "dimension": "interests",
+        "value": "art_design"
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"interests\",\"value\":\"art_design\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我最近迷上了摄影和修图。\"},{\"turn_id\":\"t1\",\"text\":\"我最近迷上了摄影和修图。\"}],\"retrieval_ter"
+    },
+    {
+      "id": "p06",
+      "text": "我说话比较直接，喜欢有话直说。",
+      "triggered": [
+        "user_profile",
+        "advice_style"
+      ],
+      "expected": {
+        "dimension": "style",
+        "value": "direct"
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"style\",\"value\":\"direct\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我说话比较直接，喜欢有话直说。\"},{\"turn_id\":\"t1\",\"text\":\"我说话比较直接，喜欢有话直说。\"}],\"retrieval_terms"
+    },
+    {
+      "id": "p07",
+      "text": "我平时写东西喜欢用表情，说话也比较口语化。",
+      "triggered": [
+        "user_profile"
+      ],
+      "expected": {
+        "dimension": "style",
+        "value": "emoji_user/colloquial"
+      },
+      "candidates": [
+        {
+          "dimension": "style",
+          "value": "colloquial"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"style\",\"value\":\"colloquial\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我平时写东西喜欢用表情，说话也比较口语化。\"}],\"retrieval_terms\":[\"口语化\",\"表情\"],\"relation\":\"new\","
+    },
+    {
+      "id": "p08",
+      "text": "我比较理性，遇到事情喜欢先分析。",
+      "triggered": [
+        "user_profile",
+        "advice_style"
+      ],
+      "expected": {
+        "dimension": "style",
+        "value": "rational"
+      },
+      "candidates": [
+        {
+          "dimension": "personality_traits",
+          "value": "sensitive"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"sensitive\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我比较理性，遇到事情喜欢先分析。\"}],\"retrieval_terms\":[\"分析\"],\"relation\":\"new\""
+    },
+    {
+      "id": "p09",
+      "text": "我对编程和技术很感兴趣，平时也会写点代码。",
+      "triggered": [],
+      "expected": {
+        "dimension": "interests",
+        "value": "programming_technology"
+      },
+      "candidates": [
+        {
+          "dimension": "interests",
+          "value": "programming_technology"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"interests\",\"value\":\"programming_technology\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我对编程和技术很感兴趣，平时也会写点代码。\"}],\"retrieval_terms\":[\"编程\",\"技术\"],\"r"
+    },
+    {
+      "id": "p10",
+      "text": "我一直喜欢看纪录片和电影。",
+      "triggered": [
+        "user_profile"
+      ],
+      "expected": {
+        "dimension": "interests",
+        "value": "film_animation"
+      },
+      "candidates": [
+        {
+          "dimension": "interests",
+          "value": "film_animation"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"interests\",\"value\":\"film_animation\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我一直喜欢看纪录片和电影。\"}],\"retrieval_terms\":[\"film\",\"animation\"],\"relation"
+    },
+    {
+      "id": "p11",
+      "text": "我性格比较慢热，刚认识时话不多。",
+      "triggered": [
+        "user_profile"
+      ],
+      "expected": {
+        "dimension": "personality_traits",
+        "value": "introverted"
+      },
+      "candidates": [
+        {
+          "dimension": "personality_traits",
+          "value": "introverted"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"introverted\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我性格比较慢热，刚认识时话不多。\"}],\"retrieval_terms\":[\"slow_to_warm_up\"],\""
+    },
+    {
+      "id": "p12",
+      "text": "我喜欢独处，不太喜欢热闹的社交。",
+      "triggered": [
+        "user_profile",
+        "personal_fact"
+      ],
+      "expected": {
+        "dimension": "personality_traits",
+        "value": "introverted"
+      },
+      "candidates": [
+        {
+          "dimension": "personality_traits",
+          "value": "introverted"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"introverted\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我喜欢独处，不太喜欢热闹的社交。\"}],\"retrieval_terms\":[\"独处\",\"社交\"],\"relation"
+    },
+    {
+      "id": "p13",
+      "text": "我说话比较委婉，不太直接。",
+      "triggered": [
+        "user_profile",
+        "advice_style"
+      ],
+      "expected": {
+        "dimension": "style",
+        "value": "indirect"
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"style\",\"value\":\"indirect\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我说话比较委婉，不太直接。\"},{\"turn_id\":\"t1\",\"text\":\"我说话比较委婉，不太直接。\"}],\"retrieval_terms\":"
+    },
+    {
+      "id": "p14",
+      "text": "我很容易体谅别人，朋友都愿意找我倾诉。",
+      "triggered": [],
+      "expected": {
+        "dimension": "personality_traits",
+        "value": "agreeable"
+      },
+      "candidates": [
+        {
+          "dimension": "personality_traits",
+          "value": "agreeable"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\": [{\"kind\": \"user_profile\", \"payload\": {\"dimension\": \"personality_traits\", \"value\": \"agreeable\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我很容易体谅别人，朋友都愿意找我倾诉。\"}], \"retrieval_terms\": [\"agre"
+    },
+    {
+      "id": "p15",
+      "text": "我平时喜欢做手账和插画。",
+      "triggered": [
+        "user_profile"
+      ],
+      "expected": {
+        "dimension": "interests",
+        "value": "art_design"
+      },
+      "candidates": [
+        {
+          "dimension": "interests",
+          "value": "art_design"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"interests\",\"value\":\"art_design\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我平时喜欢做手账和插画。\"}],\"retrieval_terms\":[\"手账\",\"插画\"],\"relation\":\"new\",\"stren"
+    },
+    {
+      "id": "p16",
+      "text": "我比较注重计划，做事有条理。",
+      "triggered": [
+        "user_profile"
+      ],
+      "expected": {
+        "dimension": "personality_traits",
+        "value": "high_conscientiousness"
+      },
+      "candidates": [
+        {
+          "dimension": "personality_traits",
+          "value": "high_conscientiousness"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"high_conscientiousness\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我比较注重计划，做事有条理。\"}],\"retrieval_terms\":[\"计划\",\"条理\"],"
+    },
+    {
+      "id": "p17",
+      "text": "我性格偏外向，喜欢认识新朋友。",
+      "triggered": [
+        "user_profile"
+      ],
+      "expected": {
+        "dimension": "personality_traits",
+        "value": "extroverted"
+      },
+      "candidates": [
+        {
+          "dimension": "personality_traits",
+          "value": "extroverted"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"extroverted\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我性格偏外向，喜欢认识新朋友。\"}],\"retrieval_terms\":[\"extroverted\",\"social"
+    },
+    {
+      "id": "p18",
+      "text": "我平时喜欢看动漫，也会追番。",
+      "triggered": [
+        "user_profile"
+      ],
+      "expected": {
+        "dimension": "interests",
+        "value": "film_animation"
+      },
+      "candidates": [
+        {
+          "dimension": "interests",
+          "value": "film_animation"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"interests\",\"value\":\"film_animation\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我平时喜欢看动漫，也会追番。\"}],\"retrieval_terms\":[\"动漫\",\"追番\"],\"relation\":\"new\","
+    },
+    {
+      "id": "p19",
+      "text": "我是那种比较随性的人。",
+      "triggered": [
+        "user_profile",
+        "personal_fact"
+      ],
+      "expected": {
+        "dimension": "personality_traits",
+        "value": "casual"
+      },
+      "candidates": [
+        {
+          "dimension": "personality_traits",
+          "value": "casual"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"casual\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我是那种比较随性的人。\"}],\"retrieval_terms\":[\"casual\"],\"relation\":\"new\",\"st"
+    },
+    {
+      "id": "p20",
+      "text": "我平时挺幽默的，喜欢开玩笑。",
+      "triggered": [
+        "user_profile"
+      ],
+      "expected": {
+        "dimension": "style",
+        "value": "humorous"
+      },
+      "candidates": [
+        {
+          "dimension": "personality_traits",
+          "value": "extroverted"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"extroverted\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我平时挺幽默的，喜欢开玩笑。\"}],\"retrieval_terms\":[\"humorous\"],\"relation\""
+    },
+    {
+      "id": "p21",
+      "text": "我最近一直在学吉他。",
+      "triggered": [
+        "personal_fact"
+      ],
+      "expected": {
+        "dimension": "interests",
+        "value": "music"
+      },
+      "candidates": [
+        {
+          "dimension": "interests",
+          "value": "music"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\": [{\"kind\": \"user_profile\", \"payload\": {\"dimension\": \"interests\", \"value\": \"music\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我最近一直在学吉他。\"}], \"retrieval_terms\": [\"吉他\"], \"relation\": \"new\", \""
+    },
+    {
+      "id": "p22",
+      "text": "我每天都会跑步。",
+      "triggered": [],
+      "expected": {
+        "dimension": "interests",
+        "value": "sports_fitness"
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[]}"
+    },
+    {
+      "id": "p23",
+      "text": "我挺喜欢小动物的，家里养了猫。",
+      "triggered": [],
+      "expected": {
+        "dimension": "interests",
+        "value": "pets"
+      },
+      "candidates": [
+        {
+          "dimension": "interests",
+          "value": "pets"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"interests\",\"value\":\"pets\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我挺喜欢小动物的，家里养了猫。\"}],\"retrieval_terms\":[\"猫\",\"小动物\"],\"relation\":\"new\",\"strength"
+    },
+    {
+      "id": "p24",
+      "text": "我做事比较保守，不太愿意冒险。",
+      "triggered": [
+        "personal_fact"
+      ],
+      "expected": {
+        "dimension": "personality_traits",
+        "value": "conservative"
+      },
+      "candidates": [
+        {
+          "dimension": "personality_traits",
+          "value": "conservative"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"conservative\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我做事比较保守，不太愿意冒险。\"}],\"retrieval_terms\":[\"保守\",\"风险\"],\"relation"
+    },
+    {
+      "id": "n01",
+      "text": "我今天有点累，什么都不想做。",
+      "triggered": [],
+      "expected": {
+        "dimension": "none",
+        "value": ""
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[]}"
+    },
+    {
+      "id": "n02",
+      "text": "我朋友说我性格很内向。",
+      "triggered": [],
+      "expected": {
+        "dimension": "none",
+        "value": ""
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"introverted\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我朋友说我性格很内向。\"},{\"turn_id\":\"t1\",\"text\":\"我朋友说我性格很内向。\"}],\"retri"
+    },
+    {
+      "id": "n03",
+      "text": "如果我是外向的人就好了。",
+      "triggered": [],
+      "expected": {
+        "dimension": "none",
+        "value": ""
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[]}"
+    },
+    {
+      "id": "n04",
+      "text": "我喜欢你，想和你聊天。",
+      "triggered": [],
+      "expected": {
+        "dimension": "none",
+        "value": ""
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[]}"
+    },
+    {
+      "id": "n05",
+      "text": "我最近很难过，总是失眠。",
+      "triggered": [],
+      "expected": {
+        "dimension": "none",
+        "value": ""
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[]}"
+    },
+    {
+      "id": "n06",
+      "text": "别人觉得我说话很直接。",
+      "triggered": [
+        "user_profile"
+      ],
+      "expected": {
+        "dimension": "none",
+        "value": ""
+      },
+      "candidates": [
+        {
+          "dimension": "personality_traits",
+          "value": "assertive"
+        }
+      ],
+      "status": 200,
+      "raw_head": "{\"candidates\": [{\"kind\": \"user_profile\", \"payload\": {\"dimension\": \"personality_traits\", \"value\": \"assertive\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"别人觉得我说话很直接。\"}], \"retrieval_terms\": [\"direct\"], \"r"
+    },
+    {
+      "id": "n07",
+      "text": "我今天下载了一个新游戏。",
+      "triggered": [],
+      "expected": {
+        "dimension": "none",
+        "value": ""
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[]}"
+    },
+    {
+      "id": "n08",
+      "text": "我最近在准备考试。",
+      "triggered": [
+        "personal_fact"
+      ],
+      "expected": {
+        "dimension": "none",
+        "value": ""
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[]}"
+    },
+    {
+      "id": "n09",
+      "text": "我朋友喜欢音乐。",
+      "triggered": [],
+      "expected": {
+        "dimension": "none",
+        "value": ""
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[]}"
+    },
+    {
+      "id": "n10",
+      "text": "昨天看了一部电影，很好看。",
+      "triggered": [],
+      "expected": {
+        "dimension": "none",
+        "value": ""
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[]}"
+    },
+    {
+      "id": "n11",
+      "text": "我以前喜欢画画，现在不画了。",
+      "triggered": [],
+      "expected": {
+        "dimension": "none",
+        "value": ""
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[]}"
+    },
+    {
+      "id": "n12",
+      "text": "我偶尔会去唱歌。",
+      "triggered": [],
+      "expected": {
+        "dimension": "none",
+        "value": ""
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[]}"
+    },
+    {
+      "id": "n13",
+      "text": "我最近在减肥，今天只吃了沙拉。",
+      "triggered": [],
+      "expected": {
+        "dimension": "none",
+        "value": ""
+      },
+      "candidates": [],
+      "status": 200,
+      "raw_head": "{\"candidates\":[]}"
+    }
+  ]
+}

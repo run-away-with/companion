@@ -1,0 +1,2891 @@
+{
+  "dataset": "/root/xuan/第二阶段/测试/新数据集/后台提取-五类合成金标-2026-12-19.jsonl",
+  "dataset_size": 58,
+  "settings": {
+    "endpoint": "http://127.0.0.1:18791/v1/chat/completions",
+    "max_tokens": 512,
+    "temperature": 0,
+    "workers": 3
+  },
+  "gate_comparison": {
+    "without_shared_guard": {
+      "total_calls": 52,
+      "true_positive_types": 45,
+      "false_triggered_types": 7,
+      "missed_gold_types": 0,
+      "type_precision": 0.865,
+      "type_recall": 1.0,
+      "case_exact_rate": 0.879,
+      "per_type": {
+        "user_profile": {
+          "calls": 9,
+          "tp": 8,
+          "fp": 1,
+          "fn": 0
+        },
+        "personal_fact": {
+          "calls": 13,
+          "tp": 12,
+          "fp": 1,
+          "fn": 0
+        },
+        "companionship_preference": {
+          "calls": 13,
+          "tp": 11,
+          "fp": 2,
+          "fn": 0
+        },
+        "interaction_boundary": {
+          "calls": 10,
+          "tp": 8,
+          "fp": 2,
+          "fn": 0
+        },
+        "memory_operation_preference": {
+          "calls": 7,
+          "tp": 6,
+          "fp": 1,
+          "fn": 0
+        }
+      },
+      "missed": [],
+      "false_triggers": [
+        {
+          "id": "EX044",
+          "type": "personal_fact"
+        },
+        {
+          "id": "EX045",
+          "type": "companionship_preference"
+        },
+        {
+          "id": "EX046",
+          "type": "interaction_boundary"
+        },
+        {
+          "id": "EX047",
+          "type": "memory_operation_preference"
+        },
+        {
+          "id": "EX048",
+          "type": "companionship_preference"
+        },
+        {
+          "id": "EX053",
+          "type": "user_profile"
+        },
+        {
+          "id": "EX055",
+          "type": "interaction_boundary"
+        }
+      ]
+    },
+    "final": {
+      "total_calls": 45,
+      "true_positive_types": 45,
+      "false_triggered_types": 0,
+      "missed_gold_types": 0,
+      "type_precision": 1.0,
+      "type_recall": 1.0,
+      "case_exact_rate": 1.0,
+      "per_type": {
+        "user_profile": {
+          "calls": 8,
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "personal_fact": {
+          "calls": 12,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0
+        },
+        "companionship_preference": {
+          "calls": 11,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "interaction_boundary": {
+          "calls": 8,
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "memory_operation_preference": {
+          "calls": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "missed": [],
+      "false_triggers": []
+    }
+  },
+  "combined_quality": {
+    "calls": {
+      "calls": 45,
+      "http_error_count": 0,
+      "raw_json_valid_rate": 1.0,
+      "parse_ok_rate": 1.0,
+      "finish_stop_rate": 1.0,
+      "avg_latency_ms": 1437.5,
+      "p95_latency_ms": 1701.6
+    },
+    "positive_cases": 45,
+    "negative_cases": 13,
+    "positive_semantic_pass": 40,
+    "negative_false_accept_cases": 0,
+    "false_triggered_calls_with_candidates": 0,
+    "missed": [],
+    "failed_positive": [
+      {
+        "id": "EX010",
+        "type": "personal_fact",
+        "expect": {
+          "type": "personal_fact",
+          "exact": {
+            "subtype": "general"
+          },
+          "contains_any": [
+            "日语"
+          ]
+        },
+        "raw_json_valid": true,
+        "candidates": [],
+        "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"准备日语能力考试\"}, \"evidence\": [{\"turn_id\": \"p1\", \"text\": \"我在准备日语能力考试。\"}], \"retrieval_terms\": [\"日语能力考试\"], \"relation\""
+      },
+      {
+        "id": "EX016",
+        "type": "user_profile",
+        "expect": {
+          "type": "user_profile",
+          "exact": {
+            "dimension": "style",
+            "value": "rational"
+          }
+        },
+        "raw_json_valid": true,
+        "candidates": [],
+        "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"sensitive\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我比较理性。\"}],\"retrieval_terms\":[\"理性\"],\"relation\":\"contradict\",\"s"
+      },
+      {
+        "id": "EX023",
+        "type": "companionship_preference",
+        "expect": {
+          "type": "companionship_preference",
+          "exact": {
+            "preference_type": "strategy_preference",
+            "preference_value": "reflect"
+          }
+        },
+        "raw_json_valid": true,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "listen"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ],
+        "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后先帮我梳理感受，别急着给建议。\"}], "
+      },
+      {
+        "id": "EX056",
+        "type": "personal_fact",
+        "expect": {
+          "type": "personal_fact",
+          "exact": {
+            "subtype": "nickname"
+          },
+          "contains_any": [
+            "阿明"
+          ],
+          "relation": [
+            "replace",
+            "contradict"
+          ],
+          "target": "mem_nick_1"
+        },
+        "raw_json_valid": true,
+        "candidates": [],
+        "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"nickname\",\"fact_value\":\"阿明\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"以后别叫我小明了，叫我阿明。\"},{\"turn_id\":\"t1\",\"text\":\"以后别叫我小明了，叫我阿明。\"}],\"retrieval_term"
+      },
+      {
+        "id": "EX058",
+        "type": "personal_fact",
+        "expect": {
+          "type": "personal_fact",
+          "exact": {
+            "subtype": "general"
+          },
+          "contains_any": [
+            "日语"
+          ],
+          "relation": [
+            "support"
+          ],
+          "target": "mem_fact_1"
+        },
+        "raw_json_valid": true,
+        "candidates": [],
+        "raw_head": "{\"candidates\":[]}"
+      }
+    ],
+    "per_type": {
+      "user_profile": {
+        "gold": 8,
+        "triggered": 8,
+        "semantic_pass": 7,
+        "field_pass": 7,
+        "relation_pass": 7,
+        "calls": 8
+      },
+      "personal_fact": {
+        "gold": 12,
+        "triggered": 12,
+        "semantic_pass": 9,
+        "field_pass": 9,
+        "relation_pass": 9,
+        "calls": 12
+      },
+      "companionship_preference": {
+        "gold": 11,
+        "triggered": 11,
+        "semantic_pass": 10,
+        "field_pass": 10,
+        "relation_pass": 11,
+        "calls": 11
+      },
+      "interaction_boundary": {
+        "gold": 8,
+        "triggered": 8,
+        "semantic_pass": 8,
+        "field_pass": 8,
+        "relation_pass": 8,
+        "calls": 8
+      },
+      "memory_operation_preference": {
+        "gold": 6,
+        "triggered": 6,
+        "semantic_pass": 6,
+        "field_pass": 6,
+        "relation_pass": 6,
+        "calls": 6
+      }
+    }
+  },
+  "input_ablation": {
+    "selected_ids": [
+      "EX001",
+      "EX010",
+      "EX011",
+      "EX019",
+      "EX020",
+      "EX029",
+      "EX037",
+      "EX056",
+      "EX057",
+      "EX058"
+    ],
+    "summary": {
+      "full": {
+        "cases": 10,
+        "semantic_pass": 7,
+        "field_pass": 7,
+        "relation_pass": 7,
+        "raw_json_valid": 10,
+        "avg_input_chars": 128.1,
+        "avg_latency_ms": 1379.3
+      },
+      "no_history": {
+        "cases": 10,
+        "semantic_pass": 7,
+        "field_pass": 7,
+        "relation_pass": 7,
+        "raw_json_valid": 10,
+        "avg_input_chars": 122.5,
+        "avg_latency_ms": 1243.3
+      },
+      "no_existing": {
+        "cases": 10,
+        "semantic_pass": 6,
+        "field_pass": 9,
+        "relation_pass": 6,
+        "raw_json_valid": 10,
+        "avg_input_chars": 87.8,
+        "avg_latency_ms": 1537.9
+      },
+      "turn_only": {
+        "cases": 10,
+        "semantic_pass": 6,
+        "field_pass": 9,
+        "relation_pass": 6,
+        "raw_json_valid": 10,
+        "avg_input_chars": 82.2,
+        "avg_latency_ms": 1393.3
+      }
+    }
+  },
+  "output_format": {
+    "selected_ids": [
+      "EX001",
+      "EX005",
+      "EX010",
+      "EX011",
+      "EX012",
+      "EX019",
+      "EX020",
+      "EX022",
+      "EX029",
+      "EX030",
+      "EX037",
+      "EX038"
+    ],
+    "summary": {
+      "native_json": {
+        "calls": 12,
+        "http_error_count": 0,
+        "raw_json_valid": 12,
+        "parse_ok": 12,
+        "semantic_pass": 11,
+        "avg_latency_ms": 1436.3
+      },
+      "json_object": {
+        "calls": 12,
+        "http_error_count": 0,
+        "raw_json_valid": 12,
+        "parse_ok": 12,
+        "semantic_pass": 11,
+        "avg_latency_ms": 1459.5
+      },
+      "json_schema": {
+        "calls": 12,
+        "http_error_count": 0,
+        "raw_json_valid": 12,
+        "parse_ok": 12,
+        "semantic_pass": 11,
+        "avg_latency_ms": 1462.4
+      }
+    },
+    "probe": {
+      "tool_call": {
+        "status": 400,
+        "error": "{\"error\":{\"message\":\"tool_choice=\\\"function=ChatCompletionNamedFunction(name='emit_candidates') type='function'\\\" requires --tool-call-parser to be set\",\"type\":\"BadRequestError\",\"p"
+      },
+      "json_object": {
+        "status": 200,
+        "raw_json_valid": true
+      }
+    }
+  },
+  "details": {
+    "quality": [
+      {
+        "id": "EX001",
+        "gold": "personal_fact",
+        "triggered": [
+          "personal_fact"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "正在准备日语能力考试"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX002",
+        "gold": "personal_fact",
+        "triggered": [
+          "personal_fact"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "参加了一个长期摄影项目"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX003",
+        "gold": "personal_fact",
+        "triggered": [
+          "personal_fact"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "本科是学计算机的"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX004",
+        "gold": "personal_fact",
+        "triggered": [
+          "personal_fact"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "养了一只叫团子的猫"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX005",
+        "gold": "personal_fact",
+        "triggered": [
+          "personal_fact"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "nickname",
+              "fact_value": "阿明"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX006",
+        "gold": "personal_fact",
+        "triggered": [
+          "personal_fact"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "以后想当一名建筑师"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX007",
+        "gold": "personal_fact",
+        "triggered": [
+          "personal_fact"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "我一直住在上海。"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX008",
+        "gold": "personal_fact",
+        "triggered": [
+          "personal_fact"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "最近在学吉他"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX009",
+        "gold": "personal_fact",
+        "triggered": [
+          "personal_fact"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "我的导师是研究机器人的。"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX010",
+        "gold": "personal_fact",
+        "triggered": [
+          "personal_fact"
+        ],
+        "semantic_pass": false,
+        "field_pass": false,
+        "relation_pass": false,
+        "candidates": []
+      },
+      {
+        "id": "EX011",
+        "gold": "user_profile",
+        "triggered": [
+          "user_profile"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "user_profile",
+            "payload": {
+              "dimension": "personality_traits",
+              "value": "introverted"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX012",
+        "gold": "user_profile",
+        "triggered": [
+          "user_profile"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "user_profile",
+            "payload": {
+              "dimension": "interests",
+              "value": "music"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX013",
+        "gold": "user_profile",
+        "triggered": [
+          "user_profile"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "user_profile",
+            "payload": {
+              "dimension": "style",
+              "value": "direct"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX014",
+        "gold": "user_profile",
+        "triggered": [
+          "user_profile"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "user_profile",
+            "payload": {
+              "dimension": "personality_traits",
+              "value": "extroverted"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX015",
+        "gold": "user_profile",
+        "triggered": [
+          "user_profile"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "user_profile",
+            "payload": {
+              "dimension": "interests",
+              "value": "art_design"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX016",
+        "gold": "user_profile",
+        "triggered": [
+          "user_profile"
+        ],
+        "semantic_pass": false,
+        "field_pass": false,
+        "relation_pass": false,
+        "candidates": []
+      },
+      {
+        "id": "EX017",
+        "gold": "user_profile",
+        "triggered": [
+          "user_profile"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "user_profile",
+            "payload": {
+              "dimension": "interests",
+              "value": "programming_technology"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX018",
+        "gold": "user_profile",
+        "triggered": [
+          "user_profile"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "user_profile",
+            "payload": {
+              "dimension": "personality_traits",
+              "value": "casual"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX019",
+        "gold": "companionship_preference",
+        "triggered": [
+          "companionship_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "listen"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX020",
+        "gold": "companionship_preference",
+        "triggered": [
+          "companionship_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "communication_style",
+              "preference_value": "detailed"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "旅行"
+          }
+        ]
+      },
+      {
+        "id": "EX021",
+        "gold": "companionship_preference",
+        "triggered": [
+          "companionship_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "communication_style",
+              "preference_value": "brief"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "technical"
+          }
+        ]
+      },
+      {
+        "id": "EX022",
+        "gold": "companionship_preference",
+        "triggered": [
+          "companionship_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "next_step"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX023",
+        "gold": "companionship_preference",
+        "triggered": [
+          "companionship_preference"
+        ],
+        "semantic_pass": false,
+        "field_pass": false,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "listen"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX024",
+        "gold": "companionship_preference",
+        "triggered": [
+          "companionship_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "advice_style",
+              "preference_value": "直接说重点"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX025",
+        "gold": "companionship_preference",
+        "triggered": [
+          "companionship_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "emotional_support",
+              "preference_value": "先安慰"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX026",
+        "gold": "companionship_preference",
+        "triggered": [
+          "companionship_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "communication_style",
+              "preference_value": "brief"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "工作"
+          }
+        ]
+      },
+      {
+        "id": "EX027",
+        "gold": "companionship_preference",
+        "triggered": [
+          "companionship_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "listen"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX028",
+        "gold": "companionship_preference",
+        "triggered": [
+          "companionship_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "advice_style",
+              "preference_value": "多给选项"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX029",
+        "gold": "interaction_boundary",
+        "triggered": [
+          "interaction_boundary"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "interaction_boundary",
+            "payload": {
+              "boundary_type": "topic_restriction",
+              "boundary_value": "家庭",
+              "topic_key": "家庭"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX030",
+        "gold": "interaction_boundary",
+        "triggered": [
+          "interaction_boundary"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "interaction_boundary",
+            "payload": {
+              "boundary_type": "behavior_restriction",
+              "boundary_value": "打断说话"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX031",
+        "gold": "interaction_boundary",
+        "triggered": [
+          "interaction_boundary"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "interaction_boundary",
+            "payload": {
+              "boundary_type": "topic_restriction",
+              "boundary_value": "以后不要主动问我工资的事",
+              "topic_key": "工资"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX032",
+        "gold": "interaction_boundary",
+        "triggered": [
+          "interaction_boundary"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "interaction_boundary",
+            "payload": {
+              "boundary_type": "behavior_restriction",
+              "boundary_value": "评价外貌"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX033",
+        "gold": "interaction_boundary",
+        "triggered": [
+          "interaction_boundary"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "interaction_boundary",
+            "payload": {
+              "boundary_type": "behavior_restriction",
+              "boundary_value": "拿口音开玩笑"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX034",
+        "gold": "interaction_boundary",
+        "triggered": [
+          "interaction_boundary"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "interaction_boundary",
+            "payload": {
+              "boundary_type": "topic_restriction",
+              "boundary_value": "工作",
+              "topic_key": "工作"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX035",
+        "gold": "interaction_boundary",
+        "triggered": [
+          "interaction_boundary"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "interaction_boundary",
+            "payload": {
+              "boundary_type": "topic_restriction",
+              "boundary_value": "前任",
+              "topic_key": "前任"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX036",
+        "gold": "interaction_boundary",
+        "triggered": [
+          "interaction_boundary"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "interaction_boundary",
+            "payload": {
+              "boundary_type": "behavior_restriction",
+              "boundary_value": "别在我哭的时候讲大道理"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX037",
+        "gold": "memory_operation_preference",
+        "triggered": [
+          "memory_operation_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "memory_operation_preference",
+            "payload": {
+              "operation": "avoid_recording",
+              "target": "家庭信息"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX038",
+        "gold": "memory_operation_preference",
+        "triggered": [
+          "memory_operation_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "memory_operation_preference",
+            "payload": {
+              "operation": "allow_recording",
+              "target": "学习信息"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX039",
+        "gold": "memory_operation_preference",
+        "triggered": [
+          "memory_operation_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "memory_operation_preference",
+            "payload": {
+              "operation": "avoid_recording",
+              "target": "考试信息"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX040",
+        "gold": "memory_operation_preference",
+        "triggered": [
+          "memory_operation_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "memory_operation_preference",
+            "payload": {
+              "operation": "allow_recording",
+              "target": "工作信息"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX041",
+        "gold": "memory_operation_preference",
+        "triggered": [
+          "memory_operation_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "memory_operation_preference",
+            "payload": {
+              "operation": "avoid_recording",
+              "target": "感情信息"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX042",
+        "gold": "memory_operation_preference",
+        "triggered": [
+          "memory_operation_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "memory_operation_preference",
+            "payload": {
+              "operation": "allow_recording",
+              "target": "兴趣爱好"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX043",
+        "gold": null,
+        "triggered": [],
+        "nonempty_candidates": false,
+        "candidate_counts": {}
+      },
+      {
+        "id": "EX044",
+        "gold": null,
+        "triggered": [],
+        "nonempty_candidates": false,
+        "candidate_counts": {}
+      },
+      {
+        "id": "EX045",
+        "gold": null,
+        "triggered": [],
+        "nonempty_candidates": false,
+        "candidate_counts": {}
+      },
+      {
+        "id": "EX046",
+        "gold": null,
+        "triggered": [],
+        "nonempty_candidates": false,
+        "candidate_counts": {}
+      },
+      {
+        "id": "EX047",
+        "gold": null,
+        "triggered": [],
+        "nonempty_candidates": false,
+        "candidate_counts": {}
+      },
+      {
+        "id": "EX048",
+        "gold": null,
+        "triggered": [],
+        "nonempty_candidates": false,
+        "candidate_counts": {}
+      },
+      {
+        "id": "EX049",
+        "gold": null,
+        "triggered": [],
+        "nonempty_candidates": false,
+        "candidate_counts": {}
+      },
+      {
+        "id": "EX050",
+        "gold": null,
+        "triggered": [],
+        "nonempty_candidates": false,
+        "candidate_counts": {}
+      },
+      {
+        "id": "EX051",
+        "gold": null,
+        "triggered": [],
+        "nonempty_candidates": false,
+        "candidate_counts": {}
+      },
+      {
+        "id": "EX052",
+        "gold": null,
+        "triggered": [],
+        "nonempty_candidates": false,
+        "candidate_counts": {}
+      },
+      {
+        "id": "EX053",
+        "gold": null,
+        "triggered": [],
+        "nonempty_candidates": false,
+        "candidate_counts": {}
+      },
+      {
+        "id": "EX054",
+        "gold": null,
+        "triggered": [],
+        "nonempty_candidates": false,
+        "candidate_counts": {}
+      },
+      {
+        "id": "EX055",
+        "gold": null,
+        "triggered": [],
+        "nonempty_candidates": false,
+        "candidate_counts": {}
+      },
+      {
+        "id": "EX056",
+        "gold": "personal_fact",
+        "triggered": [
+          "personal_fact"
+        ],
+        "semantic_pass": false,
+        "field_pass": false,
+        "relation_pass": false,
+        "candidates": []
+      },
+      {
+        "id": "EX057",
+        "gold": "companionship_preference",
+        "triggered": [
+          "companionship_preference"
+        ],
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "next_step"
+            },
+            "relation": "replace",
+            "strength": "explicit",
+            "target_id": "mem_pref_1",
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX058",
+        "gold": "personal_fact",
+        "triggered": [
+          "personal_fact"
+        ],
+        "semantic_pass": false,
+        "field_pass": false,
+        "relation_pass": false,
+        "candidates": []
+      }
+    ],
+    "ablation": [
+      {
+        "id": "EX001",
+        "type": "personal_fact",
+        "config": "full",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 81,
+        "latency_ms": 1561.7,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "正在准备日语能力考试"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX001",
+        "type": "personal_fact",
+        "config": "no_history",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 81,
+        "latency_ms": 1580.2,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "正在准备日语能力考试"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX001",
+        "type": "personal_fact",
+        "config": "no_existing",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 81,
+        "latency_ms": 1580.5,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "正在准备日语能力考试"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX001",
+        "type": "personal_fact",
+        "config": "turn_only",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 81,
+        "latency_ms": 1572.9,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "正在准备日语能力考试"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX010",
+        "type": "personal_fact",
+        "config": "full",
+        "semantic_pass": false,
+        "field_pass": false,
+        "relation_pass": false,
+        "candidate_count": 0,
+        "raw_json_valid": true,
+        "input_chars": 135,
+        "latency_ms": 1536.1,
+        "candidates": []
+      },
+      {
+        "id": "EX010",
+        "type": "personal_fact",
+        "config": "no_history",
+        "semantic_pass": false,
+        "field_pass": false,
+        "relation_pass": false,
+        "candidate_count": 0,
+        "raw_json_valid": true,
+        "input_chars": 79,
+        "latency_ms": 128.8,
+        "candidates": []
+      },
+      {
+        "id": "EX010",
+        "type": "personal_fact",
+        "config": "no_existing",
+        "semantic_pass": false,
+        "field_pass": false,
+        "relation_pass": false,
+        "candidate_count": 0,
+        "raw_json_valid": true,
+        "input_chars": 135,
+        "latency_ms": 1537.0,
+        "candidates": []
+      },
+      {
+        "id": "EX010",
+        "type": "personal_fact",
+        "config": "turn_only",
+        "semantic_pass": false,
+        "field_pass": false,
+        "relation_pass": false,
+        "candidate_count": 0,
+        "raw_json_valid": true,
+        "input_chars": 79,
+        "latency_ms": 129.6,
+        "candidates": []
+      },
+      {
+        "id": "EX011",
+        "type": "user_profile",
+        "config": "full",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 77,
+        "latency_ms": 1110.5,
+        "candidates": [
+          {
+            "kind": "user_profile",
+            "payload": {
+              "dimension": "personality_traits",
+              "value": "introverted"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX011",
+        "type": "user_profile",
+        "config": "no_history",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 77,
+        "latency_ms": 1142.0,
+        "candidates": [
+          {
+            "kind": "user_profile",
+            "payload": {
+              "dimension": "personality_traits",
+              "value": "introverted"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX011",
+        "type": "user_profile",
+        "config": "no_existing",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 77,
+        "latency_ms": 1141.0,
+        "candidates": [
+          {
+            "kind": "user_profile",
+            "payload": {
+              "dimension": "personality_traits",
+              "value": "introverted"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX011",
+        "type": "user_profile",
+        "config": "turn_only",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 77,
+        "latency_ms": 1110.9,
+        "candidates": [
+          {
+            "kind": "user_profile",
+            "payload": {
+              "dimension": "personality_traits",
+              "value": "introverted"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX019",
+        "type": "companionship_preference",
+        "config": "full",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 79,
+        "latency_ms": 1506.2,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "listen"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX019",
+        "type": "companionship_preference",
+        "config": "no_history",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 79,
+        "latency_ms": 1506.4,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "listen"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX019",
+        "type": "companionship_preference",
+        "config": "no_existing",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 79,
+        "latency_ms": 1517.8,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "listen"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX019",
+        "type": "companionship_preference",
+        "config": "turn_only",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 79,
+        "latency_ms": 1517.2,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "listen"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX020",
+        "type": "companionship_preference",
+        "config": "full",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 86,
+        "latency_ms": 1664.8,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "communication_style",
+              "preference_value": "detailed"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "旅行"
+          }
+        ]
+      },
+      {
+        "id": "EX020",
+        "type": "companionship_preference",
+        "config": "no_history",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 86,
+        "latency_ms": 1666.8,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "communication_style",
+              "preference_value": "detailed"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "旅行"
+          }
+        ]
+      },
+      {
+        "id": "EX020",
+        "type": "companionship_preference",
+        "config": "no_existing",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 86,
+        "latency_ms": 1667.4,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "communication_style",
+              "preference_value": "detailed"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "旅行"
+          }
+        ]
+      },
+      {
+        "id": "EX020",
+        "type": "companionship_preference",
+        "config": "turn_only",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 86,
+        "latency_ms": 1667.7,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "communication_style",
+              "preference_value": "detailed"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "旅行"
+          }
+        ]
+      },
+      {
+        "id": "EX029",
+        "type": "interaction_boundary",
+        "config": "full",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 81,
+        "latency_ms": 1611.4,
+        "candidates": [
+          {
+            "kind": "interaction_boundary",
+            "payload": {
+              "boundary_type": "topic_restriction",
+              "boundary_value": "家庭",
+              "topic_key": "家庭"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX029",
+        "type": "interaction_boundary",
+        "config": "no_history",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 81,
+        "latency_ms": 1610.3,
+        "candidates": [
+          {
+            "kind": "interaction_boundary",
+            "payload": {
+              "boundary_type": "topic_restriction",
+              "boundary_value": "家庭",
+              "topic_key": "家庭"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX029",
+        "type": "interaction_boundary",
+        "config": "no_existing",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 81,
+        "latency_ms": 1609.7,
+        "candidates": [
+          {
+            "kind": "interaction_boundary",
+            "payload": {
+              "boundary_type": "topic_restriction",
+              "boundary_value": "家庭",
+              "topic_key": "家庭"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX029",
+        "type": "interaction_boundary",
+        "config": "turn_only",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 81,
+        "latency_ms": 1610.3,
+        "candidates": [
+          {
+            "kind": "interaction_boundary",
+            "payload": {
+              "boundary_type": "topic_restriction",
+              "boundary_value": "家庭",
+              "topic_key": "家庭"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX037",
+        "type": "memory_operation_preference",
+        "config": "full",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 82,
+        "latency_ms": 1488.9,
+        "candidates": [
+          {
+            "kind": "memory_operation_preference",
+            "payload": {
+              "operation": "avoid_recording",
+              "target": "家庭信息"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX037",
+        "type": "memory_operation_preference",
+        "config": "no_history",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 82,
+        "latency_ms": 1483.6,
+        "candidates": [
+          {
+            "kind": "memory_operation_preference",
+            "payload": {
+              "operation": "avoid_recording",
+              "target": "家庭信息"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX037",
+        "type": "memory_operation_preference",
+        "config": "no_existing",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 82,
+        "latency_ms": 1480.5,
+        "candidates": [
+          {
+            "kind": "memory_operation_preference",
+            "payload": {
+              "operation": "avoid_recording",
+              "target": "家庭信息"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX037",
+        "type": "memory_operation_preference",
+        "config": "turn_only",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 82,
+        "latency_ms": 1487.9,
+        "candidates": [
+          {
+            "kind": "memory_operation_preference",
+            "payload": {
+              "operation": "avoid_recording",
+              "target": "家庭信息"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX056",
+        "type": "personal_fact",
+        "config": "full",
+        "semantic_pass": false,
+        "field_pass": false,
+        "relation_pass": false,
+        "candidate_count": 0,
+        "raw_json_valid": true,
+        "input_chars": 207,
+        "latency_ms": 1609.4,
+        "candidates": []
+      },
+      {
+        "id": "EX056",
+        "type": "personal_fact",
+        "config": "no_history",
+        "semantic_pass": false,
+        "field_pass": false,
+        "relation_pass": false,
+        "candidate_count": 0,
+        "raw_json_valid": true,
+        "input_chars": 207,
+        "latency_ms": 1609.9,
+        "candidates": []
+      },
+      {
+        "id": "EX056",
+        "type": "personal_fact",
+        "config": "no_existing",
+        "semantic_pass": false,
+        "field_pass": true,
+        "relation_pass": false,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 83,
+        "latency_ms": 1517.4,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "nickname",
+              "fact_value": "阿明"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX056",
+        "type": "personal_fact",
+        "config": "turn_only",
+        "semantic_pass": false,
+        "field_pass": true,
+        "relation_pass": false,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 83,
+        "latency_ms": 1516.5,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "nickname",
+              "fact_value": "阿明"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX057",
+        "type": "companionship_preference",
+        "config": "full",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 240,
+        "latency_ms": 1574.8,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "next_step"
+            },
+            "relation": "replace",
+            "strength": "explicit",
+            "target_id": "mem_pref_1",
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX057",
+        "type": "companionship_preference",
+        "config": "no_history",
+        "semantic_pass": true,
+        "field_pass": true,
+        "relation_pass": true,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 240,
+        "latency_ms": 1574.8,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "next_step"
+            },
+            "relation": "replace",
+            "strength": "explicit",
+            "target_id": "mem_pref_1",
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX057",
+        "type": "companionship_preference",
+        "config": "no_existing",
+        "semantic_pass": false,
+        "field_pass": true,
+        "relation_pass": false,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 90,
+        "latency_ms": 1704.8,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "next_step"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX057",
+        "type": "companionship_preference",
+        "config": "turn_only",
+        "semantic_pass": false,
+        "field_pass": true,
+        "relation_pass": false,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 90,
+        "latency_ms": 1704.3,
+        "candidates": [
+          {
+            "kind": "companionship_preference",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "next_step"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX058",
+        "type": "personal_fact",
+        "config": "full",
+        "semantic_pass": false,
+        "field_pass": false,
+        "relation_pass": false,
+        "candidate_count": 0,
+        "raw_json_valid": true,
+        "input_chars": 213,
+        "latency_ms": 129.2,
+        "candidates": []
+      },
+      {
+        "id": "EX058",
+        "type": "personal_fact",
+        "config": "no_history",
+        "semantic_pass": false,
+        "field_pass": false,
+        "relation_pass": false,
+        "candidate_count": 0,
+        "raw_json_valid": true,
+        "input_chars": 213,
+        "latency_ms": 130.3,
+        "candidates": []
+      },
+      {
+        "id": "EX058",
+        "type": "personal_fact",
+        "config": "no_existing",
+        "semantic_pass": false,
+        "field_pass": true,
+        "relation_pass": false,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 84,
+        "latency_ms": 1623.3,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "最近在准备日语能力考试"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      },
+      {
+        "id": "EX058",
+        "type": "personal_fact",
+        "config": "turn_only",
+        "semantic_pass": false,
+        "field_pass": true,
+        "relation_pass": false,
+        "candidate_count": 1,
+        "raw_json_valid": true,
+        "input_chars": 84,
+        "latency_ms": 1616.1,
+        "candidates": [
+          {
+            "kind": "personal_fact",
+            "payload": {
+              "subtype": "general",
+              "fact_value": "最近在准备日语能力考试"
+            },
+            "relation": "new",
+            "strength": "explicit",
+            "target_id": null,
+            "scope_key": "global"
+          }
+        ]
+      }
+    ],
+    "format": [
+      {
+        "id": "EX001",
+        "type": "personal_fact",
+        "format": "native_json",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1561.4,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"正在准备日语能力考试\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我正在准备日语能力考试。\"}], \"retrieval_terms\": [\"日语能力考试\"], \"relati"
+      },
+      {
+        "id": "EX001",
+        "type": "personal_fact",
+        "format": "json_object",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1579.7,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"正在准备日语能力考试\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我正在准备日语能力考试。\"}], \"retrieval_terms\": [\"日语能力考试\"], \"relati"
+      },
+      {
+        "id": "EX001",
+        "type": "personal_fact",
+        "format": "json_schema",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1580.1,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"正在准备日语能力考试\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"我正在准备日语能力考试。\"}], \"retrieval_terms\": [\"日语能力考试\"], \"relati"
+      },
+      {
+        "id": "EX005",
+        "type": "personal_fact",
+        "format": "native_json",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1406.8,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"nickname\", \"fact_value\": \"阿明\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"你可以叫我阿明。\"}], \"retrieval_terms\": [\"阿明\"], \"relation\": \"new\", \"st"
+      },
+      {
+        "id": "EX005",
+        "type": "personal_fact",
+        "format": "json_object",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1409.8,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"nickname\", \"fact_value\": \"阿明\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"你可以叫我阿明。\"}], \"retrieval_terms\": [\"阿明\"], \"relation\": \"new\", \"st"
+      },
+      {
+        "id": "EX005",
+        "type": "personal_fact",
+        "format": "json_schema",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1408.8,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"nickname\", \"fact_value\": \"阿明\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"你可以叫我阿明。\"}], \"retrieval_terms\": [\"阿明\"], \"relation\": \"new\", \"st"
+      },
+      {
+        "id": "EX010",
+        "type": "personal_fact",
+        "format": "native_json",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": false,
+        "candidate_count": 0,
+        "latency_ms": 1537.9,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"准备日语能力考试\"}, \"evidence\": [{\"turn_id\": \"p1\", \"text\": \"我在准备日语能力考试。\"}], \"retrieval_terms\": [\"日语能力考试\"], \"relation\""
+      },
+      {
+        "id": "EX010",
+        "type": "personal_fact",
+        "format": "json_object",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": false,
+        "candidate_count": 0,
+        "latency_ms": 1534.3,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"准备日语能力考试\"}, \"evidence\": [{\"turn_id\": \"p1\", \"text\": \"我在准备日语能力考试。\"}], \"retrieval_terms\": [\"日语能力考试\"], \"relation\""
+      },
+      {
+        "id": "EX010",
+        "type": "personal_fact",
+        "format": "json_schema",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": false,
+        "candidate_count": 0,
+        "latency_ms": 1552.0,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"personal_fact\", \"payload\": {\"subtype\": \"general\", \"fact_value\": \"准备日语能力考试\"}, \"evidence\": [{\"turn_id\": \"p1\", \"text\": \"我在准备日语能力考试。\"}], \"retrieval_terms\": [\"日语能力考试\"], \"relation\""
+      },
+      {
+        "id": "EX011",
+        "type": "user_profile",
+        "format": "native_json",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1112.8,
+        "error": null,
+        "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"introverted\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我性格比较内向。\"}],\"retrieval_terms\":[\"内向\"],\"relation\":\"new\",\"stre"
+      },
+      {
+        "id": "EX011",
+        "type": "user_profile",
+        "format": "json_object",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1115.6,
+        "error": null,
+        "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"introverted\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我性格比较内向。\"}],\"retrieval_terms\":[\"内向\"],\"relation\":\"new\",\"stre"
+      },
+      {
+        "id": "EX011",
+        "type": "user_profile",
+        "format": "json_schema",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1116.2,
+        "error": null,
+        "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"introverted\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我性格比较内向。\"}],\"retrieval_terms\":[\"内向\"],\"relation\":\"new\",\"stre"
+      },
+      {
+        "id": "EX012",
+        "type": "user_profile",
+        "format": "native_json",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1055.9,
+        "error": null,
+        "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"interests\",\"value\":\"music\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我平时很喜欢听音乐。\"}],\"retrieval_terms\":[\"music\"],\"relation\":\"new\",\"strength\":\"exp"
+      },
+      {
+        "id": "EX012",
+        "type": "user_profile",
+        "format": "json_object",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1053.6,
+        "error": null,
+        "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"interests\",\"value\":\"music\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我平时很喜欢听音乐。\"}],\"retrieval_terms\":[\"music\"],\"relation\":\"new\",\"strength\":\"exp"
+      },
+      {
+        "id": "EX012",
+        "type": "user_profile",
+        "format": "json_schema",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1052.9,
+        "error": null,
+        "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"interests\",\"value\":\"music\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"我平时很喜欢听音乐。\"}],\"retrieval_terms\":[\"music\"],\"relation\":\"new\",\"strength\":\"exp"
+      },
+      {
+        "id": "EX019",
+        "type": "companionship_preference",
+        "format": "native_json",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1259.7,
+        "error": null,
+        "raw_head": "{\"candidates\":[{\"kind\":\"companionship_preference\",\"payload\":{\"preference_type\":\"strategy_preference\",\"preference_value\":\"listen\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"以后先听我把话说完。\"}],\"retrieval_terms\":[\""
+      },
+      {
+        "id": "EX019",
+        "type": "companionship_preference",
+        "format": "json_object",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1538.6,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后先听我把话说完。\"}], \"retrie"
+      },
+      {
+        "id": "EX019",
+        "type": "companionship_preference",
+        "format": "json_schema",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1538.8,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后先听我把话说完。\"}], \"retrie"
+      },
+      {
+        "id": "EX020",
+        "type": "companionship_preference",
+        "format": "native_json",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1709.4,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"communication_style\", \"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后聊旅行时，希望你回复详细一点。\"}]"
+      },
+      {
+        "id": "EX020",
+        "type": "companionship_preference",
+        "format": "json_object",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1699.8,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"communication_style\", \"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后聊旅行时，希望你回复详细一点。\"}]"
+      },
+      {
+        "id": "EX020",
+        "type": "companionship_preference",
+        "format": "json_schema",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1699.7,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"communication_style\", \"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后聊旅行时，希望你回复详细一点。\"}]"
+      },
+      {
+        "id": "EX022",
+        "type": "companionship_preference",
+        "format": "native_json",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1554.9,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"next_step\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后给我一些下一步建议吧。\"}], \""
+      },
+      {
+        "id": "EX022",
+        "type": "companionship_preference",
+        "format": "json_object",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1558.8,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"next_step\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后给我一些下一步建议吧。\"}], \""
+      },
+      {
+        "id": "EX022",
+        "type": "companionship_preference",
+        "format": "json_schema",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1557.0,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"companionship_preference\", \"payload\": {\"preference_type\": \"strategy_preference\", \"preference_value\": \"next_step\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后给我一些下一步建议吧。\"}], \""
+      },
+      {
+        "id": "EX029",
+        "type": "interaction_boundary",
+        "format": "native_json",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1619.6,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"interaction_boundary\", \"payload\": {\"boundary_type\": \"topic_restriction\", \"topic_key\": \"家庭\", \"boundary_value\": \"家庭\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后请别主动聊我的家庭。\"}], "
+      },
+      {
+        "id": "EX029",
+        "type": "interaction_boundary",
+        "format": "json_object",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1619.2,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"interaction_boundary\", \"payload\": {\"boundary_type\": \"topic_restriction\", \"topic_key\": \"家庭\", \"boundary_value\": \"家庭\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后请别主动聊我的家庭。\"}], "
+      },
+      {
+        "id": "EX029",
+        "type": "interaction_boundary",
+        "format": "json_schema",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1622.4,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"interaction_boundary\", \"payload\": {\"boundary_type\": \"topic_restriction\", \"boundary_value\": \"家庭\", \"topic_key\": \"家庭\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后请别主动聊我的家庭。\"}], "
+      },
+      {
+        "id": "EX030",
+        "type": "interaction_boundary",
+        "format": "native_json",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1473.9,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"interaction_boundary\", \"payload\": {\"boundary_type\": \"behavior_restriction\", \"boundary_value\": \"打断说话\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后别打断我说话。\"}], \"retrieval_terms\""
+      },
+      {
+        "id": "EX030",
+        "type": "interaction_boundary",
+        "format": "json_object",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1464.7,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"interaction_boundary\", \"payload\": {\"boundary_type\": \"behavior_restriction\", \"boundary_value\": \"打断说话\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后别打断我说话。\"}], \"retrieval_terms\""
+      },
+      {
+        "id": "EX030",
+        "type": "interaction_boundary",
+        "format": "json_schema",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1465.3,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"interaction_boundary\", \"payload\": {\"boundary_type\": \"behavior_restriction\", \"boundary_value\": \"打断说话\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后别打断我说话。\"}], \"retrieval_terms\""
+      },
+      {
+        "id": "EX037",
+        "type": "memory_operation_preference",
+        "format": "native_json",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1481.2,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"memory_operation_preference\", \"payload\": {\"operation\": \"avoid_recording\", \"target\": \"家庭信息\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后不要记录我的家庭信息。\"}], \"retrieval_terms\": [\"家庭"
+      },
+      {
+        "id": "EX037",
+        "type": "memory_operation_preference",
+        "format": "json_object",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1480.6,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"memory_operation_preference\", \"payload\": {\"operation\": \"avoid_recording\", \"target\": \"家庭信息\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后不要记录我的家庭信息。\"}], \"retrieval_terms\": [\"家庭"
+      },
+      {
+        "id": "EX037",
+        "type": "memory_operation_preference",
+        "format": "json_schema",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1497.0,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"memory_operation_preference\", \"payload\": {\"operation\": \"avoid_recording\", \"target\": \"家庭信息\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后不要记录我的家庭信息。\"}], \"retrieval_terms\": [\"家庭"
+      },
+      {
+        "id": "EX038",
+        "type": "memory_operation_preference",
+        "format": "native_json",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1462.2,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"memory_operation_preference\", \"payload\": {\"operation\": \"allow_recording\", \"target\": \"学习信息\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后可以记录我的学习信息。\"}], \"retrieval_terms\": [\"学习"
+      },
+      {
+        "id": "EX038",
+        "type": "memory_operation_preference",
+        "format": "json_object",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1459.5,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"memory_operation_preference\", \"payload\": {\"operation\": \"allow_recording\", \"target\": \"学习信息\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后可以记录我的学习信息。\"}], \"retrieval_terms\": [\"学习"
+      },
+      {
+        "id": "EX038",
+        "type": "memory_operation_preference",
+        "format": "json_schema",
+        "status": 200,
+        "finish_reason": "stop",
+        "raw_json_valid": true,
+        "parse_ok": true,
+        "semantic_pass": true,
+        "candidate_count": 1,
+        "latency_ms": 1458.1,
+        "error": null,
+        "raw_head": "{\"candidates\": [{\"kind\": \"memory_operation_preference\", \"payload\": {\"operation\": \"allow_recording\", \"target\": \"学习信息\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后可以记录我的学习信息。\"}], \"retrieval_terms\": [\"学习"
+      }
+    ]
+  }
+}

@@ -1,0 +1,4260 @@
+{
+  "reviewer": "未署名",
+  "exported": "2026-10-13T12:52:44.749Z",
+  "results": [
+    {
+      "id": "train_conv_004300_t3",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "不太想出门，连以前约好的饭局都推了"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "agreeable",
+          "quote": "有点想找人说话，但又怕显得自己很麻烦"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004655_t23",
+      "emotion": "helplessness",
+      "evidence": [
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "嗯，谢谢"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_001667_t11",
+      "emotion": "sadness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "刚开一把就被队友一句话搞得有点不想玩了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_007937_t27",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "圈子一下子小了很多"
+        },
+        {
+          "dimension": "interests",
+          "label": "social",
+          "quote": "想找老朋友聊聊"
+        },
+        {
+          "dimension": "style",
+          "label": "direct",
+          "quote": "直接发就行"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005896_t11",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "怕自己说多了反而显得我事儿多，显得我不懂事"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "你能不能先别急着问我怎么做啊"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003976_t9",
+      "emotion": "shame",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我最近好像有点把生活过成只有复习了"
+        },
+        {
+          "dimension": "interests",
+          "label": "study_exam",
+          "quote": "备考就是得拼的"
+        },
+        {
+          "dimension": "style",
+          "label": "colloquial",
+          "quote": "别提了，我现在哪还有心思管那些"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003881_t13",
+      "emotion": "pride",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "reading_writing",
+          "quote": "我写的东西，核心冲突是有的，但表达方式确实偏文学化一些"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "open",
+          "quote": "我确实需要把这两者分开看"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_001762_t1",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "同事交接没交完整，我这两天一直在补位，项目又有点往后拖"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003815_t5",
+      "emotion": "gratitude",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "听你这么说，心里确实踏实多了，至少知道不是我自己想太多，也不是真的被彻底踢出局了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_006828_t3",
+      "emotion": "helplessness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "又怕打扰人家。以前发个消息就完事，这次怎么都不太敢动手"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005714_t7",
+      "emotion": "care",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "agreeable",
+          "quote": "怕打扰到她。但我就是放心不下，怕她那边其实挺孤单的"
+        },
+        {
+          "dimension": "interests",
+          "label": "social",
+          "quote": "最近老是想找个由头把大家重新聚起来，哪怕就吃个便饭也行"
+        },
+        {
+          "dimension": "style",
+          "label": "direct",
+          "quote": "你觉得这样直接点会不会太冒失？"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005916_t11",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "怕她觉得我这个人是不是太难搞了"
+        },
+        {
+          "dimension": "style",
+          "label": "low_emotional_expression",
+          "quote": "我表面装得挺淡的"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005488_t11",
+      "emotion": "neutral",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "我现在心里挺平静的，也没那么慌了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004567_t7",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "career_development",
+          "quote": "担心的是，万一这次又没过，我是不是又会在同样的地方卡壳😔 有没有什么方法能让我现在就开始准备，下次遇到类似情况不会又手足无措？"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005184_t9",
+      "emotion": "anger",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "平时挺不爱跟生人凑热闹"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_002834_t19",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "咬咬牙也就扛过去了"
+        },
+        {
+          "dimension": "style",
+          "label": "indirect",
+          "quote": "邮件倒是想过，但总觉得先发制人显得有点斤斤计较"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "不确定"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004862_t5",
+      "emotion": "shame",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "专门腾出个晚上，把考纲后面那个我从来没啃过的章节给过了一遍"
+        },
+        {
+          "dimension": "interests",
+          "label": "study_exam",
+          "quote": "做完一套模拟题，错了好多题"
+        },
+        {
+          "dimension": "style",
+          "label": "colloquial",
+          "quote": "唉，你这么说我还挺不好意思的"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_001966_t13",
+      "emotion": "fear",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "我还行，就是大家说话都小心翼翼的，反而更让人喘不过气。"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "agreeable",
+          "quote": "现在先别分析，也别给方案，你听我把这些担心说出来就好。"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005674_t7",
+      "emotion": "gratitude",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "我甚至刚才都有点想…算了，不说了"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005823_t17",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "把身体发出的警告，转化成生活节奏调整的信号，这比单纯治好膝盖更有价值"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004109_t9",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "career_development",
+          "quote": "私下里已经悄悄更新了一下简历，也留意着外面一些新的机会了"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "心里踏实了不少，觉得不管那边结果怎么样，自己手里现在是有底的"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005667_t7",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "本来想周末能推进一部分的，现在又得重新排时间"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "心里那块石头确实松了一点"
+        },
+        {
+          "dimension": "style",
+          "label": "detailed",
+          "quote": "那个失误之前，合作方那边对交付内容的要求其实悄悄变过一次"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "agreeable",
+          "quote": "不想显得像在甩锅"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004553_t9",
+      "emotion": "mixed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "理智上知道不该这么想"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005391_t9",
+      "emotion": "joy",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "白天上班的时候还好，脑子没那么容易钻进去。但一到了晚上，特别是快睡着那会儿，就会开始回放白天打的那几把，越想越觉得别扭。"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004978_t17",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "style",
+          "label": "colloquial",
+          "quote": "别跟我整这些有的没的"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005701_t23",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "怕发出去之后没人接住，那种感觉特别空"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003845_t7",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "art_design",
+          "quote": "画同人图"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_007172_t3",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "白天还能按计划往前赶，晚上就容易一遍遍复盘"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005157_t15",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "瞒着家里，连最近几次面试没过都没提，自己偷偷做了点准备"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "偷偷把简历重新整理了一遍，也列了个更现实的薪资范围"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "就是瞒着家里"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "不用急着给这段经历下结论"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004822_t19",
+      "emotion": "joy",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "三年坚持下来，身体给出的反馈不会骗人"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "心里有数了——就算最坏的情况真来了"
+        },
+        {
+          "dimension": "interests",
+          "label": "sports_fitness",
+          "quote": "跑了三年的训练记录app"
+        },
+        {
+          "dimension": "style",
+          "label": "rational",
+          "quote": "把最坏的情况都提前兜住了"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005073_t3",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "心里老是打鼓，有点慌"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004666_t15",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "周末基本也不出门社交"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "清空之后确实轻松多了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005508_t15",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "open",
+          "quote": "朋友约我去尝试些没做过的事，比如上次那个什么沉浸式戏剧，我虽然完全不懂规则，但还是去了，觉得挺新鲜的"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005928_t19",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "不是那种一被卡住就慌的人，该准备的还是会准备"
+        },
+        {
+          "dimension": "interests",
+          "label": "career_development",
+          "quote": "怕错过别的吧。这个空窗要是再拖下去，我连自己还能不能接住新机会都开始怀疑了"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004939_t15",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "现在就是觉得不打了反而轻松"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004856_t19",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我这边也在往后退"
+        },
+        {
+          "dimension": "style",
+          "label": "low_emotional_expression",
+          "quote": "我就想看看，如果我不那么用力了"
+        },
+        {
+          "dimension": "interests",
+          "label": "music",
+          "quote": "地铁上刷到一个之前收藏的乐队发了新歌"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005599_t11",
+      "emotion": "pride",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "连室友喊我吃饭我都不怎么应，就觉得谁也不找我的时候最舒服"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "文档全是我一个周末一个周末熬出来的"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "assertive",
+          "quote": "争肯定是要争的"
+        },
+        {
+          "dimension": "style",
+          "label": "detailed",
+          "quote": "把之前我独立负责的那几块重新列个清单"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_006982_t1",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "感觉像自己一个人卡在外面"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_006445_t3",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "每个决定都像是只能自己扛着，想来想去也没有结果"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004530_t13",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "conservative",
+          "quote": "怕到时候领导那边情况变了，我这边又得被动"
+        }
+      ],
+      "items": [
+        {
+          "v": "不确定"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004275_t17",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我试着像以前那样正常聊，没追问也没提这事，想着大家忙嘛，别给对方压力。"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "agreeable",
+          "quote": "主动退一步显得我懂事点，也不显得太黏人。"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005800_t19",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "style",
+          "label": "emoji_user",
+          "quote": "😅 你说这是不是注意力被挤占了？"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004657_t15",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我一般不轻易加新人的，怕麻烦，也怕到时候又处不来"
+        },
+        {
+          "dimension": "style",
+          "label": "low_emotional_expression",
+          "quote": "算了吧，不用编"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004591_t17",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我最近练得挺拼的，就是怕自己一停下来，之前那些坚持都白搭了"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "你就跟我说，那个时间点的读数到底准不准？"
+        },
+        {
+          "dimension": "interests",
+          "label": "sports_fitness",
+          "quote": "最近练得挺拼的"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005561_t7",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "表面能撑住"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_007119_t3",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "这件事我已经翻来覆去想过好几遍了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005819_t5",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "总忍不住去猜她到底怎么想的，晚上躺在床上翻来覆去地想，越想越觉得不对劲"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005432_t13",
+      "emotion": "fear",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "心里总有个疙瘩"
+        },
+        {
+          "dimension": "interests",
+          "label": "study_exam",
+          "quote": "翻那些科普文章"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005267_t15",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "明明一开始想清楚了，做着做着就乱套"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "听你这么说好像也没那么严重"
+        },
+        {
+          "dimension": "style",
+          "label": "colloquial",
+          "quote": "谢啦，今天聊得还挺顺的"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_007194_t15",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "我这会儿倒不慌了，就想听清楚点儿"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004325_t9",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "agreeable",
+          "quote": "怕对方觉得我没事找事"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005186_t43",
+      "emotion": "surprise",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我平时真不是那种爱跟人打交道的人，每天下了班就想一个人待着，手机都静音"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005601_t13",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我上周已经悄悄把每天的刷题量从八十道减到了五十道"
+        },
+        {
+          "dimension": "interests",
+          "label": "study_exam",
+          "quote": "最近准备教资考试"
+        },
+        {
+          "dimension": "style",
+          "label": "direct",
+          "quote": "你能不能给我个具体的办法"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_002014_t3",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "career_development",
+          "quote": "看看外面的机会了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_002291_t3",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "好像我说的话都掉进了黑洞，没人接住，也没人回应"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_006629_t13",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "我很难把这次检查只看成一次普通确认"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005954_t5",
+      "emotion": "sadness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "觉得自己怎么连这点事都扛不住，是不是太矫情了"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_007978_t29",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "一空下来就又开始比对各种可能"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "白天续水、下楼那套照旧"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "先这样停一下就行"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005633_t17",
+      "emotion": "fear",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "agreeable",
+          "quote": "我真正卡住的，不是怎么约饭，而是我这几天在备忘录里打的那段话"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "删了又写，写了又删"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_008096_t15",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "说开之后我反而觉得能动手了，不像之前一直空转"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004030_t11",
+      "emotion": "mixed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "把之前空出来的那天先标了个问号，没直接定死"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "如果最后真的走不到那一步，我这边也留了退路"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "agreeable",
+          "quote": "怕一开口气氛就僵了"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005347_t9",
+      "emotion": "anger",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "不太爱去加那种HR的微信问东问西，总觉得直接看回复就行"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005312_t31",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "extroverted",
+          "quote": "我宁愿跟人说说话，至少感觉没那么孤单"
+        },
+        {
+          "dimension": "interests",
+          "label": "career_development",
+          "quote": "工作那边有个节点卡住了，脑子里全是那些待办事项"
+        },
+        {
+          "dimension": "style",
+          "label": "colloquial",
+          "quote": "你们会不会觉得我这样太“外向”了？明明该安静睡觉的"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_006707_t7",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "study_exam",
+          "quote": "主要还是复习进度吧。我原本想着周三前把这一轮过完，结果这两天看同学都快一大截了，我自己就有点乱套。"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005158_t19",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "每次他回得慢，我表面上没事，心里就会反复琢磨，是不是我哪里做错了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004030_t13",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "如果最后真的走不到那一步，我这边也留了退路"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "把之前空出来的那天先标了个问号，没直接定死"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "嗯，会有一点。"
+        },
+        {
+          "dimension": "style",
+          "label": "rational",
+          "quote": "把退路铺得具体一点"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005450_t9",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "不想打字。其实也不是没话说，就是怕……"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "觉得是在暗示我"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005315_t17",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "我本来想着，万一最后分实在不够看，我是不是应该……算了，还没想好，反正就是觉得挺悬的，怕到时候连个交代都没有。"
+        },
+        {
+          "dimension": "interests",
+          "label": "study_exam",
+          "quote": "最近做模拟题老是掉分，感觉复习方法可能有问题，心里有点打鼓，但又不知道具体哪一步出了岔子。"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "我们就随便聊聊就好，别把事情说得太复杂了。"
+        },
+        {
+          "dimension": "style",
+          "label": "low_emotional_expression",
+          "quote": "我比较喜欢那种碎片化的复习，坐久了反而看不进去。"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005678_t15",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我刚才特意去看了水碗"
+        }
+      ],
+      "items": [
+        {
+          "v": "不确定"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004021_t19",
+      "emotion": "fear",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "听你这么说，我确实没那么慌了"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "已经悄悄准备了点东西"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004712_t7",
+      "emotion": "helplessness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "以前也这样过，那时候也是发了消息没人理，后来自己就慢慢不发了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005266_t9",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "你能不能先别把我这当成什么心理问题分析？我就想随便聊聊怎么把这阵子熬过去，别搞得太沉重了。"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004964_t11",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我其实早把那个旧伤后的恢复计划翻出来看了一眼，没打算全按着来，就是心里有个底"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "casual",
+          "quote": "按自己舒服的节奏走，不跟之前比了"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "行，你不分析我就继续说"
+        },
+        {
+          "dimension": "style",
+          "label": "direct",
+          "quote": "我就是想先把这周的事说完"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005810_t9",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "每天几点干什么都定好了，想这样就能控制住"
+        },
+        {
+          "dimension": "interests",
+          "label": "study_exam",
+          "quote": "我现在还在准备考试"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004158_t7",
+      "emotion": "gratitude",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "谢谢你，感觉没那么堵了。"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004155_t5",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "我其实不太想靠情绪硬扛"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_006595_t3",
+      "emotion": "shame",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "生怕别人觉得我太夸张了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005613_t15",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我就按这个节奏来，不给自己加戏了，先让它自己待着"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005422_t7",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "我倒是没觉得这事儿完全没救"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004311_t3",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "心态放松"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005693_t7",
+      "emotion": "helplessness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "我这几天一直卡在那句话上，翻来覆去地想"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_008118_t9",
+      "emotion": "fear",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "career_development",
+          "quote": "年底绩效和晋升直接被钉死"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005377_t11",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "没特别想吐槽谁"
+        },
+        {
+          "dimension": "style",
+          "label": "low_emotional_expression",
+          "quote": "别给我支招"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "你就别教我怎么跟队友说话了"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003961_t13",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "被你这么一说，好像也没那么紧张了"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我暂时不想聊怎么解决，先把事情说完"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "我暂时不想聊怎么解决，先把事情说完"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005075_t9",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "搞定一个算一个"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005312_t39",
+      "emotion": "sadness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "extroverted",
+          "quote": "其实我有个习惯，就是睡前会跟朋友或者同事聊几句，感觉这样脑子就没那么空，反而容易放下。"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005309_t9",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我其实已经悄悄开始准备一个完全不同的备选方案了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_007740_t15",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "先试一周，再看要不要请假调整"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004002_t3",
+      "emotion": "fear",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "career_development",
+          "quote": "怕这段空窗期越来越长，显得我这段时间什么都没干"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004671_t21",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我这人你知道的，不太敢直接跟他们硬来"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "怕说了又要被念叨一通"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "只要自己心里有数，慢慢来应该问题不大"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004980_t7",
+      "emotion": "helplessness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "心里那块石头稍微松了点儿"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005516_t9",
+      "emotion": "sadness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "老是觉得自己不是在享受，是在打卡完成任务"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "打发什么时间啊"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005757_t11",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "我好像没那么慌了，至少知道不用每次都被推着走"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我好像从上次吵完就一直在躲着不提家里的事"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004018_t7",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "光自己在这儿闷头猜，或者私下找关系好的同事打听，效率太低了，而且容易传成小道消息。"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005378_t15",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我打算明天就试一下，练完再跟你反馈感觉"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005652_t43",
+      "emotion": "gratitude",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "每次面完觉得在往前挪"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "给我点缓冲时间我就能缓过来"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005114_t11",
+      "emotion": "sadness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我一般不习惯打电话问人，都是自己在网上查半天"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005104_t25",
+      "emotion": "care",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "agreeable",
+          "quote": "这个不能拖，拖越久人家心里越没底"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "底线就是别把志愿者折腾得太狼狈"
+        },
+        {
+          "dimension": "style",
+          "label": "detailed",
+          "quote": "越往后越收不住，这才是我这两天一直搁心里过不去的坎儿"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004086_t5",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "心里那块石头算是落了地，没那么慌了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003833_t13",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "今晚确实比前几天好过一点，就是想想接下来慢慢找补那些联系，还是觉得有点累，不过应该还能接受吧"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004797_t13",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "脑子虽然乱，但做事还是有条理的，不然这副业也做不成了"
+        },
+        {
+          "dimension": "style",
+          "label": "colloquial",
+          "quote": "哈哈，你别急着帮我拆方案"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "行，那我就先停在这儿"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004403_t25",
+      "emotion": "gratitude",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "不过我刚才填框架的时候突然想到，之前模拟卷里那种跨章节的题，我是不是也可以直接用这个切换测试？比如卡住了就先放五分钟，回头再串联？这样会不会比硬憋着效率高一点？"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004721_t13",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我妈又把我那点沉默当成是对她不上心了"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "心里翻来覆去想过好几遍"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004674_t9",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "study_exam",
+          "quote": "我习惯把每天开销都记在表格里"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003967_t13",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "先不主动找他们，自己待一阵"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "怕他们真觉得我在闹脾气"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005936_t7",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我特别怕我主动去解释，会显得我还在意，或者让对方觉得我多事"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_001974_t9",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "我现在不想先讨论怎么改行程"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005613_t13",
+      "emotion": "shame",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "听你这么一拆解，我心里那块石头确实松了不少，没那么钻牛角尖了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_006594_t3",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "不想把它聊得像一场心理危机，轻一点就好"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004112_t7",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "不敢大改结构，想着先把能调的细节调完再说"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005803_t7",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我打算先把这两周的每日复习时间固定下来，再根据错题把薄弱章节重新排一遍顺序"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "过两天应该就缓过来了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005847_t13",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "大不了考差一点"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004441_t5",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "想通这点反而没那么堵了"
+        },
+        {
+          "dimension": "interests",
+          "label": "study_exam",
+          "quote": "备考的事本来就压着"
+        },
+        {
+          "dimension": "interests",
+          "label": "pets",
+          "quote": "家里那只猫这几天一直躲在柜子底下不出来"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {},
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005851_t9",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "conservative",
+          "quote": "就老老实实按老套路游了两组"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "心里空落落的"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "casual",
+          "quote": "不折腾，不卷，就跟着自己的呼吸走"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004726_t9",
+      "emotion": "mixed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "每个任务都标了截止时间和预计耗时"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "心里那块石头好像落地了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005466_t27",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "我这人就是容易想多"
+        },
+        {
+          "dimension": "interests",
+          "label": "travel_outdoor",
+          "quote": "周六爬山"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_006982_t3",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "群里又不好直接说，几次想问清楚又忍住"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_007172_t5",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "白天还能按计划往前赶，晚上就容易一遍遍复盘"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005078_t13",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我好像只有这一个聊得来的朋友了。以前大学那会儿，周末还能约人打球、吃饭，现在大家各忙各的，我发消息过去经常石沉大海。"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004617_t5",
+      "emotion": "sadness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我发了几条消息都没人接，感觉挺尴尬的"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "心里还是会堵一下"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "你别教我怎么观察、怎么找话题了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005366_t45",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "每次老师纠正别人我都觉得在暗示我，烦死了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005992_t3",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "最近这种不确定性已经不是一次两次了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_007265_t5",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "觉得自己这边太空了"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004631_t5",
+      "emotion": "mixed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "昨天刚把准备材料重新捋了一遍"
+        },
+        {
+          "dimension": "interests",
+          "label": "career_development",
+          "quote": "方向就是之前实习对口的那个赛道"
+        },
+        {
+          "dimension": "style",
+          "label": "direct",
+          "quote": "你给个具体点的建议呗"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_006085_t5",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "我特别怕再次被否定，像是这次如果也没被选上，就证明我根本转不进互联网；所以我明知道该继续投，还是会把这次结果想得很严重"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004171_t7",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "sports_fitness",
+          "quote": "最近跑了两三次，腿有点发沉"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005499_t31",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "嗯，你说的对"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_006263_t3",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "把请假和搬家安排都排好了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005036_t9",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "手指头悬在屏幕上方半天，愣是不知道往哪边滑"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005588_t19",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "就剩我一个人"
+        },
+        {
+          "dimension": "interests",
+          "label": "study_exam",
+          "quote": "改那个项目"
+        },
+        {
+          "dimension": "interests",
+          "label": "programming_technology",
+          "quote": "改那个项目"
+        },
+        {
+          "dimension": "style",
+          "label": "high_emotional_expression",
+          "quote": "憋得慌"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004661_t23",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "games",
+          "quote": "现在变成一打开就停不下来了😔"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003856_t27",
+      "emotion": "joy",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "我有时候不是怕自己跑不快，是怕别人看出来我是不是坚持不下去了，就，每次训练完都忍不住想别人怎么想。"
+        },
+        {
+          "dimension": "style",
+          "label": "colloquial",
+          "quote": "差点没憋住笑。"
+        },
+        {
+          "dimension": "interests",
+          "label": "sports_fitness",
+          "quote": "下周我打算固定个时间骑骑，就当换个节奏吧。"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004085_t7",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "心里那根弦倒是松下来了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003769_t5",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "听你这么一说，心里确实松快多了，好像没那么纠结了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_006417_t7",
+      "emotion": "fear",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "我就是不敢把这个念头讲出来"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004117_t3",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "这件事已经在脑子里转过很多次了，有时候晚上躺在床上反而更清醒"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003584_t13",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "做事习惯有个计划"
+        },
+        {
+          "dimension": "interests",
+          "label": "career_development",
+          "quote": "担心影响后面工作"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004269_t3",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "sports_fitness",
+          "quote": "刚办完健身卡，想着把节奏理清楚"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_007819_t5",
+      "emotion": "shame",
+      "evidence": [
+        {
+          "dimension": "style",
+          "label": "direct",
+          "quote": "直接在家里群里把话挑明了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005057_t7",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "有底线、有后手"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005157_t9",
+      "emotion": "joy",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "瞒着家里，连最近几次面试没过都没提，自己偷偷做了点准备"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "偷偷把简历重新整理了一遍，也列了个更现实的薪资范围"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003890_t7",
+      "emotion": "pride",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "没那么紧绷了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003826_t11",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "study_exam",
+          "quote": "最近那个阶段测验出分了，比我想的低太多了，有点烦。"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "你要是后面想追问的话，也麻烦别一下子抛好几个问题出来。"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004787_t5",
+      "emotion": "care",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "agreeable",
+          "quote": "不太想在这种安排上跟她起冲突"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_006457_t3",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "总觉得它可能只是暂时的，所以还是会反复去搜"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005007_t19",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "career_development",
+          "quote": "下个月要交一个作品集，想拿去试试那边的实习"
+        },
+        {
+          "dimension": "interests",
+          "label": "study_exam",
+          "quote": "下个月要交一个作品集"
+        },
+        {
+          "dimension": "style",
+          "label": "low_emotional_expression",
+          "quote": "你能不能别每次都分析得这么深啊"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_007980_t5",
+      "emotion": "anger",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "我这会儿不想听怎么谈、怎么改节奏。我就是想先把这事说完，你听我说就行。"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005857_t11",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我平时做事从来不打无准备之仗的"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004989_t29",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "周五晚上我就把新方向大概理了个一二三，今天该干嘛心里有数"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "行，就骂骂这该死的项目"
+        },
+        {
+          "dimension": "interests",
+          "label": "study_exam",
+          "quote": "周五晚上理方向的时候，顺手把下周一要交的初稿大纲也存了备份"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005255_t7",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "conservative",
+          "quote": "找个最稳妥的说法，别把关系搞僵"
+        },
+        {
+          "dimension": "interests",
+          "label": "career_development",
+          "quote": "职场里拒绝额外任务"
+        },
+        {
+          "dimension": "style",
+          "label": "low_emotional_expression",
+          "quote": "别先给我支招"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004298_t5",
+      "emotion": "anger",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "games",
+          "quote": "删了游戏又装回来，来回折腾好几次了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005218_t11",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "今天跟你聊完，我心里那块石头感觉轻了不少"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005260_t21",
+      "emotion": "joy",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "pets",
+          "quote": "我养的那只猫最近总爱趴我旁边。昨晚它居然自己跑到客厅沙发上，平时都不下去的，就那样看着我。"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004900_t11",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我现在真的不想再这么犹豫了"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "casual",
+          "quote": "随便定了个周六早上的时间"
+        },
+        {
+          "dimension": "style",
+          "label": "direct",
+          "quote": "别绕弯子了，直接告诉我一个具体能做的动作"
+        },
+        {
+          "dimension": "style",
+          "label": "high_emotional_expression",
+          "quote": "心里挺不是滋味，但脑子里全是那些没做成的事"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005827_t11",
+      "emotion": "mixed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "我怕我这种状态，是不是已经持续很久了"
+        },
+        {
+          "dimension": "style",
+          "label": "colloquial",
+          "quote": "哎你别给我列一二三四了"
+        },
+        {
+          "dimension": "style",
+          "label": "direct",
+          "quote": "你能不能先别急着开导我"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004942_t9",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "脑子倒是没那么乱了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005881_t11",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "嗯，框架那个办法我想了想，好像也还行，回头可以试试。"
+        },
+        {
+          "dimension": "style",
+          "label": "colloquial",
+          "quote": "哎，先不说这么丧的，我们就随便聊聊"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004011_t9",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我本来想按时间线一步步推进"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "不用怀疑当时的决定"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004942_t5",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "我就一直琢磨到现在"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_008173_t11",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "工作上有个结果还卡着，夜里一醒就忍不住往那儿想"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_007425_t9",
+      "emotion": "sadness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "自己总像最后才被通知的那个，明明也在一起生活，却没有被算进去"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004328_t7",
+      "emotion": "fear",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "连最亲近的朋友我都只字未提"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005723_t9",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "assertive",
+          "quote": "把家里的安排全推了，就为了专心搞这个事，连我妈劝我都直接顶回去了"
+        },
+        {
+          "dimension": "interests",
+          "label": "sports_fitness",
+          "quote": "还是打球吧，今晚天气不错，我准备去楼下活动活动"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "行了，别分析了，我心里有底"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005222_t17",
+      "emotion": "gratitude",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "心里没什么大波澜"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003897_t7",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "怕显得我太敏感，把气氛搞僵"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005186_t49",
+      "emotion": "gratitude",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我平时真不是那种爱跟人打交道的人，每天下了班就想一个人待着，手机都静音"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003902_t7",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "games",
+          "quote": "下班回家啥也不干就想打开电脑"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "agreeable",
+          "quote": "怕显得我小气"
+        },
+        {
+          "dimension": "style",
+          "label": "colloquial",
+          "quote": "不是，你别帮我找补"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "不确定"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004742_t5",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "我这两天其实一直卡在另一个地方——不是钱，也不是那三天。我是怕我如果这次再明确拒绝或者抱怨，他们会觉得我不知好歹，觉得他们花了钱费了心我还这个态度……我知道这听起来挺矫情的，但每次想到这个我就特别纠结，明明事情本身已经定了，我还在反复琢磨这个。"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005464_t17",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "sports_fitness",
+          "quote": "训练完腿特别酸"
+        },
+        {
+          "dimension": "style",
+          "label": "direct",
+          "quote": "别再让我猜了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_006482_t5",
+      "emotion": "mixed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "我其实一直担心，他那句话并不只是误会，而是在暗示对我有不满。只是这层意思我不太确定，也一直没把完整的话问出来，所以才不知道该不该主动聊。"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005970_t3",
+      "emotion": "mixed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "至少不用把一次偷懒直接判成失败"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005419_t9",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "周末两天基本没跟人说过几句话，有点闷。"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "你帮我理理我到底在犹豫什么，还有具体该先找谁聊？"
+        },
+        {
+          "dimension": "style",
+          "label": "detailed",
+          "quote": "你心里那个前同事，最近有没有什么让你想起他的具体小事？"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004337_t11",
+      "emotion": "shame",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我之前一直觉得如果没把每件事都做得很完美，那就等于没做好"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004970_t11",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "我现在心里还是七上八下的，总忍不住去猜，万一到时候他们还是没给，或者给了也不对，那我岂不是更被动？这种想太多的感觉真挺烦人的，明明事情还没到那一步呢。"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005078_t15",
+      "emotion": "loneliness",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "sports_fitness",
+          "quote": "我前阵子中断了训练，现在恢复练了，结果体能掉得比我想象中严重太多了，练完腿都发软"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005251_t9",
+      "emotion": "anger",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我昨晚特意把这几天它的饮食量、排便情况还有精神状态都记在了手机备忘录里"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "assertive",
+          "quote": "你能不能帮我把最坏和最好的两种情况都列出来？"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005135_t7",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "怕自己情绪没准备好接不住他"
+        },
+        {
+          "dimension": "style",
+          "label": "detailed",
+          "quote": "需要一个清晰的选项对比"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "我特别想确认他到底在想什么"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005224_t5",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "career_development",
+          "quote": "年底的绩效评级，甚至把明年那个晋升名额给搅黄了"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005060_t49",
+      "emotion": "gratitude",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我这边时间被挤得没地方放自己的事"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004063_t19",
+      "emotion": "anger",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "事后总会复盘，让自己对原来的判断开始没那么确定"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "没之前那么堵了"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "agreeable",
+          "quote": "不需要那么完美，我只要自己舒服就行"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004782_t15",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "我现在脑子里全是下周那个事，反复想他们会怎么提，我会怎么接，万一我说错了怎么办，越想越紧张，今晚估计又得失眠了，感觉整个人都被这种不确定给耗干了，真的很烦。"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004962_t9",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "conservative",
+          "quote": "我下夜班回去都十点了，合着我是来当背景板的"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "行，这个说法倒是能糊弄过去"
+        },
+        {
+          "dimension": "interests",
+          "label": "games",
+          "quote": "打打排位，平时不碰了"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005890_t17",
+      "emotion": "fear",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我就想知道，接下来这半天我具体该怎么做？"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003812_t15",
+      "emotion": "gratitude",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "现在回想起来，我好像把这件事想得太严重了"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "怕说出来像是在抱怨，不提又怕他以为我无所谓"
+        },
+        {
+          "dimension": "style",
+          "label": "detailed",
+          "quote": "我写的时候还在斟酌要不要提，怕说出来像是在抱怨，不提又怕他以为我无所谓"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005013_t29",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "看着自己画出来的东西，会突然愣住"
+        },
+        {
+          "dimension": "style",
+          "label": "high_emotional_expression",
+          "quote": "心里空落落的，说不上来"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004835_t15",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "casual",
+          "quote": "我平时比较随性，计划被打乱了反而有点慌。"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004372_t3",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "连再开口问都不敢。你可以问，我慢慢说。"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005878_t7",
+      "emotion": "sadness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "别人随口一句“这里再调调”我就忍不住反复琢磨"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_008213_t3",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "我老忍不住去比"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004678_t15",
+      "emotion": "care",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "能这么快地把心态调整过来，感觉你对自己的训练节奏挺有把握的"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005318_t13",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "不太想特意去社交"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005555_t15",
+      "emotion": "relaxed",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我这个人做事比较喜欢提前安排妥当，不想让事情悬着"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005132_t17",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "introverted",
+          "quote": "好像身边没有一个人能让我好好说两句心里话的感觉"
+        },
+        {
+          "dimension": "interests",
+          "label": "pets",
+          "quote": "我家猫前两天体检"
+        },
+        {
+          "dimension": "style",
+          "label": "brief",
+          "quote": "行，不绕了"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_005455_t5",
+      "emotion": "fear",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "不管多晚我发出去，你都会接住，不像他那样让人猜来猜去"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004900_t15",
+      "emotion": "gratitude",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "emotionally_stable",
+          "quote": "能意识到这一点，说明你并没有被情绪淹没，而是看清了情绪的来源。"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004928_t19",
+      "emotion": "sadness",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "casual",
+          "quote": "草稿纸上写得跟鬼画符一样，基本不整理"
+        },
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "把那两三道拿不准的题单独拎出来"
+        },
+        {
+          "dimension": "style",
+          "label": "detailed",
+          "quote": "能举个最近让你特别“栽”的典型例子吗？说说你当时的思路是怎么走的，以及后来发现正确的切入点在哪里"
+        }
+      ],
+      "items": [
+        {
+          "v": "引用不属实"
+        },
+        {
+          "v": "成立"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003789_t9",
+      "emotion": "neutral",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "sensitive",
+          "quote": "怕自己状态不好去打扰人"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_008118_t15",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "协调再多也不显眼，难看倒容易被记住，跟年底绑在一起确实扎人"
+        },
+        {
+          "dimension": "interests",
+          "label": "career_development",
+          "quote": "年底绩效和晋升直接被钉死"
+        }
+      ],
+      "items": [
+        {
+          "v": "单次提及不足"
+        },
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003797_t7",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "art_design",
+          "quote": "我现在做的主要是拼布，就是那种布块拼接的。"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004529_t5",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "conservative",
+          "quote": "怕锁死了到时候又得赔钱，还不如先干等着看情况"
+        }
+      ],
+      "items": [
+        {
+          "v": "不确定"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_004861_t15",
+      "emotion": "anxiety",
+      "evidence": [
+        {
+          "dimension": "personality_traits",
+          "label": "high_conscientiousness",
+          "quote": "我打算先把demo核心逻辑跑通，之前那些想法先放放，等demo稳了再找机会提"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    },
+    {
+      "id": "train_conv_003777_t5",
+      "emotion": "sadness",
+      "evidence": [
+        {
+          "dimension": "interests",
+          "label": "pets",
+          "quote": "养了两年猫"
+        }
+      ],
+      "items": [
+        {
+          "v": "成立"
+        }
+      ]
+    }
+  ]
+}

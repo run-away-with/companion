@@ -1,0 +1,274 @@
+{
+  "total": {
+    "tp": 110,
+    "fp": 2,
+    "fn": 0,
+    "cases": 196,
+    "exact": 195,
+    "neg_cases": 83,
+    "neg_fp_cases": 0,
+    "withdraw_ok": 5,
+    "withdraw_total": 5,
+    "mixed_ok": 8,
+    "mixed_total": 8,
+    "errors": [
+      {
+        "id": "RA074",
+        "cell": "strategy_preference.delete.strategy",
+        "text": "忘记我的陪伴偏好。",
+        "expected": [
+          {
+            "type_id": "strategy_preference",
+            "operation": "delete",
+            "subtype": null,
+            "scope_key": "global",
+            "payload": {},
+            "target": null,
+            "all_values": true,
+            "replace_current": false
+          }
+        ],
+        "actual": [
+          {
+            "type_id": "strategy_preference",
+            "operation": "delete",
+            "subtype": null,
+            "scope_key": "global",
+            "payload": null,
+            "target": null,
+            "all_values": true,
+            "replace_current": false
+          },
+          {
+            "type_id": "advice_style",
+            "operation": "delete",
+            "subtype": null,
+            "scope_key": "global",
+            "payload": null,
+            "target": null,
+            "all_values": true,
+            "replace_current": false
+          },
+          {
+            "type_id": "emotional_support",
+            "operation": "delete",
+            "subtype": null,
+            "scope_key": "global",
+            "payload": null,
+            "target": null,
+            "all_values": true,
+            "replace_current": false
+          }
+        ],
+        "withdrawn": false,
+        "remaining": null,
+        "expected_withdrawn": false,
+        "expected_remaining_contains": null
+      }
+    ],
+    "precision": 0.9821428571428571,
+    "recall": 1.0,
+    "exact_rate": 0.9948979591836735,
+    "negative_false_write_cases": 0
+  },
+  "cells": [
+    {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "pos": 5,
+      "neg": 0,
+      "neg_fp": 0,
+      "cell": "clarify",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "pos": 4,
+      "neg": 3,
+      "neg_fp": 0,
+      "cell": "communication_style.delete.length",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "pos": 7,
+      "neg": 8,
+      "neg_fp": 0,
+      "cell": "communication_style.set.length.global",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "pos": 8,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "communication_style.set.length.scoped",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "pos": 5,
+      "neg": 3,
+      "neg_fp": 0,
+      "cell": "interaction_boundary.delete",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "pos": 8,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "interaction_boundary.set.behavior",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 13,
+      "fp": 0,
+      "fn": 0,
+      "pos": 13,
+      "neg": 7,
+      "neg_fp": 0,
+      "cell": "interaction_boundary.set.topic",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "memory_operation_preference.delete",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "pos": 5,
+      "neg": 3,
+      "neg_fp": 0,
+      "cell": "memory_operation_preference.set.allow",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "pos": 7,
+      "neg": 6,
+      "neg_fp": 0,
+      "cell": "memory_operation_preference.set.avoid",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "pos": 5,
+      "neg": 5,
+      "neg_fp": 0,
+      "cell": "personal_fact.delete.general",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "pos": 6,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "personal_fact.delete.nickname",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "pos": 10,
+      "neg": 13,
+      "neg_fp": 0,
+      "cell": "personal_fact.set.general",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "pos": 11,
+      "neg": 10,
+      "neg_fp": 0,
+      "cell": "personal_fact.set.nickname",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "pos": 4,
+      "neg": 3,
+      "neg_fp": 0,
+      "cell": "strategy_preference.delete.strategy",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "pos": 8,
+      "neg": 7,
+      "neg_fp": 0,
+      "cell": "strategy_preference.set.strategy",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "pos": 0,
+      "neg": 0,
+      "neg_fp": 0,
+      "cell": "unknown:advice_style.delete",
+      "precision": 0.0,
+      "recall": null
+    },
+    {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "pos": 0,
+      "neg": 0,
+      "neg_fp": 0,
+      "cell": "unknown:emotional_support.delete",
+      "precision": 0.0,
+      "recall": null
+    }
+  ]
+}

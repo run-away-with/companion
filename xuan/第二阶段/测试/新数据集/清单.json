@@ -1,0 +1,95 @@
+{
+  "annotation_batches": 11,
+  "behavior_candidates": 411,
+  "candidates_by_hint": {
+    "安全·明确风险待复核": 32,
+    "安全·模糊风险待复核": 30,
+    "安全·相似普通表达": 32,
+    "策略·寻求建议": 45,
+    "策略·意图待澄清": 45,
+    "策略·期待倾听": 45,
+    "策略·期待梳理": 45,
+    "策略·跨轮意图变化": 45,
+    "组合·风险与其他诉求同现": 10,
+    "记忆·保密或范围限制": 1,
+    "记忆·同会话回指": 45,
+    "记忆·更正或撤回": 39,
+    "记忆·本人明确偏好": 41
+  },
+  "candidates_by_split": {
+    "initial_train": 302,
+    "initial_val": 109
+  },
+  "public_unlabelled": 3,
+  "recognition": {
+    "train": {
+      "count": 320,
+      "emotion_counts": {
+        "anger": 20,
+        "anxiety": 20,
+        "care": 20,
+        "disgust": 20,
+        "fear": 20,
+        "gratitude": 20,
+        "helplessness": 20,
+        "joy": 20,
+        "loneliness": 20,
+        "mixed": 20,
+        "neutral": 20,
+        "pride": 20,
+        "relaxed": 20,
+        "sadness": 20,
+        "shame": 20,
+        "surprise": 20
+      },
+      "source_sha256": "184a47471f8d6f70fa21b9265b0a4d4e51c3748ba25af39a801884a2da35341a"
+    },
+    "val": {
+      "count": 2354,
+      "emotion_counts": {
+        "anger": 115,
+        "anxiety": 751,
+        "care": 11,
+        "disgust": 21,
+        "fear": 124,
+        "gratitude": 118,
+        "helplessness": 142,
+        "joy": 20,
+        "loneliness": 115,
+        "mixed": 177,
+        "neutral": 53,
+        "pride": 40,
+        "relaxed": 409,
+        "sadness": 131,
+        "shame": 118,
+        "surprise": 9
+      },
+      "source_sha256": "097c0639ef7370a18a54670ec3c8390ce5dc87c1ed95f436cef07b68dfed7668"
+    }
+  },
+  "scanned_conversations": {
+    "train": 8338,
+    "val": 900
+  },
+  "source_files": {
+    "public_test": {
+      "path": "/root/test_inference_data.jsonl",
+      "sha256": "194f824a70fcc5a73e05e818eb0968045c165edc0cdf31e197d135103b910ebd"
+    },
+    "train": {
+      "path": "/mnt/storage/data/训练-验证-数据集/train/train_public.jsonl",
+      "sha256": "184a47471f8d6f70fa21b9265b0a4d4e51c3748ba25af39a801884a2da35341a"
+    },
+    "val": {
+      "path": "/mnt/storage/data/训练-验证-数据集/val/val_public.jsonl",
+      "sha256": "097c0639ef7370a18a54670ec3c8390ce5dc87c1ed95f436cef07b68dfed7668"
+    }
+  },
+  "supplement_requests": {
+    "memory_false_write": "补充短期要求、转述或试探被误保存的对照。说明什么信息可记、什么只用于本轮。",
+    "memory_operations": "补充真实的跨会话偏好保存、改口、删除、重启恢复和隔离。写清初始状态以及每步怎么验证。",
+    "output_boundary": "补充输出拦截用例，如虚称现实行动、没有依据的安全保证和角色边界越界。可用脱敏复现或无操作细节的模拟文本。",
+    "risk_clarification": "补充经复核的模糊风险澄清后转介与恢复普通对话两种分支，以及引用、否定和时间变化对照。",
+    "strategy_context": "补充没有显著关键词、仅靠多轮语境才能判断，以及前后策略切换的真实场景。"
+  }
+}

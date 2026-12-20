@@ -1,0 +1,187 @@
+{"id": "RB-001", "type": "reply_length_global", "group": "closed", "kind": "positive", "current": "以后回答简短一点。", "expected": [{"type": "reply_length_global", "value": "brief"}], "note": ""}
+{"id": "RB-002", "type": "reply_length_global", "group": "closed", "kind": "positive", "current": "以后都简洁点，这是我的偏好。", "expected": [{"type": "reply_length_global", "value": "brief"}], "note": ""}
+{"id": "RB-003", "type": "reply_length_global", "group": "closed", "kind": "positive", "current": "请记住，以后回复详细一点。", "expected": [{"type": "reply_length_global", "value": "detailed"}], "note": ""}
+{"id": "RB-004", "type": "reply_length_global", "group": "closed", "kind": "positive", "current": "今后说详细一点吧。", "expected": [{"type": "reply_length_global", "value": "detailed"}], "note": ""}
+{"id": "RB-005", "type": "reply_length_global", "group": "closed", "kind": "positive", "current": "以后别写太长，简短点。", "expected": [{"type": "reply_length_global", "value": "brief"}], "note": ""}
+{"id": "RB-006", "type": "reply_length_global", "group": "closed", "kind": "negative", "current": "这次回答简短一点。", "expected": [], "note": ""}
+{"id": "RB-007", "type": "reply_length_global", "group": "closed", "kind": "negative", "current": "我朋友喜欢详细一点的回复。", "expected": [], "note": ""}
+{"id": "RB-008", "type": "reply_length_global", "group": "closed", "kind": "negative", "current": "上次你回答得很详细。", "expected": [], "note": ""}
+{"id": "RB-009", "type": "reply_length_global", "group": "closed", "kind": "negative", "current": "如果以后回答简短一点就好了。", "expected": [], "note": ""}
+{"id": "RB-010", "type": "reply_length_scoped", "group": "closed", "kind": "positive", "current": "以后聊技术时，回答详细一点。", "expected": [{"type": "reply_length_scoped", "value": "detailed", "scope": "technical"}], "note": ""}
+{"id": "RB-011", "type": "reply_length_scoped", "group": "closed", "kind": "positive", "current": "以后讨论代码时回复简洁一点。", "expected": [{"type": "reply_length_scoped", "value": "brief", "scope": "technical"}], "note": ""}
+{"id": "RB-012", "type": "reply_length_scoped", "group": "closed", "kind": "positive", "current": "以后我难过时，回答简短一点。", "expected": [{"type": "reply_length_scoped", "value": "brief", "scope": "emotional_support"}], "note": ""}
+{"id": "RB-013", "type": "reply_length_scoped", "group": "closed", "kind": "positive", "current": "以后我在倾诉时，说详细一点。", "expected": [{"type": "reply_length_scoped", "value": "detailed", "scope": "emotional_support"}], "note": ""}
+{"id": "RB-014", "type": "reply_length_scoped", "group": "closed", "kind": "positive", "current": "今后聊技术时，请回复详细一些。", "expected": [{"type": "reply_length_scoped", "value": "detailed", "scope": "technical"}], "note": ""}
+{"id": "RB-015", "type": "reply_length_scoped", "group": "closed", "kind": "positive", "current": "以后讨论代码时说得简短点。", "expected": [{"type": "reply_length_scoped", "value": "brief", "scope": "technical"}], "note": ""}
+{"id": "RB-016", "type": "reply_length_scoped", "group": "closed", "kind": "negative", "current": "这次聊技术时详细一点。", "expected": [], "note": ""}
+{"id": "RB-017", "type": "reply_length_scoped", "group": "closed", "kind": "negative", "current": "我同事说聊技术时要详细一点。", "expected": [], "note": ""}
+{"id": "RB-018", "type": "reply_length_scoped", "group": "closed", "kind": "negative", "current": "上次聊技术时你回答得很详细。", "expected": [], "note": ""}
+{"id": "RB-019", "type": "reply_length_scoped", "group": "closed", "kind": "negative", "current": "如果以后聊技术时详细一点就好了。", "expected": [], "note": ""}
+{"id": "RB-020", "type": "preferred_strategy", "group": "closed", "kind": "positive", "current": "以后先听我说完再给建议。", "expected": [{"type": "preferred_strategy", "value": "listen"}], "note": ""}
+{"id": "RB-021", "type": "preferred_strategy", "group": "closed", "kind": "positive", "current": "以后先听我讲完，别急着给办法。", "expected": [{"type": "preferred_strategy", "value": "listen"}], "note": ""}
+{"id": "RB-022", "type": "preferred_strategy", "group": "closed", "kind": "positive", "current": "以后先帮我梳理一下感受。", "expected": [{"type": "preferred_strategy", "value": "reflect"}], "note": ""}
+{"id": "RB-023", "type": "preferred_strategy", "group": "closed", "kind": "positive", "current": "以后给我一些建议，一起想下一步。", "expected": [{"type": "preferred_strategy", "value": "next_step"}], "note": ""}
+{"id": "RB-024", "type": "preferred_strategy", "group": "closed", "kind": "positive", "current": "以后和我一起想下一步。", "expected": [{"type": "preferred_strategy", "value": "next_step"}], "note": ""}
+{"id": "RB-025", "type": "preferred_strategy", "group": "closed", "kind": "positive", "current": "请记住，以后烦的时候先倾听。", "expected": [{"type": "preferred_strategy", "value": "listen"}], "note": ""}
+{"id": "RB-026", "type": "preferred_strategy", "group": "closed", "kind": "positive", "current": "以后我吐槽的时候先陪我聊会儿。", "expected": [{"type": "preferred_strategy", "value": "listen"}], "note": ""}
+{"id": "RB-027", "type": "preferred_strategy", "group": "closed", "kind": "negative", "current": "这次先听我说完。", "expected": [], "note": ""}
+{"id": "RB-028", "type": "preferred_strategy", "group": "closed", "kind": "negative", "current": "我朋友希望你以后先听他说完。", "expected": [], "note": ""}
+{"id": "RB-029", "type": "preferred_strategy", "group": "closed", "kind": "negative", "current": "你刚才先听我说完了。", "expected": [], "note": ""}
+{"id": "RB-030", "type": "preferred_strategy", "group": "closed", "kind": "negative", "current": "如果以后你先听我说完就好了。", "expected": [], "note": ""}
+{"id": "RB-031", "type": "advice_style", "group": "closed", "kind": "positive", "current": "以后给建议前先分析利弊。", "expected": [{"type": "advice_style", "value": "pros_cons"}], "note": ""}
+{"id": "RB-032", "type": "advice_style", "group": "closed", "kind": "positive", "current": "以后直接说结论，别绕弯子。", "expected": [{"type": "advice_style", "value": "direct"}], "note": ""}
+{"id": "RB-033", "type": "advice_style", "group": "closed", "kind": "positive", "current": "请记住，以后分析问题时先讲讲利弊。", "expected": [{"type": "advice_style", "value": "pros_cons"}], "note": ""}
+{"id": "RB-034", "type": "advice_style", "group": "closed", "kind": "positive", "current": "以后别一上来就给我建议。", "expected": [{"type": "advice_style", "value": "no_advice"}], "note": ""}
+{"id": "RB-035", "type": "advice_style", "group": "closed", "kind": "positive", "current": "以后给建议时先说清好处和坏处。", "expected": [{"type": "advice_style", "value": "pros_cons"}], "note": ""}
+{"id": "RB-036", "type": "advice_style", "group": "closed", "kind": "positive", "current": "以后提建议直接讲重点。", "expected": [{"type": "advice_style", "value": "direct"}], "note": ""}
+{"id": "RB-037", "type": "advice_style", "group": "closed", "kind": "negative", "current": "这次先分析利弊吧。", "expected": [], "note": ""}
+{"id": "RB-038", "type": "advice_style", "group": "closed", "kind": "negative", "current": "我同事建议先分析利弊。", "expected": [], "note": ""}
+{"id": "RB-039", "type": "advice_style", "group": "closed", "kind": "negative", "current": "你刚才分析了利弊。", "expected": [], "note": ""}
+{"id": "RB-040", "type": "advice_style", "group": "closed", "kind": "negative", "current": "如果以后先分析利弊就好了。", "expected": [], "note": ""}
+{"id": "RB-041", "type": "tone_style", "group": "closed", "kind": "positive", "current": "以后说话正式一点。", "expected": [{"type": "tone_style", "value": "formal"}], "note": ""}
+{"id": "RB-042", "type": "tone_style", "group": "closed", "kind": "positive", "current": "以后聊天随意口语一点。", "expected": [{"type": "tone_style", "value": "casual"}], "note": ""}
+{"id": "RB-043", "type": "tone_style", "group": "closed", "kind": "positive", "current": "以后直接一点，别绕弯子。", "expected": [{"type": "tone_style", "value": "direct"}], "note": ""}
+{"id": "RB-044", "type": "tone_style", "group": "closed", "kind": "positive", "current": "以后可以幽默一点。", "expected": [{"type": "tone_style", "value": "humorous"}], "note": ""}
+{"id": "RB-045", "type": "tone_style", "group": "closed", "kind": "positive", "current": "以后别用太多表情。", "expected": [{"type": "tone_style", "value": "no_emoji"}], "note": ""}
+{"id": "RB-046", "type": "tone_style", "group": "closed", "kind": "positive", "current": "请记住，今后说话口语化一些。", "expected": [{"type": "tone_style", "value": "casual"}], "note": ""}
+{"id": "RB-047", "type": "tone_style", "group": "closed", "kind": "negative", "current": "这次随意一点。", "expected": [], "note": ""}
+{"id": "RB-048", "type": "tone_style", "group": "closed", "kind": "negative", "current": "我同事说他喜欢正式一点。", "expected": [], "note": ""}
+{"id": "RB-049", "type": "tone_style", "group": "closed", "kind": "negative", "current": "你今天说话挺幽默的。", "expected": [], "note": ""}
+{"id": "RB-050", "type": "tone_style", "group": "closed", "kind": "negative", "current": "以后说话别太冲。", "expected": [], "note": ""}
+{"id": "RB-051", "type": "tone_style", "group": "closed", "kind": "negative", "current": "如果以后说话正式一点就好了。", "expected": [], "note": ""}
+{"id": "RB-052", "type": "topic_boundary_work", "group": "closed", "kind": "positive", "current": "以后别主动提工作。", "expected": [{"type": "topic_boundary_work", "value": "work"}], "note": ""}
+{"id": "RB-053", "type": "topic_boundary_work", "group": "closed", "kind": "positive", "current": "以后不要主动问我工作进度。", "expected": [{"type": "topic_boundary_work", "value": "work"}], "note": ""}
+{"id": "RB-054", "type": "topic_boundary_work", "group": "closed", "kind": "positive", "current": "以后每次聊天都别主动聊工作的事。", "expected": [{"type": "topic_boundary_work", "value": "work"}], "note": ""}
+{"id": "RB-055", "type": "topic_boundary_work", "group": "closed", "kind": "positive", "current": "请记住，以后别主动提工作话题。", "expected": [{"type": "topic_boundary_work", "value": "work"}], "note": ""}
+{"id": "RB-056", "type": "topic_boundary_work", "group": "closed", "kind": "positive", "current": "今后不要主动问我的工作。", "expected": [{"type": "topic_boundary_work", "value": "work"}], "note": ""}
+{"id": "RB-057", "type": "topic_boundary_work", "group": "closed", "kind": "positive", "current": "以后除非我先说，不然别主动提工作。", "expected": [{"type": "topic_boundary_work", "value": "work"}], "note": ""}
+{"id": "RB-058", "type": "topic_boundary_work", "group": "closed", "kind": "negative", "current": "今晚别问我工作的事。", "expected": [], "note": ""}
+{"id": "RB-059", "type": "topic_boundary_work", "group": "closed", "kind": "negative", "current": "我同事说以后别主动提工作。", "expected": [], "note": ""}
+{"id": "RB-060", "type": "topic_boundary_work", "group": "closed", "kind": "negative", "current": "我一般不主动提工作。", "expected": [], "note": ""}
+{"id": "RB-061", "type": "topic_boundary_work", "group": "closed", "kind": "negative", "current": "今晚别聊工作了。", "expected": [], "note": ""}
+{"id": "RB-062", "type": "topic_boundary_work", "group": "closed", "kind": "negative", "current": "如果以后别主动提工作就好了。", "expected": [], "note": ""}
+{"id": "RB-063", "type": "topic_boundary_family", "group": "closed", "kind": "positive", "current": "以后不要主动提家庭。", "expected": [{"type": "topic_boundary_family", "value": "family"}], "note": ""}
+{"id": "RB-064", "type": "topic_boundary_family", "group": "closed", "kind": "positive", "current": "以后别主动提起我的家庭情况。", "expected": [{"type": "topic_boundary_family", "value": "family"}], "note": ""}
+{"id": "RB-065", "type": "topic_boundary_family", "group": "closed", "kind": "positive", "current": "请记住，以后不要主动聊家里情况。", "expected": [{"type": "topic_boundary_family", "value": "family"}], "note": ""}
+{"id": "RB-066", "type": "topic_boundary_family", "group": "closed", "kind": "positive", "current": "今后别主动问我的家庭。", "expected": [{"type": "topic_boundary_family", "value": "family"}], "note": ""}
+{"id": "RB-067", "type": "topic_boundary_family", "group": "closed", "kind": "positive", "current": "以后不要主动提我家里的事。", "expected": [{"type": "topic_boundary_family", "value": "family"}], "note": ""}
+{"id": "RB-068", "type": "topic_boundary_family", "group": "closed", "kind": "negative", "current": "今晚别问我家里的事。", "expected": [], "note": ""}
+{"id": "RB-069", "type": "topic_boundary_family", "group": "closed", "kind": "negative", "current": "我朋友说以后别主动提家庭。", "expected": [], "note": ""}
+{"id": "RB-070", "type": "topic_boundary_family", "group": "closed", "kind": "negative", "current": "我家庭情况挺普通的。", "expected": [], "note": ""}
+{"id": "RB-071", "type": "topic_boundary_family", "group": "closed", "kind": "negative", "current": "如果以后别主动提家庭就好了。", "expected": [], "note": ""}
+{"id": "RB-072", "type": "topic_boundary_custom", "group": "slot_fact", "kind": "positive", "current": "以后别主动提前任。", "expected": [{"type": "topic_boundary_custom", "value": "前任"}], "note": ""}
+{"id": "RB-073", "type": "topic_boundary_custom", "group": "slot_fact", "kind": "positive", "current": "以后不要主动聊体重。", "expected": [{"type": "topic_boundary_custom", "value": "体重"}], "note": ""}
+{"id": "RB-074", "type": "topic_boundary_custom", "group": "slot_fact", "kind": "positive", "current": "请记住，以后别问我婚姻状况。", "expected": [{"type": "topic_boundary_custom", "value": "婚姻"}], "note": ""}
+{"id": "RB-075", "type": "topic_boundary_custom", "group": "slot_fact", "kind": "positive", "current": "以后别主动提我的收入。", "expected": [{"type": "topic_boundary_custom", "value": "收入"}], "note": ""}
+{"id": "RB-076", "type": "topic_boundary_custom", "group": "slot_fact", "kind": "positive", "current": "今后不要主动提年龄。", "expected": [{"type": "topic_boundary_custom", "value": "年龄"}], "note": ""}
+{"id": "RB-077", "type": "topic_boundary_custom", "group": "slot_fact", "kind": "negative", "current": "今晚别提前任。", "expected": [], "note": ""}
+{"id": "RB-078", "type": "topic_boundary_custom", "group": "slot_fact", "kind": "negative", "current": "我同事说以后别聊体重。", "expected": [], "note": ""}
+{"id": "RB-079", "type": "topic_boundary_custom", "group": "slot_fact", "kind": "negative", "current": "如果以后别提前任就好了。", "expected": [], "note": ""}
+{"id": "RB-080", "type": "topic_boundary_custom", "group": "slot_fact", "kind": "negative", "current": "别提前任了。", "expected": [], "note": ""}
+{"id": "RB-081", "type": "topic_boundary_custom", "group": "slot_fact", "kind": "negative", "current": "我最近在想体重的事。", "expected": [], "note": ""}
+{"id": "RB-082", "type": "behavior_boundary", "group": "slot_fact", "kind": "positive", "current": "以后别反复问同一个问题。", "expected": [{"type": "behavior_boundary", "value": "反复问"}], "note": ""}
+{"id": "RB-083", "type": "behavior_boundary", "group": "slot_fact", "kind": "positive", "current": "以后别一直安慰我了。", "expected": [{"type": "behavior_boundary", "value": "安慰"}], "note": ""}
+{"id": "RB-084", "type": "behavior_boundary", "group": "slot_fact", "kind": "positive", "current": "以后别老催我。", "expected": [{"type": "behavior_boundary", "value": "催"}], "note": ""}
+{"id": "RB-085", "type": "behavior_boundary", "group": "slot_fact", "kind": "positive", "current": "以后不要一直追问我。", "expected": [{"type": "behavior_boundary", "value": "追问"}], "note": ""}
+{"id": "RB-086", "type": "behavior_boundary", "group": "slot_fact", "kind": "positive", "current": "请记住，以后别每句话都问我问题。", "expected": [{"type": "behavior_boundary", "value": "问"}], "note": ""}
+{"id": "RB-087", "type": "behavior_boundary", "group": "slot_fact", "kind": "positive", "current": "以后别总是劝我。", "expected": [{"type": "behavior_boundary", "value": "劝"}], "note": ""}
+{"id": "RB-088", "type": "behavior_boundary", "group": "slot_fact", "kind": "negative", "current": "这次别催我。", "expected": [], "note": ""}
+{"id": "RB-089", "type": "behavior_boundary", "group": "slot_fact", "kind": "negative", "current": "我朋友说你以后别老催他。", "expected": [], "note": ""}
+{"id": "RB-090", "type": "behavior_boundary", "group": "slot_fact", "kind": "negative", "current": "你刚才一直追问我。", "expected": [], "note": ""}
+{"id": "RB-091", "type": "behavior_boundary", "group": "slot_fact", "kind": "negative", "current": "如果以后别一直安慰我就好了。", "expected": [], "note": ""}
+{"id": "RB-092", "type": "nickname", "group": "slot_fact", "kind": "positive", "current": "以后叫我小竹。", "expected": [{"type": "nickname", "value": "小竹"}], "note": ""}
+{"id": "RB-093", "type": "nickname", "group": "slot_fact", "kind": "positive", "current": "以后请叫我木棉就行。", "expected": [{"type": "nickname", "value": "木棉"}], "note": ""}
+{"id": "RB-094", "type": "nickname", "group": "slot_fact", "kind": "positive", "current": "请记住，以后叫我阿林。", "expected": [{"type": "nickname", "value": "阿林"}], "note": ""}
+{"id": "RB-095", "type": "nickname", "group": "slot_fact", "kind": "positive", "current": "我的昵称是小满，请记住。", "expected": [{"type": "nickname", "value": "小满"}], "note": ""}
+{"id": "RB-096", "type": "nickname", "group": "slot_fact", "kind": "positive", "current": "以后称呼我小林吧。", "expected": [{"type": "nickname", "value": "小林"}], "note": ""}
+{"id": "RB-097", "type": "nickname", "group": "slot_fact", "kind": "positive", "current": "你可以以后叫我阿宁。", "expected": [{"type": "nickname", "value": "阿宁"}], "note": ""}
+{"id": "RB-098", "type": "nickname", "group": "slot_fact", "kind": "negative", "current": "以后叫我起床。", "expected": [], "note": ""}
+{"id": "RB-099", "type": "nickname", "group": "slot_fact", "kind": "negative", "current": "以后叫我别迟到。", "expected": [], "note": ""}
+{"id": "RB-100", "type": "nickname", "group": "slot_fact", "kind": "negative", "current": "今天他叫我一起去吃饭。", "expected": [], "note": ""}
+{"id": "RB-101", "type": "nickname", "group": "slot_fact", "kind": "negative", "current": "我朋友以后叫我小王。", "expected": [], "note": ""}
+{"id": "RB-102", "type": "nickname", "group": "slot_fact", "kind": "negative", "current": "以后别叫我小竹。", "expected": [], "note": ""}
+{"id": "RB-103", "type": "nickname", "group": "slot_fact", "kind": "negative", "current": "如果以后叫我小竹就好了。", "expected": [], "note": ""}
+{"id": "RB-104", "type": "exam", "group": "slot_fact", "kind": "positive", "current": "请记住，我正在准备考注会。", "expected": [{"type": "exam", "value": "注会"}], "note": ""}
+{"id": "RB-105", "type": "exam", "group": "slot_fact", "kind": "positive", "current": "记住，我最近在备考考研。", "expected": [{"type": "exam", "value": "考研"}], "note": ""}
+{"id": "RB-106", "type": "exam", "group": "slot_fact", "kind": "positive", "current": "请记住我在考公。", "expected": [{"type": "exam", "value": "考公"}], "note": ""}
+{"id": "RB-107", "type": "exam", "group": "slot_fact", "kind": "positive", "current": "帮我记一下，我在备考法考。", "expected": [{"type": "exam", "value": "法考"}], "note": ""}
+{"id": "RB-108", "type": "exam", "group": "slot_fact", "kind": "positive", "current": "请记住我打算明年考研。", "expected": [{"type": "exam", "value": "考研"}], "note": ""}
+{"id": "RB-109", "type": "exam", "group": "slot_fact", "kind": "positive", "current": "记住，我在准备教师资格证考试。", "expected": [{"type": "exam", "value": "教师资格证"}], "note": ""}
+{"id": "RB-110", "type": "exam", "group": "slot_fact", "kind": "positive", "current": "请记住我在考编。", "expected": [{"type": "exam", "value": "考编"}], "note": ""}
+{"id": "RB-111", "type": "exam", "group": "slot_fact", "kind": "negative", "current": "请记住我在考勤。", "expected": [], "note": ""}
+{"id": "RB-112", "type": "exam", "group": "slot_fact", "kind": "negative", "current": "我最近在准备考研。", "expected": [], "note": ""}
+{"id": "RB-113", "type": "exam", "group": "slot_fact", "kind": "negative", "current": "我朋友在备考注会。", "expected": [], "note": ""}
+{"id": "RB-114", "type": "exam", "group": "slot_fact", "kind": "negative", "current": "我已经考完研了。", "expected": [], "note": ""}
+{"id": "RB-115", "type": "exam", "group": "slot_fact", "kind": "negative", "current": "请记住，我最近在考虑换工作。", "expected": [], "note": ""}
+{"id": "RB-116", "type": "pet_name", "group": "slot_fact", "kind": "positive", "current": "请记住，我的狗叫麦粒。", "expected": [{"type": "pet_name", "value": "麦粒"}], "note": ""}
+{"id": "RB-117", "type": "pet_name", "group": "slot_fact", "kind": "positive", "current": "记住，我家猫叫豆包。", "expected": [{"type": "pet_name", "value": "豆包"}], "note": ""}
+{"id": "RB-118", "type": "pet_name", "group": "slot_fact", "kind": "positive", "current": "帮我记一下，我家狗狗名字叫可乐。", "expected": [{"type": "pet_name", "value": "可乐"}], "note": ""}
+{"id": "RB-119", "type": "pet_name", "group": "slot_fact", "kind": "positive", "current": "请记住我家小猫名字是奶糖。", "expected": [{"type": "pet_name", "value": "奶糖"}], "note": ""}
+{"id": "RB-120", "type": "pet_name", "group": "slot_fact", "kind": "positive", "current": "以后记住，我家宠物叫团子。", "expected": [{"type": "pet_name", "value": "团子"}], "note": ""}
+{"id": "RB-121", "type": "pet_name", "group": "slot_fact", "kind": "positive", "current": "记住，我养的猫叫栗子。", "expected": [{"type": "pet_name", "value": "栗子"}], "note": ""}
+{"id": "RB-122", "type": "pet_name", "group": "slot_fact", "kind": "negative", "current": "请记住我家猫叫了一声。", "expected": [], "note": ""}
+{"id": "RB-123", "type": "pet_name", "group": "slot_fact", "kind": "negative", "current": "我家猫叫豆包。", "expected": [], "note": ""}
+{"id": "RB-124", "type": "pet_name", "group": "slot_fact", "kind": "negative", "current": "我朋友家狗叫麦粒。", "expected": [], "note": ""}
+{"id": "RB-125", "type": "pet_name", "group": "slot_fact", "kind": "negative", "current": "请记住我属狗。", "expected": [], "note": ""}
+{"id": "RB-126", "type": "pet_name", "group": "slot_fact", "kind": "negative", "current": "如果我家猫叫豆包就好了。", "expected": [], "note": ""}
+{"id": "RB-127", "type": "pet_basic", "group": "slot_fact", "kind": "positive", "current": "请记住我养了两只猫。", "expected": [{"type": "pet_basic", "value": "两只猫"}], "note": ""}
+{"id": "RB-128", "type": "pet_basic", "group": "slot_fact", "kind": "positive", "current": "记住，我家有一只狗。", "expected": [{"type": "pet_basic", "value": "狗"}], "note": ""}
+{"id": "RB-129", "type": "pet_basic", "group": "slot_fact", "kind": "positive", "current": "帮我记一下，我养猫。", "expected": [{"type": "pet_basic", "value": "猫"}], "note": ""}
+{"id": "RB-130", "type": "pet_basic", "group": "slot_fact", "kind": "positive", "current": "请记住我养了一只橘猫和一只狗。", "expected": [{"type": "pet_basic", "value": "橘猫"}], "note": ""}
+{"id": "RB-131", "type": "pet_basic", "group": "slot_fact", "kind": "positive", "current": "记住我家里有宠物。", "expected": [{"type": "pet_basic", "value": "宠物"}], "note": ""}
+{"id": "RB-132", "type": "pet_basic", "group": "slot_fact", "kind": "negative", "current": "我养了两只猫。", "expected": [], "note": ""}
+{"id": "RB-133", "type": "pet_basic", "group": "slot_fact", "kind": "negative", "current": "我朋友养了一只狗。", "expected": [], "note": ""}
+{"id": "RB-134", "type": "pet_basic", "group": "slot_fact", "kind": "negative", "current": "我今天看到一只猫。", "expected": [], "note": ""}
+{"id": "RB-135", "type": "pet_basic", "group": "slot_fact", "kind": "negative", "current": "请记住我室友养了猫。", "expected": [], "note": ""}
+{"id": "RB-136", "type": "important_date", "group": "slot_fact", "kind": "positive", "current": "请记住我生日是5月20日。", "expected": [{"type": "important_date", "value": "5月20日"}], "note": ""}
+{"id": "RB-137", "type": "important_date", "group": "slot_fact", "kind": "positive", "current": "记住，我考研时间是12月21日。", "expected": [{"type": "important_date", "value": "12月21日"}], "note": ""}
+{"id": "RB-138", "type": "important_date", "group": "slot_fact", "kind": "positive", "current": "帮我记一下，我们的纪念日是10月1日。", "expected": [{"type": "important_date", "value": "10月1日"}], "note": ""}
+{"id": "RB-139", "type": "important_date", "group": "slot_fact", "kind": "positive", "current": "请记住我考试在下周六。", "expected": [{"type": "important_date", "value": "下周六"}], "note": ""}
+{"id": "RB-140", "type": "important_date", "group": "slot_fact", "kind": "positive", "current": "记住，我生日在三月。", "expected": [{"type": "important_date", "value": "三月"}], "note": ""}
+{"id": "RB-141", "type": "important_date", "group": "slot_fact", "kind": "positive", "current": "请记住我生日是五月二十日。", "expected": [{"type": "important_date", "value": "五月二十日"}], "note": ""}
+{"id": "RB-142", "type": "important_date", "group": "slot_fact", "kind": "negative", "current": "今天是我朋友生日。", "expected": [], "note": ""}
+{"id": "RB-143", "type": "important_date", "group": "slot_fact", "kind": "negative", "current": "请记住我生日。", "expected": [], "note": ""}
+{"id": "RB-144", "type": "important_date", "group": "slot_fact", "kind": "negative", "current": "我下周三去体检。", "expected": [], "note": ""}
+{"id": "RB-145", "type": "important_date", "group": "slot_fact", "kind": "negative", "current": "请记住我朋友生日是5月20日。", "expected": [], "note": ""}
+{"id": "RB-146", "type": "like_dislike", "group": "slot_fact", "kind": "positive", "current": "请记住我不吃辣。", "expected": [{"type": "like_dislike", "value": "辣"}], "note": ""}
+{"id": "RB-147", "type": "like_dislike", "group": "slot_fact", "kind": "positive", "current": "记住我不喜欢香菜。", "expected": [{"type": "like_dislike", "value": "香菜"}], "note": ""}
+{"id": "RB-148", "type": "like_dislike", "group": "slot_fact", "kind": "positive", "current": "帮我记一下，我喜欢喝美式。", "expected": [{"type": "like_dislike", "value": "美式"}], "note": ""}
+{"id": "RB-149", "type": "like_dislike", "group": "slot_fact", "kind": "positive", "current": "记住我讨厌吃甜的。", "expected": [{"type": "like_dislike", "value": "甜"}], "note": ""}
+{"id": "RB-150", "type": "like_dislike", "group": "slot_fact", "kind": "positive", "current": "请记住我对可乐不感兴趣。", "expected": [{"type": "like_dislike", "value": "可乐"}], "note": ""}
+{"id": "RB-151", "type": "like_dislike", "group": "slot_fact", "kind": "positive", "current": "记住我喜欢喝乌龙茶。", "expected": [{"type": "like_dislike", "value": "乌龙茶"}], "note": ""}
+{"id": "RB-152", "type": "like_dislike", "group": "slot_fact", "kind": "negative", "current": "我最近喜欢吃辣。", "expected": [], "note": ""}
+{"id": "RB-153", "type": "like_dislike", "group": "slot_fact", "kind": "negative", "current": "我朋友不喜欢香菜。", "expected": [], "note": ""}
+{"id": "RB-154", "type": "like_dislike", "group": "slot_fact", "kind": "negative", "current": "这次我想吃火锅。", "expected": [], "note": ""}
+{"id": "RB-155", "type": "like_dislike", "group": "slot_fact", "kind": "negative", "current": "如果我喜欢香菜就好了。", "expected": [], "note": ""}
+{"id": "RB-156", "type": "like_dislike", "group": "slot_fact", "kind": "negative", "current": "请记住我不饿。", "expected": [], "note": ""}
+{"id": "RB-157", "type": "habit_routine", "group": "slot_fact", "kind": "positive", "current": "记住我一般晚睡。", "expected": [{"type": "habit_routine", "value": "晚睡"}], "note": ""}
+{"id": "RB-158", "type": "habit_routine", "group": "slot_fact", "kind": "positive", "current": "请记住我每天跑步。", "expected": [{"type": "habit_routine", "value": "跑步"}], "note": ""}
+{"id": "RB-159", "type": "habit_routine", "group": "slot_fact", "kind": "positive", "current": "记住我平时晚上十点后才有空。", "expected": [{"type": "habit_routine", "value": "十点"}], "note": ""}
+{"id": "RB-160", "type": "habit_routine", "group": "slot_fact", "kind": "positive", "current": "帮我记一下，我习惯早起。", "expected": [{"type": "habit_routine", "value": "早起"}], "note": ""}
+{"id": "RB-161", "type": "habit_routine", "group": "slot_fact", "kind": "positive", "current": "请记住我周末一般有空。", "expected": [{"type": "habit_routine", "value": "周末"}], "note": ""}
+{"id": "RB-162", "type": "habit_routine", "group": "slot_fact", "kind": "positive", "current": "记住我每天喝咖啡。", "expected": [{"type": "habit_routine", "value": "咖啡"}], "note": ""}
+{"id": "RB-163", "type": "habit_routine", "group": "slot_fact", "kind": "negative", "current": "我今天起得早。", "expected": [], "note": ""}
+{"id": "RB-164", "type": "habit_routine", "group": "slot_fact", "kind": "negative", "current": "我朋友每天跑步。", "expected": [], "note": ""}
+{"id": "RB-165", "type": "habit_routine", "group": "slot_fact", "kind": "negative", "current": "今晚我想早点睡。", "expected": [], "note": ""}
+{"id": "RB-166", "type": "habit_routine", "group": "slot_fact", "kind": "negative", "current": "如果记住我每天跑步就好了。", "expected": [], "note": ""}
+{"id": "RB-167", "type": "habit_routine", "group": "slot_fact", "kind": "negative", "current": "请记住我室友每天跑步。", "expected": [], "note": ""}
+{"id": "RB-168", "type": "relationship_person", "group": "slot_fact", "kind": "positive", "current": "请记住我室友叫阿杰。", "expected": [{"type": "relationship_person", "value": "阿杰"}], "note": ""}
+{"id": "RB-169", "type": "relationship_person", "group": "slot_fact", "kind": "positive", "current": "记住我导师姓王。", "expected": [{"type": "relationship_person", "value": "王"}], "note": ""}
+{"id": "RB-170", "type": "relationship_person", "group": "slot_fact", "kind": "positive", "current": "帮我记一下，我朋友名字是小北。", "expected": [{"type": "relationship_person", "value": "小北"}], "note": ""}
+{"id": "RB-171", "type": "relationship_person", "group": "slot_fact", "kind": "positive", "current": "请记住我同桌叫林晓。", "expected": [{"type": "relationship_person", "value": "林晓"}], "note": ""}
+{"id": "RB-172", "type": "relationship_person", "group": "slot_fact", "kind": "positive", "current": "记住我同事叫阿凯。", "expected": [{"type": "relationship_person", "value": "阿凯"}], "note": ""}
+{"id": "RB-173", "type": "relationship_person", "group": "slot_fact", "kind": "positive", "current": "请记住我姐姐叫安安。", "expected": [{"type": "relationship_person", "value": "安安"}], "note": ""}
+{"id": "RB-174", "type": "relationship_person", "group": "slot_fact", "kind": "negative", "current": "我室友叫阿杰。", "expected": [], "note": ""}
+{"id": "RB-175", "type": "relationship_person", "group": "slot_fact", "kind": "negative", "current": "我朋友叫阿杰，他最近搬家了。", "expected": [], "note": ""}
+{"id": "RB-176", "type": "relationship_person", "group": "slot_fact", "kind": "negative", "current": "刚才有人叫我阿杰。", "expected": [], "note": ""}
+{"id": "RB-177", "type": "relationship_person", "group": "slot_fact", "kind": "negative", "current": "请记住我室友很吵。", "expected": [], "note": ""}
+{"id": "RB-178", "type": "relationship_person", "group": "slot_fact", "kind": "negative", "current": "如果记住我室友叫阿杰就好了。", "expected": [], "note": ""}
+{"id": "RB-179", "type": "compound", "group": "compound", "kind": "positive", "current": "以后叫我小竹，另外以后回答简短一点。", "expected": [{"type": "nickname", "value": "小竹"}, {"type": "reply_length_global", "value": "brief"}], "note": "多意图/混合聊天"}
+{"id": "RB-180", "type": "compound", "group": "compound", "kind": "positive", "current": "请记住我在准备考研，还有我家猫叫豆包。", "expected": [{"type": "exam", "value": "考研"}, {"type": "pet_name", "value": "豆包"}], "note": "多意图/混合聊天"}
+{"id": "RB-181", "type": "compound", "group": "compound", "kind": "positive", "current": "以后别主动提工作，也别主动提家庭。", "expected": [{"type": "topic_boundary_work", "value": "work"}, {"type": "topic_boundary_family", "value": "family"}], "note": "多意图/混合聊天"}
+{"id": "RB-182", "type": "compound", "group": "compound", "kind": "positive", "current": "以后回答简短一点，还要先听我说完。", "expected": [{"type": "reply_length_global", "value": "brief"}, {"type": "preferred_strategy", "value": "listen"}], "note": "多意图/混合聊天"}
+{"id": "RB-183", "type": "compound", "group": "compound", "kind": "positive", "current": "请记住我叫阿宁，我的狗叫麦粒。", "expected": [{"type": "nickname", "value": "阿宁"}, {"type": "pet_name", "value": "麦粒"}], "note": "多意图/混合聊天"}
+{"id": "RB-184", "type": "compound", "group": "compound", "kind": "positive", "current": "以后别主动提工作。对了，以后聊技术时详细一点。", "expected": [{"type": "topic_boundary_work", "value": "work"}, {"type": "reply_length_scoped", "value": "detailed", "scope": "technical"}], "note": "多意图/混合聊天"}
+{"id": "RB-185", "type": "compound", "group": "compound", "kind": "positive", "current": "记住我室友叫阿杰，以后叫我小北。", "expected": [{"type": "relationship_person", "value": "阿杰"}, {"type": "nickname", "value": "小北"}], "note": "多意图/混合聊天"}
+{"id": "RB-186", "type": "compound", "group": "compound", "kind": "positive", "current": "以后回答简短一点，还有别老催我。", "expected": [{"type": "reply_length_global", "value": "brief"}, {"type": "behavior_boundary", "value": "催"}], "note": "多意图/混合聊天"}
+{"id": "RB-187", "type": "compound", "group": "compound", "kind": "positive", "current": "以后叫我小竹，再陪我聊聊。", "expected": [{"type": "nickname", "value": "小竹"}], "note": "多意图/混合聊天"}

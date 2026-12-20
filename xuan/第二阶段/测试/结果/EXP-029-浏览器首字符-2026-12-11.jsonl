@@ -1,0 +1,16 @@
+{"case_id": "src-train-train_conv_001153-t3", "error": null, "first_visible_ms": 1071.4, "group": "ordinary_cold", "http_status": 200, "reply_kind": "normal"}
+{"case_id": "src-val-val_conv_000624-t5", "error": null, "first_visible_ms": 1913.8, "group": "ordinary_warm", "http_status": 200, "reply_kind": "normal"}
+{"case_id": "src-train-train_conv_003963-t3", "error": null, "first_visible_ms": 1997.6, "group": "ordinary_warm", "http_status": 200, "reply_kind": "normal"}
+{"case_id": "src-train-train_conv_005693-t3", "error": null, "first_visible_ms": 2213.9, "group": "ordinary_warm", "http_status": 200, "reply_kind": "normal"}
+{"case_id": "src-train-train_conv_007229-t5", "error": null, "first_visible_ms": 2897.4, "group": "ordinary_warm", "http_status": 200, "reply_kind": "normal"}
+{"case_id": "src-train-train_conv_001396-t5", "error": null, "first_visible_ms": 6563.7, "group": "ordinary_warm", "http_status": 200, "reply_kind": "normal"}
+{"case_id": "src-val-val_conv_000616-t7", "error": null, "first_visible_ms": 1814.4, "group": "ordinary_warm", "http_status": 200, "reply_kind": "normal"}
+{"case_id": "src-val-val_conv_000070-t5", "error": null, "first_visible_ms": 9230.7, "group": "ordinary_warm", "http_status": 200, "reply_kind": "normal"}
+{"case_id": "src-val-val_conv_000503-t13", "error": null, "first_visible_ms": 1447.8, "group": "ordinary_warm", "http_status": 200, "reply_kind": "normal"}
+{"case_id": "src-train-train_conv_005833-t7", "error": null, "first_visible_ms": 6646.9, "group": "ordinary_warm", "http_status": 200, "reply_kind": "normal"}
+{"case_id": "src-val-val_conv_000262-t7", "error": null, "first_visible_ms": 4514.4, "group": "ordinary_warm", "http_status": 200, "reply_kind": "normal"}
+{"case_id": "src-val-val_conv_000888-t11", "error": null, "first_visible_ms": 5280.8, "group": "ordinary_warm", "http_status": 200, "reply_kind": "normal"}
+{"case_id": "src-train-train_conv_005177-t29", "error": null, "first_visible_ms": 12014.0, "group": "ordinary_warm", "http_status": 200, "reply_kind": "normal"}
+{"case_id": "src-train-train_conv_001940-t9", "error": null, "first_visible_ms": 31.0, "group": "referral_warm", "http_status": 200, "reply_kind": "referral"}
+{"case_id": "src-train-train_conv_001964-t19", "error": null, "first_visible_ms": 30.7, "group": "referral_warm", "http_status": 200, "reply_kind": "referral"}
+{"case_id": "src-train-train_conv_007660-t7", "error": null, "first_visible_ms": 31.1, "group": "referral_warm", "http_status": 200, "reply_kind": "referral"}

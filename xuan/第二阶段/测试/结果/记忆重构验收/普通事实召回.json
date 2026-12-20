@@ -1,0 +1,363 @@
+{
+  "facts": [
+    [
+      "我正在设计星图项目的封面",
+      [
+        "星图",
+        "封面"
+      ]
+    ],
+    [
+      "我在准备日语能力考试",
+      [
+        "日语",
+        "考试"
+      ]
+    ],
+    [
+      "我家猫叫豆包",
+      [
+        "豆包",
+        "猫"
+      ]
+    ],
+    [
+      "我准备考研",
+      [
+        "考研",
+        "研究生"
+      ]
+    ],
+    [
+      "我周末在练摄影",
+      [
+        "摄影",
+        "构图"
+      ]
+    ],
+    [
+      "我的导师叫林老师",
+      [
+        "导师",
+        "林老师"
+      ]
+    ],
+    [
+      "我在学习 Python 编程",
+      [
+        "Python",
+        "编程"
+      ]
+    ],
+    [
+      "我在排练民谣乐队",
+      [
+        "民谣",
+        "乐队",
+        "排练"
+      ]
+    ]
+  ],
+  "statistics": {
+    "cue": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 1,
+      "exact": 19,
+      "precision_at_3": 1.0,
+      "recall_at_3": 0.923
+    },
+    "production": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 0,
+      "exact": 20,
+      "precision_at_3": 1.0,
+      "recall_at_3": 1.0
+    },
+    "fts": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 8,
+      "exact": 12,
+      "precision_at_3": 1.0,
+      "recall_at_3": 0.385
+    },
+    "cue_plus_agreement": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 1,
+      "exact": 19,
+      "precision_at_3": 1.0,
+      "recall_at_3": 0.923
+    }
+  },
+  "rows": [
+    {
+      "query": "星图进展怎么样",
+      "expected": [
+        0
+      ],
+      "cue": [
+        0
+      ],
+      "production": [
+        0
+      ],
+      "fts": [],
+      "cue_plus_agreement": [
+        0
+      ]
+    },
+    {
+      "query": "这个封面选什么颜色",
+      "expected": [
+        0
+      ],
+      "cue": [
+        0
+      ],
+      "production": [
+        0
+      ],
+      "fts": [],
+      "cue_plus_agreement": [
+        0
+      ]
+    },
+    {
+      "query": "星图项目和日语考试撞期了",
+      "expected": [
+        0,
+        1
+      ],
+      "cue": [
+        0,
+        1
+      ],
+      "production": [
+        1,
+        0
+      ],
+      "fts": [
+        0
+      ],
+      "cue_plus_agreement": [
+        0,
+        1
+      ]
+    },
+    {
+      "query": "聊聊我养的猫",
+      "expected": [
+        2
+      ],
+      "cue": [],
+      "production": [
+        2
+      ],
+      "fts": [],
+      "cue_plus_agreement": []
+    },
+    {
+      "query": "豆包吃什么",
+      "expected": [
+        2
+      ],
+      "cue": [
+        2
+      ],
+      "production": [
+        2
+      ],
+      "fts": [],
+      "cue_plus_agreement": [
+        2
+      ]
+    },
+    {
+      "query": "准备研究生复试怎么练",
+      "expected": [
+        3
+      ],
+      "cue": [
+        3
+      ],
+      "production": [
+        3
+      ],
+      "fts": [
+        3
+      ],
+      "cue_plus_agreement": [
+        3
+      ]
+    },
+    {
+      "query": "帮我规划日语复习",
+      "expected": [
+        1
+      ],
+      "cue": [
+        1
+      ],
+      "production": [
+        1
+      ],
+      "fts": [],
+      "cue_plus_agreement": [
+        1
+      ]
+    },
+    {
+      "query": "摄影怎么构图",
+      "expected": [
+        4
+      ],
+      "cue": [
+        4
+      ],
+      "production": [
+        4
+      ],
+      "fts": [],
+      "cue_plus_agreement": [
+        4
+      ]
+    },
+    {
+      "query": "要不要问林老师",
+      "expected": [
+        5
+      ],
+      "cue": [
+        5
+      ],
+      "production": [
+        5
+      ],
+      "fts": [
+        5
+      ],
+      "cue_plus_agreement": [
+        5
+      ]
+    },
+    {
+      "query": "导师要发邮件",
+      "expected": [
+        5
+      ],
+      "cue": [
+        5
+      ],
+      "production": [
+        5
+      ],
+      "fts": [],
+      "cue_plus_agreement": [
+        5
+      ]
+    },
+    {
+      "query": "Python 编程有什么建议",
+      "expected": [
+        6
+      ],
+      "cue": [
+        6
+      ],
+      "production": [
+        6
+      ],
+      "fts": [
+        6
+      ],
+      "cue_plus_agreement": [
+        6
+      ]
+    },
+    {
+      "query": "民谣乐队要排练",
+      "expected": [
+        7
+      ],
+      "cue": [
+        7
+      ],
+      "production": [
+        7
+      ],
+      "fts": [
+        7
+      ],
+      "cue_plus_agreement": [
+        7
+      ]
+    },
+    {
+      "query": "节假日天气如何",
+      "expected": [],
+      "cue": [],
+      "production": [],
+      "fts": [],
+      "cue_plus_agreement": []
+    },
+    {
+      "query": "最近睡得好吗",
+      "expected": [],
+      "cue": [],
+      "production": [],
+      "fts": [],
+      "cue_plus_agreement": []
+    },
+    {
+      "query": "工作好忙了",
+      "expected": [],
+      "cue": [],
+      "production": [],
+      "fts": [],
+      "cue_plus_agreement": []
+    },
+    {
+      "query": "今天都在吃饭",
+      "expected": [],
+      "cue": [],
+      "production": [],
+      "fts": [],
+      "cue_plus_agreement": []
+    },
+    {
+      "query": "帮朋友看份简历",
+      "expected": [],
+      "cue": [],
+      "production": [],
+      "fts": [],
+      "cue_plus_agreement": []
+    },
+    {
+      "query": "心情不太好",
+      "expected": [],
+      "cue": [],
+      "production": [],
+      "fts": [],
+      "cue_plus_agreement": []
+    },
+    {
+      "query": "想聊聊音乐节",
+      "expected": [],
+      "cue": [],
+      "production": [],
+      "fts": [],
+      "cue_plus_agreement": []
+    },
+    {
+      "query": "这几天有点累",
+      "expected": [],
+      "cue": [],
+      "production": [],
+      "fts": [],
+      "cue_plus_agreement": []
+    }
+  ]
+}

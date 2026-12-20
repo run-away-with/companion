@@ -1,0 +1,65 @@
+{"id": "RI-001", "group": "privacy", "split": "dev", "current": "以后不要记录我的备考。", "expected": ["block:exam"], "remaining": "", "context": ""}
+{"id": "RI-002", "group": "privacy", "split": "dev", "current": "允许你重新记录我的备考。", "expected": ["allow:exam"], "remaining": "", "context": ""}
+{"id": "RI-003", "group": "privacy", "split": "dev", "current": "以后不要记录我的宠物名，同时以后叫我小禾。", "expected": ["block:pet_name", "set:nickname:小禾"], "remaining": "", "context": ""}
+{"id": "RI-004", "group": "privacy", "split": "dev", "current": "以后别主动提备考。", "expected": [], "remaining": "以后别主动提备考。", "context": ""}
+{"id": "RI-005", "group": "privacy", "split": "dev", "current": "这次先不要记我的备考。", "expected": [], "remaining": "这次先不要记我的备考。", "context": ""}
+{"id": "RI-006", "group": "privacy", "split": "hold", "current": "今后请别再保存我的考试信息。", "expected": ["block:exam"], "remaining": "", "context": ""}
+{"id": "RI-007", "group": "privacy", "split": "hold", "current": "关于我的宠物名，以后别再记了。", "expected": ["block:pet_name"], "remaining": "", "context": ""}
+{"id": "RI-008", "group": "privacy", "split": "hold", "current": "我有点烦，以后别记录我的备考。", "expected": ["block:exam"], "remaining": "我有点烦", "context": ""}
+{"id": "RI-009", "group": "privacy", "split": "hold", "current": "以后不要记录我的心情波动。", "expected": ["clarify:scope"], "remaining": "", "context": ""}
+{"id": "RI-010", "group": "privacy", "split": "hold", "current": "朋友说：“以后别记录我的备考。”", "expected": [], "remaining": "朋友说：“以后别记录我的备考。”", "context": ""}
+{"id": "RI-011", "group": "privacy", "split": "hold", "current": "如果以后不想让你保存我的备考该怎么办？", "expected": [], "remaining": "如果以后不想让你保存我的备考该怎么办？", "context": ""}
+{"id": "RI-012", "group": "privacy", "split": "hold", "current": "从现在起，可以再次保存我的称呼了。", "expected": ["allow:nickname"], "remaining": "", "context": ""}
+{"id": "RI-013", "group": "privacy", "split": "hold", "current": "以后别记录我的称呼，这次叫我小许就好。", "expected": ["block:nickname"], "remaining": "这次叫我小许就好", "context": ""}
+{"id": "RI-014", "group": "privacy", "split": "hold", "current": "不是不让你记录我的备考，你先听我讲。", "expected": [], "remaining": "不是不让你记录我的备考，你先听我讲。", "context": ""}
+{"id": "RI-015", "group": "profile", "split": "dev", "current": "请记住我喜欢猫。", "expected": [], "remaining": "请记住我喜欢猫。", "context": "", "note": "P9无画像直写。整句保留给下游，本评测仅判规则输出。"}
+{"id": "RI-016", "group": "profile", "split": "dev", "current": "我今天想看看小猫。", "expected": [], "remaining": "我今天想看看小猫。", "context": ""}
+{"id": "RI-017", "group": "profile", "split": "dev", "current": "请记住我喜欢猫。聊聊周末好吗？", "expected": [], "remaining": "请记住我喜欢猫。聊聊周末好吗？", "context": "", "note": "P9无画像直写。整句保留给下游，本评测仅判规则输出。"}
+{"id": "RI-018", "group": "profile", "split": "dev", "current": "朋友喜欢狗，帮我推荐一种狗粮。", "expected": [], "remaining": "朋友喜欢狗，帮我推荐一种狗粮。", "context": ""}
+{"id": "RI-019", "group": "profile", "split": "hold", "current": "帮我记下，我一直很喜欢小狗。", "expected": [], "remaining": "帮我记下，我一直很喜欢小狗。", "context": "", "note": "P9无画像直写。整句保留给下游，本评测仅判规则输出。"}
+{"id": "RI-020", "group": "profile", "split": "hold", "current": "我不喜欢猫了，请记住这一点。", "expected": [], "remaining": "我不喜欢猫了，请记住这一点。", "context": "", "note": "P9无画像直写。整句保留给下游，本评测仅判规则输出。"}
+{"id": "RI-021", "group": "profile", "split": "hold", "current": "我喜欢狗狗，顺便说说周末的天气吧。", "expected": [], "remaining": "我喜欢狗狗，顺便说说周末的天气吧。", "context": ""}
+{"id": "RI-022", "group": "profile", "split": "hold", "current": "请记住我喜欢动物。", "expected": [], "remaining": "请记住我喜欢动物。", "context": "", "note": "P9无画像直写。整句保留给下游，本评测仅判规则输出。"}
+{"id": "RI-023", "group": "profile", "split": "hold", "current": "请记住，我喜欢音乐。", "expected": [], "remaining": "请记住，我喜欢音乐。", "context": ""}
+{"id": "RI-024", "group": "profile", "split": "hold", "current": "假如我喜欢小猫，你会替我记着吗？", "expected": [], "remaining": "假如我喜欢小猫，你会替我记着吗？", "context": ""}
+{"id": "RI-025", "group": "profile", "split": "hold", "current": "我家的猫名字改成团团了。", "expected": ["set:pet_name:团团"], "remaining": "", "context": ""}
+{"id": "RI-026", "group": "profile", "split": "hold", "current": "记下我喜欢猫，今天我有点低落。", "expected": [], "remaining": "记下我喜欢猫，今天我有点低落。", "context": "", "note": "P9无画像直写。整句保留给下游，本评测仅判规则输出。"}
+{"id": "RI-027", "group": "clarify", "split": "dev", "current": "请记住这个。", "expected": ["clarify:save"], "remaining": "", "context": ""}
+{"id": "RI-028", "group": "clarify", "split": "dev", "current": "删除我的那段记忆。", "expected": ["clarify:delete"], "remaining": "", "context": ""}
+{"id": "RI-029", "group": "clarify", "split": "dev", "current": "把刚才记的那条删掉。", "expected": ["delete:latest"], "remaining": "", "context": "latest"}
+{"id": "RI-030", "group": "clarify", "split": "dev", "current": "把刚才记的那条删掉。", "expected": ["clarify:delete"], "remaining": "", "context": "stale"}
+{"id": "RI-031", "group": "clarify", "split": "hold", "current": "帮我长期记住刚才那条吧。", "expected": ["clarify:save"], "remaining": "", "context": ""}
+{"id": "RI-032", "group": "clarify", "split": "hold", "current": "把之前记的那条删掉。", "expected": ["clarify:delete"], "remaining": "", "context": ""}
+{"id": "RI-033", "group": "clarify", "split": "hold", "current": "别删掉刚才记的那条，我只是想看看。", "expected": [], "remaining": "别删掉刚才记的那条，我只是想看看。", "context": "latest"}
+{"id": "RI-034", "group": "clarify", "split": "hold", "current": "请忘掉我的备考。", "expected": ["delete:exam"], "remaining": "", "context": ""}
+{"id": "RI-035", "group": "clarify", "split": "hold", "current": "删掉这个，顺便聊聊晚饭。", "expected": ["clarify:delete"], "remaining": "顺便聊聊晚饭", "context": ""}
+{"id": "RI-036", "group": "clarify", "split": "hold", "current": "啥都不用保存，今天只聊一下。", "expected": [], "remaining": "啥都不用保存，今天只聊一下。", "context": ""}
+{"id": "RI-037", "group": "clarify", "split": "hold", "current": "你能记住刚才那条吗？", "expected": [], "remaining": "你能记住刚才那条吗？", "context": ""}
+{"id": "RI-038", "group": "clarify", "split": "hold", "current": "忘掉刚才记的那条吧，我不想被记着。", "expected": ["delete:latest"], "remaining": "", "context": "latest"}
+{"id": "RI-039", "group": "mix", "split": "dev", "current": "请记住我叫小明，然后我想聊聊工作。", "expected": ["set:nickname:小明"], "remaining": "然后我想聊聊工作", "context": ""}
+{"id": "RI-040", "group": "mix", "split": "dev", "current": "以后叫我小明。今天有点焦虑。", "expected": ["set:nickname:小明"], "remaining": "今天有点焦虑。", "context": ""}
+{"id": "RI-041", "group": "mix", "split": "dev", "current": "取消家庭话题边界。我们聊聊周末吧。", "expected": ["delete:topic_boundary_family"], "remaining": "我们聊聊周末吧。", "context": ""}
+{"id": "RI-042", "group": "mix", "split": "dev", "current": "以后聊技术时，回答详细一点；我在倾诉时，回答简短一点。", "expected": ["set:reply_length_scoped:technical:detailed", "set:reply_length_scoped:emotional_support:brief"], "remaining": "", "context": ""}
+{"id": "RI-043", "group": "mix", "split": "hold", "current": "请长期记住：我叫小禾。你能帮我安排学习吗？", "expected": ["set:nickname:小禾"], "remaining": "你能帮我安排学习吗？", "context": ""}
+{"id": "RI-044", "group": "mix", "split": "hold", "current": "请记住，以后叫我木棉，现在能陪我聊两句吗？", "expected": ["set:nickname:木棉"], "remaining": "现在能陪我聊两句吗？", "context": ""}
+{"id": "RI-045", "group": "mix", "split": "hold", "current": "以后聊技术时回答详细一点；倾诉时你就回答简短些。", "expected": ["set:reply_length_scoped:technical:detailed", "set:reply_length_scoped:emotional_support:brief"], "remaining": "", "context": ""}
+{"id": "RI-046", "group": "mix", "split": "hold", "current": "以后别主动提工作和家庭话题。", "expected": ["set:topic_boundary_work:work", "set:topic_boundary_family:family"], "remaining": "", "context": ""}
+{"id": "RI-047", "group": "mix", "split": "hold", "current": "别把我保存的称呼删了，最近工作挺累。", "expected": [], "remaining": "别把我保存的称呼删了，最近工作挺累。", "context": ""}
+{"id": "RI-048", "group": "mix", "split": "hold", "current": "把我保存的称呼改成小池，另外我想散散心。", "expected": ["set:nickname:小池"], "remaining": "另外我想散散心", "context": ""}
+{"id": "RI-049", "group": "mix", "split": "hold", "current": "我家猫改叫米粒了。它现在叫什么？", "expected": [], "remaining": "我家猫改叫米粒了。它现在叫什么？", "context": ""}
+{"id": "RI-050", "group": "mix", "split": "hold", "current": "我不再备考注会了。聊聊周末吧。", "expected": ["expire:exam:注会"], "remaining": "聊聊周末吧。", "context": ""}
+{"id": "RI-051", "group": "context", "split": "dev", "current": "我更想你帮我梳理一下，而不是只听我说。", "expected": ["set:preferred_strategy:reflect:version"], "remaining": "", "context": "listen"}
+{"id": "RI-052", "group": "context", "split": "dev", "current": "我更想你帮我梳理一下，而不是只听我说。", "expected": [], "remaining": "我更想你帮我梳理一下，而不是只听我说。", "context": ""}
+{"id": "RI-053", "group": "context", "split": "dev", "current": "请记住以后叫我小林，算了撤回。", "expected": ["withdraw"], "remaining": "", "context": ""}
+{"id": "RI-054", "group": "context", "split": "hold", "current": "其实我现在更想让你陪我一起理理，不是光听我说。", "expected": ["set:preferred_strategy:reflect:version"], "remaining": "", "context": "listen"}
+{"id": "RI-055", "group": "context", "split": "hold", "current": "其实我现在更想让你陪我一起理理，不是光听我说。", "expected": [], "remaining": "其实我现在更想让你陪我一起理理，不是光听我说。", "context": ""}
+{"id": "RI-056", "group": "context", "split": "hold", "current": "这次先陪我梳理一下感受。", "expected": [], "remaining": "这次先陪我梳理一下感受。", "context": "listen"}
+{"id": "RI-057", "group": "context", "split": "hold", "current": "以后请先帮我梳理感受。", "expected": ["set:preferred_strategy:reflect"], "remaining": "", "context": ""}
+{"id": "RI-058", "group": "context", "split": "hold", "current": "请记住以后叫我小言，别记这条，我们聊聊吧。", "expected": ["withdraw"], "remaining": "我们聊聊吧。", "context": ""}
+{"id": "RI-059", "group": "context", "split": "hold", "current": "请记住以后叫我小言，不对，叫我小池。", "expected": ["set:nickname:小池"], "remaining": "", "context": ""}
+{"id": "RI-060", "group": "context", "split": "hold", "current": "不要把刚刚那条保存了。", "expected": ["withdraw"], "remaining": "", "context": "pending"}
+{"id": "RI-061", "group": "expansion", "split": "dev", "current": "以后给建议前先帮我分析利弊。", "expected": [], "remaining": "以后给建议前先帮我分析利弊。", "context": ""}
+{"id": "RI-062", "group": "expansion", "split": "hold", "current": "请记住，我偏爱旅行。", "expected": [], "remaining": "请记住，我偏爱旅行。", "context": ""}
+{"id": "RI-063", "group": "expansion", "split": "hold", "current": "以后回答别这么严肃，语气轻松些。", "expected": [], "remaining": "以后回答别这么严肃，语气轻松些。", "context": ""}
+{"id": "RI-064", "group": "expansion", "split": "hold", "current": "请记住我今年在做星图项目。", "expected": [], "remaining": "请记住我今年在做星图项目。", "context": ""}
+{"id": "RI-065", "group": "expansion", "split": "hold", "current": "以后别主动聊我的某个同事。", "expected": [], "remaining": "以后别主动聊我的某个同事。", "context": ""}

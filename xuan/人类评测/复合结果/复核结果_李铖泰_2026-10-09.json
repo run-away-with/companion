@@ -1,0 +1,882 @@
+{
+  "reviewer": "李铖泰",
+  "exported": "2026-10-09T14:27:07.222Z",
+  "results": [
+    {
+      "id": "val_conv_000008_t3",
+      "group": 1,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_questionable",
+        "note": "挺失落的，备用offer还不太理想，就是sadness"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000084_t3",
+      "group": 2,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_questionable",
+        "note": "担心它岁数大了以后，这种小毛病会越来越多体现了焦虑吧，轻松点好不代表情绪是neutral"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000181_t15",
+      "group": 3,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_correct",
+        "note": "模型太片面了，用户情绪确实是复杂的，焦虑担忧很明显，但是自己做了事，做了准备其实是有缓解与轻松的"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000262_t7",
+      "group": 4,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_correct",
+        "note": "基本上就是在关心小狗，想陪伴、担心亏欠，放松与中立不对"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000274_t7",
+      "group": 1,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_questionable",
+        "note": "pride太过了，没有明显自我赞许的表达"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000317_t3",
+      "group": 2,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_correct",
+        "note": "感觉程度更深一点，到了怕的地步，不过怕当然也会焦虑，感觉也有焦虑"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000530_t13",
+      "group": 3,
+      "kind": "emotion",
+      "answer": {
+        "emo": "gt_correct",
+        "note": "显然是复杂矛盾的，盲审和模型有点片面"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_000041_t11",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "conservative": "weak",
+          "rational": "direct"
+        },
+        "note": "对陌生人“不敢赌”发生于刚离婚后的身份和安全感变化，不能直接当作稳定保守人格"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_000071_t49",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "introverted": "weak"
+        },
+        "note": "“世界突然安静下来”是备考与失业压力下的休息体验，不能由独处或安静直接推出稳定内向"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_000236_t1",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "high_emotional_expression": "weak"
+        },
+        "note": "愿意表达情绪，但强度较克制"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_000477_t9",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "weak"
+        },
+        "note": "项目导致的压力，不能直接归为稳定sensitive"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_000815_t3",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "direct",
+          "high_conscientiousness": "weak",
+          "rational": "weak"
+        },
+        "note": "被终面淘汰后的自我怀疑，持续一个月投简历说明投入，但没有充分的证据证明high_conscientiousness，询问具体调整方向有解决问题意图，未见持续逻辑分析偏好"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_001078_t3",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "direct",
+          "introverted": "insufficient"
+        },
+        "note": "周末没人联系就会慌，还说这种感觉不是最近才有，确实反复出现\n孤独、想有人联系不等于内向，看不出他喜欢独处"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_001183_t11",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "high_conscientiousness": "weak"
+        },
+        "note": "担心方案搞砸能看出在意工作，但桌游玩到很晚，工作也安排不过来，只凭担心还不能说是尽责"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_001609_t33",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "conservative": "weak",
+          "detailed": "direct"
+        },
+        "note": "受过伤所以恢复训练比较谨慎，不能直接说性格保守\n器材、地面、症状和训练反应都讲得挺具体，也一直追问动作细节"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_001682_t15",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "pets": "insufficient",
+          "high_emotional_expression": "direct",
+          "colloquial": "direct"
+        },
+        "note": "聊的都是比赛和项目，没提宠物\n“越试越怕”“发怵”“最难受”，情绪表达挺明显\n“到底在干嘛”这些说法也比较口语"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002238_t9",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "high_conscientiousness": "weak",
+          "sensitive": "weak",
+          "rational": "insufficient"
+        },
+        "note": "说好玩一小时却经常熬夜，看不出特别自律\n怕画画停久了捡不回来，有点担心，但还不足以说性格敏感\n想先说完，不想听分析，也没要求比较利弊"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002282_t5",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "high_conscientiousness": "direct",
+          "career_development": "weak"
+        },
+        "note": "准备了半年，还做了备选方案，能看出投入\n没说这个计划是工作还是别的，不能直接算职业发展"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002361_t7",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "weak"
+        },
+        "note": "不能因为担心宠物就认定性格敏感"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002405_t13",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "career_development": "weak",
+          "rational": "direct"
+        },
+        "note": "主要聊工作消息影响睡眠，和职业成长兴趣还是有点区别\n反复要明确步骤、格式和模板"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002428_t3",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "weak",
+          "direct": "direct"
+        },
+        "note": "之前家里就爱说教，怕告诉他们辞职有原因，不一定是性格敏感\n直接说不想被心理分析，也把辞职的事讲清楚了"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002893_t11",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "high_conscientiousness": "weak",
+          "detailed": "direct"
+        },
+        "note": "安排多、一直复盘说明在意项目，但复盘也可能是焦虑，不能直接算高尽责\n合作怎么变、什么时候察觉、试了办法以后怎样，都补充得挺具体"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_002923_t7",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "high_conscientiousness": "weak",
+          "sensitive": "weak"
+        },
+        "note": "让狗静养观察一次，不足以说明一直很尽责\n狗和家里老人同时出状况，担心有现实原因，还不能直接说性格敏感"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_003452_t11",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "weak",
+          "high_emotional_expression": "direct"
+        },
+        "note": "文档和数据真有问题，责任又不清，烦也正常\n“这破交接文档”“烂摊子”“太糟心”，说得挺强烈"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_003464_t29",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "assertive": "weak",
+          "conservative": "weak",
+          "career_development": "direct",
+          "rational": "weak"
+        },
+        "note": "敢要求别分析，但做职业决定还是很犹豫，有主见的证据不算强\n之前怕风险错过机会，不过也在反思，证据偏弱\n一直在聊面试、薪级和工作机会\n提了薪资和风险，但主要还是悬着、气自己，理性风格不太明显"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_003910_t5",
+      "group": 2,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "不只是随口说跑步，还提到上次停下来就断了很久，也担心这次恢复不了，能看出有持续运动的经历"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_003920_t5",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "direct"
+        },
+        "note": "之前被当众否定的感觉一直影响现在找工作，“三年经验优先”也觉得会被刷，又怕被拒后重演上次的感觉，敏感的依据比较明显"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_003928_t5",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "约不到人就反复想是不是自己没做好，还说搬家那会儿也这样，不只是这一次，sensitive可能漏了"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_003967_t17",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "群里没人回就一直琢磨，怕别人觉得自己闹脾气，也怕不知道怎么接邀请，人际评价上的敏感挺明显"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_004114_t7",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "weak"
+        },
+        "note": "版本改了，原来的打法不好用了，所以失落甚至想卸载有原因，光凭突然不想玩还不能说性格敏感"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_004115_t7",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "自己说游戏投入了很久，还一直聊排位和队友，games应该不只是偶尔提一下"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_004296_t3",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "对方一句冲话一直在脑子里转，睡眠和做事也受影响"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_004467_t19",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "整段都有“唠”“哥们儿”“没辙”“倒倒苦水”这种说法，口语化很明显"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_004565_t9",
+      "group": 2,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "一直在讲作品集、线条、阴影、配色、字体和版式"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_004845_t43",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "反复聊复习、章节、数学题、单词和学习计划，还担心考不上，study_exam挺明确"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005272_t11",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "会反复回想父母说的话，父亲回个“嗯”也一直堵着，后来越来越怕接电话，有依据"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005336_t45",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "一直聊工作和请假"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005450_t5",
+      "group": 2,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "感觉群里有一句话是在说自己不配合，对群里消息高度在意"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005507_t35",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "平时就和朋友一起跑，固定周六跑五六公里，还说坚持了很久，有依据"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005788_t5",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "“哎哟”“你说烦不烦”“搞成写年终总结似的”，这些说法都很口语"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005854_t7",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "办了健身卡，也在恢复训练，比较了上周和今天的深蹲，还问接下来三天怎么练"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_005994_t3",
+      "group": 2,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "明确说是自家宠物，还带去体检、准备复查"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006400_t7",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "conservative": "weak"
+        },
+        "note": "关系已经失望很久了，想先认真谈一次再决定分不分，算是在慎重考虑，但不能直接说性格保守"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006442_t35",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "direct"
+        },
+        "note": "怕面试官觉得空窗久就是不行，投完一直看结果，降薪也怕别人觉得退步，这些反复出现"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006538_t3",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "reading_writing": "weak",
+          "rational": "insufficient"
+        },
+        "note": "买了手账器材，也想写几页，但几周都没开始\n慢慢试几页不代表喜欢逻辑分析"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006539_t3",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "weak",
+          "art_design": "weak",
+          "rational": "weak"
+        },
+        "note": "作品数据差影响心情挺正常，不能直接说敏感\n没讲作品到底是什么类型，光说作品还不够\n证据比较弱"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006605_t5",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "检查还没做就一直想、搜到很晚，受到家庭经历影响，有敏感倾向"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006738_t3",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "passing_mention",
+        "note": "主要是项目优先级变了，觉得努力没被看见，没有聊求职或职业方向"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_006851_t5",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "brief": "direct"
+        },
+        "note": "表达简洁明了"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007054_t11",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "weak",
+          "art_design": "direct"
+        },
+        "note": "数据差了就调整排期、考虑投稿成本，本身有现实原因，不一定敏感\n提到播放完播、封面标题、选题和拍摄，创作这块有依据"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007224_t7",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "rational": "weak"
+        },
+        "note": "先发句问候，不逼自己等回复，能看出一点克制，但没怎么分析原因或利弊，rational证据不太强"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007418_t7",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "讲了自家宠物平时和现在的食欲，也一直在观察它，pets有依据"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007530_t11",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "自己说每次被爸妈否定都会怀疑判断，还反复想最坏结果"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007822_t15",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "rational": "weak"
+        },
+        "note": "改正时间、发完消息不再盯手机，说明有调整，但整体还是在聊关系和感受，只凭“该做的做了”还不够判rational"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007954_t15",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "art_design": "direct"
+        },
+        "note": "说以前很爱拍照，镜头器材和时间都投了不少，整段也一直围绕摄影这个爱好"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_007987_t9",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "brief": "direct"
+        },
+        "note": "表达都很简洁"
+      },
+      "complete": true
+    },
+    {
+      "id": "train_conv_008101_t7",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "art_design": "weak"
+        },
+        "note": "去过一次摄影社夜拍，但没说一直拍或特别喜欢摄影"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000050_t5",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "conservative": "insufficient",
+          "rational": "insufficient"
+        },
+        "note": "怕打扰别人、犹豫要不要发消息，不能直接说保守，也看不出什么理性分析"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000063_t3",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "明确在聊课业和准备期末展示"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000065_t3",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "rational": "insufficient"
+        },
+        "note": "主要在说家庭分工和压力，没有要求分析或比较利弊"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000069_t3",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "social": "weak"
+        },
+        "note": "在意他回不回消息、有没有优先考虑自己，不等于喜欢社交"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000129_t7",
+      "group": 2,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "直接说别讲虚的，要一个具体办法，前面也把安排和烦恼讲得很明确"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000141_t19",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "“念叨念叨”“顺顺气”“咋办”“窝火”这些说法一直都有，口语化挺明显"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000157_t13",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "自己说检查正常了还放不下，小插曲也反应特别大，又反复想坏结果"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000167_t3",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "有健身计划，也说以前断过档，怕这次又练不下去，不是偶尔提到健身"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000242_t7",
+      "group": 2,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "一直聊公会、副本和下班上线，还担心离不开游戏"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000247_t3",
+      "group": 3,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "全程在讲自家的猫"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000274_t3",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "自己说以前每天任务都列得很细，精确到小时"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000297_t15",
+      "group": 1,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "经常加小表情"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000474_t9",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "detailed": "weak"
+        },
+        "note": "基本还是概述，没展开很多具体细节"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000509_t15",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "film_animation": "direct"
+        },
+        "note": "能看出在做短视频"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000563_t3",
+      "group": 4,
+      "kind": "empty",
+      "answer": {
+        "empty": "possible_missing",
+        "note": "明确说复习、章节、做题和学习进度"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000609_t7",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "detailed": "weak"
+        },
+        "note": "表达并没有特别详细"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000610_t7",
+      "group": 2,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "sensitive": "weak"
+        },
+        "note": "被拒以后有自我怀疑，但大部分是在理原因、选择和利弊，没有太多敏感的表现"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000710_t5",
+      "group": 3,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "rational": "weak"
+        },
+        "note": "主要是焦虑和怕被否定，想要具体办法不一定就是rational"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000797_t7",
+      "group": 4,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "brief": "direct"
+        },
+        "note": "说话风格确实简洁"
+      },
+      "complete": true
+    },
+    {
+      "id": "val_conv_000798_t7",
+      "group": 1,
+      "kind": "label",
+      "answer": {
+        "labels": {
+          "rational": "weak",
+          "brief": "weak"
+        },
+        "note": "要一个能落地的办法，但没明确要求逻辑分析或比较利弊\n不算特别简短"
+      },
+      "complete": true
+    }
+  ]
+}

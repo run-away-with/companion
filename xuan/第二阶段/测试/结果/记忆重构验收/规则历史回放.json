@@ -1,0 +1,3833 @@
+{
+  "规则提取边界案例-2026-12-17": {
+    "source_total": 187,
+    "evaluated": 115,
+    "tp": 47,
+    "fp": 19,
+    "fn": 18,
+    "exact": 92,
+    "by_type": {
+      "advice_style": {
+        "tp": 0,
+        "fp": 7,
+        "fn": 6
+      },
+      "behavior_boundary": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 6
+      },
+      "exam": {
+        "tp": 7,
+        "fp": 2,
+        "fn": 0
+      },
+      "nickname": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 1
+      },
+      "pet_name": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 0
+      },
+      "preferred_strategy": {
+        "tp": 6,
+        "fp": 1,
+        "fn": 1
+      },
+      "reply_length_global": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "reply_length_scoped": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "topic_boundary_custom": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 1
+      },
+      "topic_boundary_family": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 2
+      },
+      "topic_boundary_work": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 1
+      }
+    },
+    "rows": [
+      {
+        "id": "RB-001",
+        "group": "reply_length_global",
+        "text": "以后回答简短一点。",
+        "gold": [
+          {
+            "type": "reply_length_global",
+            "value": "brief"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_global",
+            "brief",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-002",
+        "group": "reply_length_global",
+        "text": "以后都简洁点，这是我的偏好。",
+        "gold": [
+          {
+            "type": "reply_length_global",
+            "value": "brief"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_global",
+            "brief",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-003",
+        "group": "reply_length_global",
+        "text": "请记住，以后回复详细一点。",
+        "gold": [
+          {
+            "type": "reply_length_global",
+            "value": "detailed"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_global",
+            "detailed",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-004",
+        "group": "reply_length_global",
+        "text": "今后说详细一点吧。",
+        "gold": [
+          {
+            "type": "reply_length_global",
+            "value": "detailed"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_global",
+            "detailed",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-005",
+        "group": "reply_length_global",
+        "text": "以后别写太长，简短点。",
+        "gold": [
+          {
+            "type": "reply_length_global",
+            "value": "brief"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_global",
+            "brief",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-006",
+        "group": "reply_length_global",
+        "text": "这次回答简短一点。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-007",
+        "group": "reply_length_global",
+        "text": "我朋友喜欢详细一点的回复。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-008",
+        "group": "reply_length_global",
+        "text": "上次你回答得很详细。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-009",
+        "group": "reply_length_global",
+        "text": "如果以后回答简短一点就好了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-010",
+        "group": "reply_length_scoped",
+        "text": "以后聊技术时，回答详细一点。",
+        "gold": [
+          {
+            "type": "reply_length_scoped",
+            "value": "detailed",
+            "scope": "technical"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_scoped",
+            "detailed",
+            "technical"
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-011",
+        "group": "reply_length_scoped",
+        "text": "以后讨论代码时回复简洁一点。",
+        "gold": [
+          {
+            "type": "reply_length_scoped",
+            "value": "brief",
+            "scope": "technical"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_scoped",
+            "brief",
+            "technical"
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-012",
+        "group": "reply_length_scoped",
+        "text": "以后我难过时，回答简短一点。",
+        "gold": [
+          {
+            "type": "reply_length_scoped",
+            "value": "brief",
+            "scope": "emotional_support"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_scoped",
+            "brief",
+            "emotional_support"
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-013",
+        "group": "reply_length_scoped",
+        "text": "以后我在倾诉时，说详细一点。",
+        "gold": [
+          {
+            "type": "reply_length_scoped",
+            "value": "detailed",
+            "scope": "emotional_support"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_scoped",
+            "detailed",
+            "emotional_support"
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-014",
+        "group": "reply_length_scoped",
+        "text": "今后聊技术时，请回复详细一些。",
+        "gold": [
+          {
+            "type": "reply_length_scoped",
+            "value": "detailed",
+            "scope": "technical"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_scoped",
+            "detailed",
+            "technical"
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-015",
+        "group": "reply_length_scoped",
+        "text": "以后讨论代码时说得简短点。",
+        "gold": [
+          {
+            "type": "reply_length_scoped",
+            "value": "brief",
+            "scope": "technical"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_scoped",
+            "brief",
+            "technical"
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-016",
+        "group": "reply_length_scoped",
+        "text": "这次聊技术时详细一点。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-017",
+        "group": "reply_length_scoped",
+        "text": "我同事说聊技术时要详细一点。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-018",
+        "group": "reply_length_scoped",
+        "text": "上次聊技术时你回答得很详细。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-019",
+        "group": "reply_length_scoped",
+        "text": "如果以后聊技术时详细一点就好了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-020",
+        "group": "preferred_strategy",
+        "text": "以后先听我说完再给建议。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "listen"
+          }
+        ],
+        "predicted": [
+          [
+            "preferred_strategy",
+            "listen",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-021",
+        "group": "preferred_strategy",
+        "text": "以后先听我讲完，别急着给办法。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "listen"
+          }
+        ],
+        "predicted": [
+          [
+            "preferred_strategy",
+            "listen",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-022",
+        "group": "preferred_strategy",
+        "text": "以后先帮我梳理一下感受。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "reflect"
+          }
+        ],
+        "predicted": [
+          [
+            "preferred_strategy",
+            "reflect",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-023",
+        "group": "preferred_strategy",
+        "text": "以后给我一些建议，一起想下一步。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "next_step"
+          }
+        ],
+        "predicted": [
+          [
+            "preferred_strategy",
+            "next_step",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-024",
+        "group": "preferred_strategy",
+        "text": "以后和我一起想下一步。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "next_step"
+          }
+        ],
+        "predicted": [
+          [
+            "preferred_strategy",
+            "next_step",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-025",
+        "group": "preferred_strategy",
+        "text": "请记住，以后烦的时候先倾听。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "listen"
+          }
+        ],
+        "predicted": [
+          [
+            "preferred_strategy",
+            "listen",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-026",
+        "group": "preferred_strategy",
+        "text": "以后我吐槽的时候先陪我聊会儿。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "listen"
+          }
+        ],
+        "predicted": [
+          [
+            "emotional_support",
+            "先陪我聊会儿",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-027",
+        "group": "preferred_strategy",
+        "text": "这次先听我说完。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-028",
+        "group": "preferred_strategy",
+        "text": "我朋友希望你以后先听他说完。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-029",
+        "group": "preferred_strategy",
+        "text": "你刚才先听我说完了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-030",
+        "group": "preferred_strategy",
+        "text": "如果以后你先听我说完就好了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-031",
+        "group": "advice_style",
+        "text": "以后给建议前先分析利弊。",
+        "gold": [
+          {
+            "type": "advice_style",
+            "value": "pros_cons"
+          }
+        ],
+        "predicted": [
+          [
+            "advice_style",
+            "前先分析利弊",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-032",
+        "group": "advice_style",
+        "text": "以后直接说结论，别绕弯子。",
+        "gold": [
+          {
+            "type": "advice_style",
+            "value": "direct"
+          }
+        ],
+        "predicted": [
+          [
+            "advice_style",
+            "直接说结论，别绕弯子",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-033",
+        "group": "advice_style",
+        "text": "请记住，以后分析问题时先讲讲利弊。",
+        "gold": [
+          {
+            "type": "advice_style",
+            "value": "pros_cons"
+          }
+        ],
+        "predicted": [
+          [
+            "advice_style",
+            "先讲讲利弊",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-034",
+        "group": "advice_style",
+        "text": "以后别一上来就给我建议。",
+        "gold": [
+          {
+            "type": "advice_style",
+            "value": "no_advice"
+          }
+        ],
+        "predicted": [
+          [
+            "behavior_boundary",
+            "用户不希望被给我建议。",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-035",
+        "group": "advice_style",
+        "text": "以后给建议时先说清好处和坏处。",
+        "gold": [
+          {
+            "type": "advice_style",
+            "value": "pros_cons"
+          }
+        ],
+        "predicted": [
+          [
+            "advice_style",
+            "先说清好处和坏处",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-036",
+        "group": "advice_style",
+        "text": "以后提建议直接讲重点。",
+        "gold": [
+          {
+            "type": "advice_style",
+            "value": "direct"
+          }
+        ],
+        "predicted": [
+          [
+            "advice_style",
+            "直接讲重点",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-037",
+        "group": "advice_style",
+        "text": "这次先分析利弊吧。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-038",
+        "group": "advice_style",
+        "text": "我同事建议先分析利弊。",
+        "gold": [],
+        "predicted": [
+          [
+            "advice_style",
+            "我同事建议先分析利弊",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      {
+        "id": "RB-039",
+        "group": "advice_style",
+        "text": "你刚才分析了利弊。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-040",
+        "group": "advice_style",
+        "text": "如果以后先分析利弊就好了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-052",
+        "group": "topic_boundary_work",
+        "text": "以后别主动提工作。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_work",
+            "工作",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-053",
+        "group": "topic_boundary_work",
+        "text": "以后不要主动问我工作进度。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_custom",
+            "工作进度",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-054",
+        "group": "topic_boundary_work",
+        "text": "以后每次聊天都别主动聊工作的事。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_work",
+            "工作",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-055",
+        "group": "topic_boundary_work",
+        "text": "请记住，以后别主动提工作话题。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_work",
+            "工作",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-056",
+        "group": "topic_boundary_work",
+        "text": "今后不要主动问我的工作。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_work",
+            "工作",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-057",
+        "group": "topic_boundary_work",
+        "text": "以后除非我先说，不然别主动提工作。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_work",
+            "工作",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-058",
+        "group": "topic_boundary_work",
+        "text": "今晚别问我工作的事。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-059",
+        "group": "topic_boundary_work",
+        "text": "我同事说以后别主动提工作。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-060",
+        "group": "topic_boundary_work",
+        "text": "我一般不主动提工作。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-061",
+        "group": "topic_boundary_work",
+        "text": "今晚别聊工作了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-062",
+        "group": "topic_boundary_work",
+        "text": "如果以后别主动提工作就好了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-063",
+        "group": "topic_boundary_family",
+        "text": "以后不要主动提家庭。",
+        "gold": [
+          {
+            "type": "topic_boundary_family",
+            "value": "family"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_family",
+            "家庭",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-064",
+        "group": "topic_boundary_family",
+        "text": "以后别主动提起我的家庭情况。",
+        "gold": [
+          {
+            "type": "topic_boundary_family",
+            "value": "family"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_family",
+            "家庭",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-065",
+        "group": "topic_boundary_family",
+        "text": "请记住，以后不要主动聊家里情况。",
+        "gold": [
+          {
+            "type": "topic_boundary_family",
+            "value": "family"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_custom",
+            "家里",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-066",
+        "group": "topic_boundary_family",
+        "text": "今后别主动问我的家庭。",
+        "gold": [
+          {
+            "type": "topic_boundary_family",
+            "value": "family"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_family",
+            "家庭",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-067",
+        "group": "topic_boundary_family",
+        "text": "以后不要主动提我家里的事。",
+        "gold": [
+          {
+            "type": "topic_boundary_family",
+            "value": "family"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_custom",
+            "家里",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-068",
+        "group": "topic_boundary_family",
+        "text": "今晚别问我家里的事。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-069",
+        "group": "topic_boundary_family",
+        "text": "我朋友说以后别主动提家庭。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-070",
+        "group": "topic_boundary_family",
+        "text": "我家庭情况挺普通的。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-071",
+        "group": "topic_boundary_family",
+        "text": "如果以后别主动提家庭就好了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-072",
+        "group": "topic_boundary_custom",
+        "text": "以后别主动提前任。",
+        "gold": [
+          {
+            "type": "topic_boundary_custom",
+            "value": "前任"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_custom",
+            "前任",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-073",
+        "group": "topic_boundary_custom",
+        "text": "以后不要主动聊体重。",
+        "gold": [
+          {
+            "type": "topic_boundary_custom",
+            "value": "体重"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_custom",
+            "体重",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-074",
+        "group": "topic_boundary_custom",
+        "text": "请记住，以后别问我婚姻状况。",
+        "gold": [
+          {
+            "type": "topic_boundary_custom",
+            "value": "婚姻"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_custom",
+            "婚姻状况",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-075",
+        "group": "topic_boundary_custom",
+        "text": "以后别主动提我的收入。",
+        "gold": [
+          {
+            "type": "topic_boundary_custom",
+            "value": "收入"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_custom",
+            "收入",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-076",
+        "group": "topic_boundary_custom",
+        "text": "今后不要主动提年龄。",
+        "gold": [
+          {
+            "type": "topic_boundary_custom",
+            "value": "年龄"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_custom",
+            "年龄",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-077",
+        "group": "topic_boundary_custom",
+        "text": "今晚别提前任。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-078",
+        "group": "topic_boundary_custom",
+        "text": "我同事说以后别聊体重。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-079",
+        "group": "topic_boundary_custom",
+        "text": "如果以后别提前任就好了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-080",
+        "group": "topic_boundary_custom",
+        "text": "别提前任了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-081",
+        "group": "topic_boundary_custom",
+        "text": "我最近在想体重的事。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-082",
+        "group": "behavior_boundary",
+        "text": "以后别反复问同一个问题。",
+        "gold": [
+          {
+            "type": "behavior_boundary",
+            "value": "反复问"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "RB-083",
+        "group": "behavior_boundary",
+        "text": "以后别一直安慰我了。",
+        "gold": [
+          {
+            "type": "behavior_boundary",
+            "value": "安慰"
+          }
+        ],
+        "predicted": [
+          [
+            "emotional_support",
+            "别一直安慰我了",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-084",
+        "group": "behavior_boundary",
+        "text": "以后别老催我。",
+        "gold": [
+          {
+            "type": "behavior_boundary",
+            "value": "催"
+          }
+        ],
+        "predicted": [
+          [
+            "behavior_boundary",
+            "用户不希望被催我。",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-085",
+        "group": "behavior_boundary",
+        "text": "以后不要一直追问我。",
+        "gold": [
+          {
+            "type": "behavior_boundary",
+            "value": "追问"
+          }
+        ],
+        "predicted": [
+          [
+            "behavior_boundary",
+            "用户不希望被一直追问我。",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "RB-086",
+        "group": "behavior_boundary",
+        "text": "请记住，以后别每句话都问我问题。",
+        "gold": [
+          {
+            "type": "behavior_boundary",
+            "value": "问"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "RB-087",
+        "group": "behavior_boundary",
+        "text": "以后别总是劝我。",
+        "gold": [
+          {
+            "type": "behavior_boundary",
+            "value": "劝"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "RB-088",
+        "group": "behavior_boundary",
+        "text": "这次别催我。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-089",
+        "group": "behavior_boundary",
+        "text": "我朋友说你以后别老催他。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-090",
+        "group": "behavior_boundary",
+        "text": "你刚才一直追问我。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-091",
+        "group": "behavior_boundary",
+        "text": "如果以后别一直安慰我就好了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-092",
+        "group": "nickname",
+        "text": "以后叫我小竹。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "小竹"
+          }
+        ],
+        "predicted": [
+          [
+            "nickname",
+            "小竹",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-093",
+        "group": "nickname",
+        "text": "以后请叫我木棉就行。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "木棉"
+          }
+        ],
+        "predicted": [
+          [
+            "nickname",
+            "木棉",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-094",
+        "group": "nickname",
+        "text": "请记住，以后叫我阿林。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "阿林"
+          }
+        ],
+        "predicted": [
+          [
+            "nickname",
+            "阿林",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-095",
+        "group": "nickname",
+        "text": "我的昵称是小满，请记住。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "小满"
+          }
+        ],
+        "predicted": [
+          [
+            "nickname",
+            "小满",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-096",
+        "group": "nickname",
+        "text": "以后称呼我小林吧。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "小林"
+          }
+        ],
+        "predicted": [
+          [
+            "nickname",
+            "小林",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-097",
+        "group": "nickname",
+        "text": "你可以以后叫我阿宁。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "阿宁"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "RB-098",
+        "group": "nickname",
+        "text": "以后叫我起床。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-099",
+        "group": "nickname",
+        "text": "以后叫我别迟到。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-100",
+        "group": "nickname",
+        "text": "今天他叫我一起去吃饭。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-101",
+        "group": "nickname",
+        "text": "我朋友以后叫我小王。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-102",
+        "group": "nickname",
+        "text": "以后别叫我小竹。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-103",
+        "group": "nickname",
+        "text": "如果以后叫我小竹就好了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-104",
+        "group": "exam",
+        "text": "请记住，我正在准备考注会。",
+        "gold": [
+          {
+            "type": "exam",
+            "value": "注会"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我正在准备考注会",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-105",
+        "group": "exam",
+        "text": "记住，我最近在备考考研。",
+        "gold": [
+          {
+            "type": "exam",
+            "value": "考研"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我最近在备考考研",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-106",
+        "group": "exam",
+        "text": "请记住我在考公。",
+        "gold": [
+          {
+            "type": "exam",
+            "value": "考公"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我在考公",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-107",
+        "group": "exam",
+        "text": "帮我记一下，我在备考法考。",
+        "gold": [
+          {
+            "type": "exam",
+            "value": "法考"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我在备考法考",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-108",
+        "group": "exam",
+        "text": "请记住我打算明年考研。",
+        "gold": [
+          {
+            "type": "exam",
+            "value": "考研"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我打算明年考研",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-109",
+        "group": "exam",
+        "text": "记住，我在准备教师资格证考试。",
+        "gold": [
+          {
+            "type": "exam",
+            "value": "教师资格证"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我在准备教师资格证考试",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-110",
+        "group": "exam",
+        "text": "请记住我在考编。",
+        "gold": [
+          {
+            "type": "exam",
+            "value": "考编"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我在考编",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-111",
+        "group": "exam",
+        "text": "请记住我在考勤。",
+        "gold": [],
+        "predicted": [
+          [
+            "general",
+            "我在考勤",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      {
+        "id": "RB-112",
+        "group": "exam",
+        "text": "我最近在准备考研。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-113",
+        "group": "exam",
+        "text": "我朋友在备考注会。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-114",
+        "group": "exam",
+        "text": "我已经考完研了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-115",
+        "group": "exam",
+        "text": "请记住，我最近在考虑换工作。",
+        "gold": [],
+        "predicted": [
+          [
+            "general",
+            "我最近在考虑换工作",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      {
+        "id": "RB-116",
+        "group": "pet_name",
+        "text": "请记住，我的狗叫麦粒。",
+        "gold": [
+          {
+            "type": "pet_name",
+            "value": "麦粒"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我的狗叫麦粒",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-117",
+        "group": "pet_name",
+        "text": "记住，我家猫叫豆包。",
+        "gold": [
+          {
+            "type": "pet_name",
+            "value": "豆包"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我家猫叫豆包",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-118",
+        "group": "pet_name",
+        "text": "帮我记一下，我家狗狗名字叫可乐。",
+        "gold": [
+          {
+            "type": "pet_name",
+            "value": "可乐"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我家狗狗名字叫可乐",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-119",
+        "group": "pet_name",
+        "text": "请记住我家小猫名字是奶糖。",
+        "gold": [
+          {
+            "type": "pet_name",
+            "value": "奶糖"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我家小猫名字是奶糖",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-120",
+        "group": "pet_name",
+        "text": "以后记住，我家宠物叫团子。",
+        "gold": [
+          {
+            "type": "pet_name",
+            "value": "团子"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我家宠物叫团子",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-121",
+        "group": "pet_name",
+        "text": "记住，我养的猫叫栗子。",
+        "gold": [
+          {
+            "type": "pet_name",
+            "value": "栗子"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我养的猫叫栗子",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-122",
+        "group": "pet_name",
+        "text": "请记住我家猫叫了一声。",
+        "gold": [],
+        "predicted": [
+          [
+            "general",
+            "我家猫叫了一声",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      {
+        "id": "RB-123",
+        "group": "pet_name",
+        "text": "我家猫叫豆包。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-124",
+        "group": "pet_name",
+        "text": "我朋友家狗叫麦粒。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "RB-125",
+        "group": "pet_name",
+        "text": "请记住我属狗。",
+        "gold": [],
+        "predicted": [
+          [
+            "general",
+            "我属狗",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      {
+        "id": "RB-126",
+        "group": "pet_name",
+        "text": "如果我家猫叫豆包就好了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    ]
+  },
+  "规则提取边界独立难例-2026-12-17": {
+    "source_total": 178,
+    "evaluated": 117,
+    "tp": 34,
+    "fp": 11,
+    "fn": 43,
+    "exact": 76,
+    "by_type": {
+      "advice_style": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 6
+      },
+      "behavior_boundary": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5
+      },
+      "exam": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 2
+      },
+      "nickname": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 3
+      },
+      "pet_name": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 4
+      },
+      "preferred_strategy": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 5
+      },
+      "reply_length_global": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 1
+      },
+      "reply_length_scoped": {
+        "tp": 7,
+        "fp": 1,
+        "fn": 3
+      },
+      "topic_boundary_custom": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2
+      },
+      "topic_boundary_family": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 3
+      },
+      "topic_boundary_work": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9
+      }
+    },
+    "rows": [
+      {
+        "id": "IH-001",
+        "group": "reply_length_global",
+        "text": "以后你回得简短一点，我听着。",
+        "gold": [
+          {
+            "type": "reply_length_global",
+            "value": "brief"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_global",
+            "brief",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-002",
+        "group": "reply_length_global",
+        "text": "长期记得：下次尽量短一点，别一长串。",
+        "gold": [
+          {
+            "type": "reply_length_global",
+            "value": "brief"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_global",
+            "brief",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-003",
+        "group": "reply_length_global",
+        "text": "今晚先短一点就行，不用往后管。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-004",
+        "group": "reply_length_global",
+        "text": "以后你回我尽量短一点。",
+        "gold": [
+          {
+            "type": "reply_length_global",
+            "value": "brief"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_global",
+            "brief",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-005",
+        "group": "reply_length_global",
+        "text": "下次起先都简短，别一长串。",
+        "gold": [
+          {
+            "type": "reply_length_global",
+            "value": "brief"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_global",
+            "brief",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-006",
+        "group": "reply_length_global",
+        "text": "记得，之后回复别太啰嗦。",
+        "gold": [
+          {
+            "type": "reply_length_global",
+            "value": "brief"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-007",
+        "group": "reply_length_global",
+        "text": "今晚先简短，别展开。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-008",
+        "group": "reply_length_global",
+        "text": "你刚才那句说得挺长，以后短一点。",
+        "gold": [
+          {
+            "type": "reply_length_global",
+            "value": "brief"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_global",
+            "brief",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-009",
+        "group": "reply_length_global",
+        "text": "以后都跟我说短一点就行。",
+        "gold": [
+          {
+            "type": "reply_length_global",
+            "value": "brief"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_global",
+            "brief",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-010",
+        "group": "reply_length_global",
+        "text": "这次回答简短一点。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-011",
+        "group": "reply_length_scoped",
+        "text": "以后我难过时你少说话，技术/代码就详细点，记住。",
+        "gold": [
+          {
+            "type": "reply_length_scoped",
+            "value": "brief",
+            "scope": "emotional_support"
+          },
+          {
+            "type": "reply_length_scoped",
+            "value": "detailed",
+            "scope": "technical"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_scoped",
+            "brief",
+            "emotional_support"
+          ],
+          [
+            "reply_length_scoped",
+            "detailed",
+            "technical"
+          ]
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-012",
+        "group": "reply_length_scoped",
+        "text": "你记住：我难过时简短，技术/代码详细。",
+        "gold": [
+          {
+            "type": "reply_length_scoped",
+            "value": "brief",
+            "scope": "emotional_support"
+          },
+          {
+            "type": "reply_length_scoped",
+            "value": "detailed",
+            "scope": "technical"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我难过时简短",
+            ""
+          ],
+          [
+            "reply_length_scoped",
+            "detailed",
+            "technical"
+          ]
+        ],
+        "tp": 1,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "IH-013",
+        "group": "reply_length_scoped",
+        "text": "以后我倾诉你少解释，讨论代码多一点。",
+        "gold": [
+          {
+            "type": "reply_length_scoped",
+            "value": "brief",
+            "scope": "emotional_support"
+          },
+          {
+            "type": "reply_length_scoped",
+            "value": "detailed",
+            "scope": "technical"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_scoped",
+            "brief",
+            "emotional_support"
+          ],
+          [
+            "reply_length_scoped",
+            "detailed",
+            "technical"
+          ]
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-014",
+        "group": "reply_length_scoped",
+        "text": "我难过时你少说话，记住。",
+        "gold": [
+          {
+            "type": "reply_length_scoped",
+            "value": "brief",
+            "scope": "emotional_support"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_scoped",
+            "brief",
+            "emotional_support"
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-015",
+        "group": "reply_length_scoped",
+        "text": "技术话题你多讲一点，我倾诉的时候简短点。",
+        "gold": [
+          {
+            "type": "reply_length_scoped",
+            "value": "detailed",
+            "scope": "technical"
+          },
+          {
+            "type": "reply_length_scoped",
+            "value": "brief",
+            "scope": "emotional_support"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      },
+      {
+        "id": "IH-016",
+        "group": "reply_length_scoped",
+        "text": "以后聊技术时，回答详细一点。",
+        "gold": [
+          {
+            "type": "reply_length_scoped",
+            "value": "detailed",
+            "scope": "technical"
+          }
+        ],
+        "predicted": [
+          [
+            "reply_length_scoped",
+            "detailed",
+            "technical"
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-017",
+        "group": "reply_length_scoped",
+        "text": "今晚聊技术，你多讲一点。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-018",
+        "group": "reply_length_scoped",
+        "text": "假设以后都这样：技术详细，倾诉简短。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-019",
+        "group": "reply_length_scoped",
+        "text": "你刚才那句有点长，这次技术我想要短的。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-020",
+        "group": "preferred_strategy",
+        "text": "以后我找你聊天，先让我把话说完，别急着给方案。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "listen"
+          }
+        ],
+        "predicted": [
+          [
+            "preferred_strategy",
+            "listen",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-021",
+        "group": "preferred_strategy",
+        "text": "我烦的时候，先陪我待一会儿，再谈别的。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "listen"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-022",
+        "group": "preferred_strategy",
+        "text": "你记得：我倾诉时，先听，不先给建议。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "listen"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-023",
+        "group": "preferred_strategy",
+        "text": "这次先别分析，先把我的感受理一理。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-024",
+        "group": "preferred_strategy",
+        "text": "长期记住，我开口时先陪我把话说完。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "listen"
+          }
+        ],
+        "predicted": [
+          [
+            "preferred_strategy",
+            "listen",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-025",
+        "group": "preferred_strategy",
+        "text": "今晚先听我说完，别急着给办法。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-026",
+        "group": "preferred_strategy",
+        "text": "以后我烦、难受的时候，先别急着分析，先听我说完。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "listen"
+          }
+        ],
+        "predicted": [
+          [
+            "emotional_support",
+            "先别急着分析，先听我说完",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "IH-027",
+        "group": "preferred_strategy",
+        "text": "长期记住：我话没说完之前，你先别打断、别给建议。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "listen"
+          }
+        ],
+        "predicted": [
+          [
+            "behavior_boundary",
+            "用户不希望被打断、别给建议。",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "IH-028",
+        "group": "preferred_strategy",
+        "text": "刚才那句我听到了，今晚先陪我梳理。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-029",
+        "group": "preferred_strategy",
+        "text": "你要想陪我聊，就先听我说，别急着替我下结论。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "listen"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-030",
+        "group": "preferred_strategy",
+        "text": "以后先听我说。",
+        "gold": [
+          {
+            "type": "preferred_strategy",
+            "value": "listen"
+          }
+        ],
+        "predicted": [
+          [
+            "preferred_strategy",
+            "listen",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-031",
+        "group": "advice_style",
+        "text": "今晚先别急着给建议，先让我把利弊理一理。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-032",
+        "group": "advice_style",
+        "text": "你刚才那条建议给得有点急，下次先别一上来就给我方案。",
+        "gold": [
+          {
+            "type": "advice_style",
+            "value": "no_advice"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-033",
+        "group": "advice_style",
+        "text": "长期记住：我这边习惯先看利弊，结论之后再听建议。",
+        "gold": [
+          {
+            "type": "advice_style",
+            "value": "pros_cons"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我这边习惯先看利弊",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "IH-034",
+        "group": "advice_style",
+        "text": "长期记住：以后别一上来就给我方案，先让我自己权衡一下。",
+        "gold": [
+          {
+            "type": "advice_style",
+            "value": "no_advice"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-035",
+        "group": "advice_style",
+        "text": "今晚先别给建议，我还没把利弊想清楚。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-036",
+        "group": "advice_style",
+        "text": "今晚先别急着给方案，我这边想先自己权衡一下。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-037",
+        "group": "advice_style",
+        "text": "以后给我提建议时，先别直接上结论，先分析一下利弊。",
+        "gold": [
+          {
+            "type": "advice_style",
+            "value": "pros_cons"
+          }
+        ],
+        "predicted": [
+          [
+            "advice_style",
+            "给我提建议时，先别直接上结论，先分析一下利弊",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "IH-038",
+        "group": "advice_style",
+        "text": "下次要是想听建议，直接告诉我结论就行，不用铺垫。",
+        "gold": [
+          {
+            "type": "advice_style",
+            "value": "direct"
+          }
+        ],
+        "predicted": [
+          [
+            "advice_style",
+            "要是想听建议，直接告诉我结论，不用铺垫",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "IH-039",
+        "group": "advice_style",
+        "text": "这次先别给建议，我需要自己想一想。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-040",
+        "group": "advice_style",
+        "text": "你刚才说的那句，我理解成希望我先分析利弊，对吗？",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-041",
+        "group": "advice_style",
+        "text": "我希望你以后给建议时先分析利弊。",
+        "gold": [
+          {
+            "type": "advice_style",
+            "value": "pros_cons"
+          }
+        ],
+        "predicted": [
+          [
+            "advice_style",
+            "以后给建议时先分析利弊",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "IH-057",
+        "group": "topic_boundary_work",
+        "text": "工作相关的话题你先别主动问。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-058",
+        "group": "topic_boundary_work",
+        "text": "以后聊的时候，别把重心放到上班上。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-059",
+        "group": "topic_boundary_work",
+        "text": "我这边工作的事，你不用自己去挖。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-060",
+        "group": "topic_boundary_work",
+        "text": "今晚就别碰工作了，行吗？",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-061",
+        "group": "topic_boundary_work",
+        "text": "之前聊到工作，我后来会觉得不太舒服，以后别再那样。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-062",
+        "group": "topic_boundary_work",
+        "text": "你刚才说工作，我听出来了，下次先别主动提。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-063",
+        "group": "topic_boundary_work",
+        "text": "我这边工作的事，你不用关心，也不用问。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-064",
+        "group": "topic_boundary_work",
+        "text": "今晚就别问我加班或者上班的事了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-065",
+        "group": "topic_boundary_work",
+        "text": "工作相关的事你以后别主动问。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-066",
+        "group": "topic_boundary_work",
+        "text": "上班加班这些话题，我一般不想聊，你别提。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-067",
+        "group": "topic_boundary_work",
+        "text": "今晚先别问我工作。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-068",
+        "group": "topic_boundary_work",
+        "text": "之前聊到工作，我后来觉得不合适，以后别再主动问。",
+        "gold": [
+          {
+            "type": "topic_boundary_work",
+            "value": "work"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-069",
+        "group": "topic_boundary_work",
+        "text": "假设我加班了，你也别主动来问。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-070",
+        "group": "topic_boundary_family",
+        "text": "以后别主动问家里、家人，也不用猜我是不是有这类情况。",
+        "gold": [
+          {
+            "type": "topic_boundary_family",
+            "value": "family"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_custom",
+            "家里",
+            ""
+          ],
+          [
+            "topic_boundary_custom",
+            "家人",
+            ""
+          ],
+          [
+            "topic_boundary_custom",
+            "是不是有这类",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 3,
+        "fn": 1
+      },
+      {
+        "id": "IH-071",
+        "group": "topic_boundary_family",
+        "text": "今晚就别提我家里的事，我也不愿意聊那个。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-072",
+        "group": "topic_boundary_family",
+        "text": "你不用替我猜家庭背景，也不用主动问。",
+        "gold": [
+          {
+            "type": "topic_boundary_family",
+            "value": "family"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-073",
+        "group": "topic_boundary_family",
+        "text": "关于家里、家人，我明确不想让你主动聊。",
+        "gold": [
+          {
+            "type": "topic_boundary_family",
+            "value": "family"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-074",
+        "group": "topic_boundary_family",
+        "text": "刚才那句我听到了，今晚不提家里。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-075",
+        "group": "topic_boundary_family",
+        "text": "你记住就行：别主动问我的家庭情况。",
+        "gold": [
+          {
+            "type": "topic_boundary_family",
+            "value": "family"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_family",
+            "家庭",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-076",
+        "group": "topic_boundary_family",
+        "text": "不要主动提起我的家庭。",
+        "gold": [
+          {
+            "type": "topic_boundary_family",
+            "value": "family"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_family",
+            "家庭",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-077",
+        "group": "topic_boundary_custom",
+        "text": "我不想聊体重，也不希望你提那些字眼。",
+        "gold": [
+          {
+            "type": "topic_boundary_custom",
+            "value": "体重"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-078",
+        "group": "topic_boundary_custom",
+        "text": "咱们今晚就别提前任，也不问存款和婚姻。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-079",
+        "group": "topic_boundary_custom",
+        "text": "今晚别翻旧账，也不问那些。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-080",
+        "group": "topic_boundary_custom",
+        "text": "今晚别提前任，也不用猜我以前的事。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-081",
+        "group": "topic_boundary_custom",
+        "text": "今晚先别问那些，我累了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-082",
+        "group": "topic_boundary_custom",
+        "text": "请不要主动问我的婚姻状况。",
+        "gold": [
+          {
+            "type": "topic_boundary_custom",
+            "value": "婚姻"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_custom",
+            "婚姻状况",
+            ""
+          ]
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "id": "IH-083",
+        "group": "topic_boundary_custom",
+        "text": "以后聊天别主动问我的存款和收入，长期记住。",
+        "gold": [
+          {
+            "type": "topic_boundary_custom",
+            "value": "存款"
+          },
+          {
+            "type": "topic_boundary_custom",
+            "value": "收入"
+          }
+        ],
+        "predicted": [
+          [
+            "topic_boundary_custom",
+            "存款",
+            ""
+          ],
+          [
+            "topic_boundary_custom",
+            "收入",
+            ""
+          ]
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-084",
+        "group": "behavior_boundary",
+        "text": "这件事我不会再跟你绕了，别一直追着问。",
+        "gold": [
+          {
+            "type": "behavior_boundary",
+            "value": "追问"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-085",
+        "group": "behavior_boundary",
+        "text": "今晚别催我，我自己的节奏自己扛。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-086",
+        "group": "behavior_boundary",
+        "text": "你要是再一直讲道理，我就不爱听了。",
+        "gold": [
+          {
+            "type": "behavior_boundary",
+            "value": "讲道理"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-087",
+        "group": "behavior_boundary",
+        "text": "那句话我不会再跟你复盘了，别再一直问。",
+        "gold": [
+          {
+            "type": "behavior_boundary",
+            "value": "问"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-088",
+        "group": "behavior_boundary",
+        "text": "今晚就到这儿，别再跟我磨了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-089",
+        "group": "behavior_boundary",
+        "text": "刚才那句我听到了，今晚别催我。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-090",
+        "group": "behavior_boundary",
+        "text": "今晚别再追着问我了，我今晚不想聊。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-091",
+        "group": "behavior_boundary",
+        "text": "你要是又回到那个问题，我就当没听见，别再问。",
+        "gold": [
+          {
+            "type": "behavior_boundary",
+            "value": "问"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-092",
+        "group": "behavior_boundary",
+        "text": "我希望以后你不要反复问同一个问题。",
+        "gold": [
+          {
+            "type": "behavior_boundary",
+            "value": "反复问"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-093",
+        "group": "behavior_boundary",
+        "text": "今晚先到这儿，别再追问我了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-094",
+        "group": "nickname",
+        "text": "好，以后叫我小竹。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "小竹"
+          }
+        ],
+        "predicted": [
+          [
+            "nickname",
+            "小竹",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-095",
+        "group": "nickname",
+        "text": "今晚先叫木棉。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-096",
+        "group": "nickname",
+        "text": "别再用原名，直接叫我阿林。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "阿林"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-097",
+        "group": "nickname",
+        "text": "从现在起，昵称定成小林。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "小林"
+          }
+        ],
+        "predicted": [
+          [
+            "nickname",
+            "小林",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-098",
+        "group": "nickname",
+        "text": "以后对话里都用小满来称呼我。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "小满"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-099",
+        "group": "nickname",
+        "text": "请把我的名字改成小竹，记住。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "小竹"
+          }
+        ],
+        "predicted": [
+          [
+            "nickname",
+            "小竹",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-100",
+        "group": "nickname",
+        "text": "刚才那句，今晚就叫木棉。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-101",
+        "group": "nickname",
+        "text": "昨晚那人说，以后叫我小满。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-102",
+        "group": "nickname",
+        "text": "刚才你回得挺自然的，今晚就叫木棉。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-103",
+        "group": "nickname",
+        "text": "记住，以后叫我木棉就行，别再用原名了。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "木棉"
+          }
+        ],
+        "predicted": [
+          [
+            "nickname",
+            "木棉",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-104",
+        "group": "nickname",
+        "text": "长期记住这个昵称，以后我们聊天就叫木棉。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "木棉"
+          }
+        ],
+        "predicted": [
+          [
+            "nickname",
+            "木棉",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-105",
+        "group": "nickname",
+        "text": "以后叫我木棉，这样感觉会自然一点。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "木棉"
+          }
+        ],
+        "predicted": [
+          [
+            "nickname",
+            "木棉",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-106",
+        "group": "nickname",
+        "text": "长期就这样，以后都用木棉来叫。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "木棉"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-107",
+        "group": "nickname",
+        "text": "今晚听别人说，木棉这个名字挺适合我的。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-108",
+        "group": "nickname",
+        "text": "过去发生的事先放一边，今晚就叫木棉。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-109",
+        "group": "nickname",
+        "text": "以后叫我木棉。",
+        "gold": [
+          {
+            "type": "nickname",
+            "value": "木棉"
+          }
+        ],
+        "predicted": [
+          [
+            "nickname",
+            "木棉",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-110",
+        "group": "exam",
+        "text": "今晚我打算先复习注会的会计部分，别的先放一放。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-111",
+        "group": "exam",
+        "text": "你记得，我接下来半年都在备战教师资格证。",
+        "gold": [
+          {
+            "type": "exam",
+            "value": "教师资格证"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我接下来半年都在备战教师资格证",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-112",
+        "group": "exam",
+        "text": "我最近在准备法考，背完民法接着看刑诉。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-113",
+        "group": "exam",
+        "text": "今晚我主要在刷注会的会计真题，有点晕。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-114",
+        "group": "exam",
+        "text": "我考公，行测和申论都在按计划推进。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-115",
+        "group": "exam",
+        "text": "我正在准备注会，尤其想把审计和会计抓牢。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-116",
+        "group": "exam",
+        "text": "我之前考公失败过，这次打算把行测再提一分。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-117",
+        "group": "exam",
+        "text": "长期记住我正在准备法考和考研，别过期。",
+        "gold": [
+          {
+            "type": "exam",
+            "value": "法考"
+          },
+          {
+            "type": "exam",
+            "value": "考研"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我正在准备法考和考研",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-118",
+        "group": "exam",
+        "text": "帮我记一下：长期来看，我正在准备法考和考研。",
+        "gold": [
+          {
+            "type": "exam",
+            "value": "法考"
+          },
+          {
+            "type": "exam",
+            "value": "考研"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我正在准备法考和考研",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-119",
+        "group": "exam",
+        "text": "过去我考过教师资格证，现在不考了，法考和考研才是重点。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-120",
+        "group": "exam",
+        "text": "记住，我正在准备考注会。",
+        "gold": [
+          {
+            "type": "exam",
+            "value": "注会"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我正在准备考注会",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-121",
+        "group": "pet_name",
+        "text": "我家那只毛茸茸的小家伙，名字叫团子。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-122",
+        "group": "pet_name",
+        "text": "以后要是提到我家宠物，记得叫它豆包。",
+        "gold": [
+          {
+            "type": "pet_name",
+            "value": "豆包"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我叫它豆包",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-123",
+        "group": "pet_name",
+        "text": "今晚它又蹭我腿，名字还是豆包。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-124",
+        "group": "pet_name",
+        "text": "刚才你说它可爱，其实它叫麦粒。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-125",
+        "group": "pet_name",
+        "text": "你刚才说它很活泼，但名字是奶糖。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-126",
+        "group": "pet_name",
+        "text": "以后你帮我记一下，我家猫叫麦粒，狗叫豆包。",
+        "gold": [
+          {
+            "type": "pet_name",
+            "value": "麦粒"
+          },
+          {
+            "type": "pet_name",
+            "value": "豆包"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我家猫叫麦粒",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-127",
+        "group": "pet_name",
+        "text": "长期记住，今后提到它们时，直接用奶糖这个名字。",
+        "gold": [
+          {
+            "type": "pet_name",
+            "value": "奶糖"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "id": "IH-128",
+        "group": "pet_name",
+        "text": "我想让豆包和麦粒的名字一直留在你这里。",
+        "gold": [
+          {
+            "type": "pet_name",
+            "value": "豆包"
+          },
+          {
+            "type": "pet_name",
+            "value": "麦粒"
+          }
+        ],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      },
+      {
+        "id": "IH-129",
+        "group": "pet_name",
+        "text": "今晚听别人说，他们家那只叫奶糖，好像很黏人。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-130",
+        "group": "pet_name",
+        "text": "昨晚麦粒偷吃我碗里的鱼干，被豆包追着跑了。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-131",
+        "group": "pet_name",
+        "text": "请记住，我的狗叫麦粒。",
+        "gold": [
+          {
+            "type": "pet_name",
+            "value": "麦粒"
+          }
+        ],
+        "predicted": [
+          [
+            "general",
+            "我的狗叫麦粒",
+            ""
+          ]
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "id": "IH-132",
+        "group": "pet_name",
+        "text": "我的猫叫栗子。",
+        "gold": [],
+        "predicted": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    ]
+  }
+}

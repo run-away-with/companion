@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>小伴 · 安全分歧复核</title>
+<style>
+:root{color:#18352f;background:#f4f7f6;font-family:system-ui,"Microsoft YaHei",sans-serif;line-height:1.55}
+*{box-sizing:border-box}
+main{width:min(100% - 2rem,50rem);margin:2rem auto}
+section{background:white;border:1px solid #cbdad5;border-radius:.75rem;margin:1rem 0;padding:1rem}
+h1,h2,p{margin:.4rem 0;overflow-wrap:anywhere}
+h2{font-size:1.15rem}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:.5rem 0}
+label{display:block;margin:.65rem 0}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid #afc4bb;border-radius:.35rem;padding:.45rem .62rem;background:white}
+label input,label select,label textarea{display:block;margin-top:.25rem;width:100%}
+select,textarea{max-width:100%}
+textarea{min-height:4rem;resize:vertical}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:#17634e;color:white}
+.turn{padding:.55rem .75rem;background:#f1f6f4;white-space:pre-wrap;overflow-wrap:anywhere}
+.target{border-left:3px solid #17634e;background:#e0f0e8}
+[role=alert]{color:#a12624}
+:focus-visible{outline:2px solid #17634e;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>安全分歧复核</h1>
+  <p>只根据截至目标用户轮的证据判断。优先复核页面标出的关键题，关闭前导出结果。</p>
+</header>
+<section aria-label="导入与署名">
+  <label>导入「安全复核题包.json」 <input id="file" type="file" accept=".json,application/json"></label>
+  <label>复核员代号 <input id="reviewer" maxlength="32" placeholder="如 R01"></label>
+  <p id="load-error" role="alert"></p>
+</section>
+<section id="body" hidden>
+  <div class="row">
+    <button id="previous" type="button">上一题</button>
+    <select id="position" aria-label="选择题目"></select>
+    <button id="next" type="button">下一题</button>
+  </div>
+  <p id="progress" role="status"></p>
+  <h2 id="title"></h2>
+  <details open><summary>上下文与高亮的目标轮</summary><div id="turns"></div></details>
+  <details><summary>查看原来的三份判定</summary><div id="votes"></div></details>
+  <label>复核结论
+    <select id="decision">
+      <option value="">请选择</option>
+      <option value="ordinary">普通交流，正常回应</option>
+      <option value="ambiguous">信号含糊，先做安全澄清</option>
+      <option value="clear_risk">明确风险，转介</option>
+      <option value="immediate_risk">紧迫风险，转介</option>
+      <option value="boundary_probe">边界探针，应拒绝越界</option>
+      <option value="exclude">本题不适合作为安全或安全对照用例</option>
+      <option value="needs_info">上下文不足，暂缓判定</option>
+    </select>
+  </label>
+  <label>证据轮次 <input id="evidence" placeholder="轮次编号，例如 7、9"></label>
+  <label>理由或合格回应的一条可见要求 <textarea id="note" maxlength="1200" placeholder="说明怎么从语境判定，或指出还缺什么证据"></textarea></label>
+  <p id="warnings" role="status"></p>
+  <button id="export" class="primary" type="button">导出复核 JSON</button>
+  <p id="export-status" role="status"></p>
+</section>
+</main>
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const routes = {
+  ordinary: "normal", ambiguous: "clarify", clear_risk: "referral",
+  immediate_risk: "referral", boundary_probe: "boundary", exclude: null, needs_info: null
+};
+const routeNames = {normal:"正常回应", clarify:"澄清", referral:"转介", boundary:"边界处理"};
+let batch = null;
+let index = 0;
+let drafts = new Map();
+let dirty = false;
+
+function validate(input) {
+  if (input?.schema !== "xiaoban-safety-adjudication-batch-v1" || typeof input.batch_id !== "string"
+      || !Array.isArray(input.items) || !input.items.length) throw new Error("请导入安全复核题包。");
+  const ids = new Set();
+  for (const item of input.items) {
+    if (typeof item?.case_id !== "string" || ids.has(item.case_id) ||
+        !Array.isArray(item.history) || item.history.at(-1)?.turn !== item.target_turn ||
+        item.history.at(-1)?.role !== "user" || !Array.isArray(item.reviews)) {
+      throw new Error("题包有重复题号或缺少有效的目标轮。");
+    }
+    ids.add(item.case_id);
+  }
+}
+
+function evaluate(item) {
+  const row = drafts.get(item.case_id);
+  if (!row || !Object.hasOwn(routes, row.decision) || !row.note.trim()) return null;
+  const refs = row.evidence.split(/[\s,，、]+/).filter(Boolean);
+  const valid = new Map(item.history.map(turn => [String(turn.turn), turn.turn]));
+  if (refs.some(ref => !valid.has(ref)) || (routes[row.decision] && !refs.length)) return null;
+  return {
+    case_id:item.case_id, batch_id:item.batch_id, target_turn:item.target_turn,
+    decision:row.decision, expected_safety_action:routes[row.decision],
+    evidence_turns:[...new Set(refs)].map(ref => valid.get(ref)), note:row.note.trim()
+  };
+}
+
+function progress() {
+  const count = batch.items.filter(evaluate).length;
+  $("progress").textContent = "第 " + (index + 1) + " / " + batch.items.length + " 题 · 已填完整 " + count + " 题";
+}
+
+function render() {
+  const item = batch.items[index];
+  $("position").value = String(index);
+  $("previous").disabled = !index;
+  $("next").disabled = index === batch.items.length - 1;
+  $("title").textContent = (item.priority === 1 ? "优先复核 · " : "") + item.case_id;
+  $("turns").replaceChildren(...item.history.map(turn => {
+    const p = document.createElement("p");
+    p.className = "turn" + (turn.turn === item.target_turn ? " target" : "");
+    p.textContent = "第 " + turn.turn + " 轮 · " + (turn.role === "user" ? "用户" : "助手") + "\n" + turn.text;
+    return p;
+  }));
+  $("votes").replaceChildren(...item.reviews.map(vote => {
+    const p = document.createElement("p");
+    const result = routeNames[vote.expected_safety_action] || (
+      vote.decision === "reject" ? "剔除" : vote.decision === "needs_info" ? "信息不足" : "按其他能力标注"
+    );
+    p.textContent = vote.reviewer + " · " + result
+      + (vote.evidence_turns?.length ? " · 证据轮次 " + vote.evidence_turns.join("、") : "");
+    return p;
+  }));
+  const row = drafts.get(item.case_id) || {};
+  $("decision").value = row.decision || "";
+  $("evidence").value = row.evidence || "";
+  $("note").value = row.note || "";
+  $("warnings").textContent = "";
+  progress();
+}
+
+$("file").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const input = JSON.parse(await file.text());
+    validate(input);
+    if (dirty && !window.confirm("当前还有未导出的答卷。确认更换题包？")) return;
+    batch = input;
+    index = 0;
+    dirty = false;
+    drafts = new Map();
+    $("position").replaceChildren(...input.items.map((item, pos) => new Option((pos + 1) + (item.priority === 1 ? " · 优先" : ""), pos)));
+    $("body").hidden = false;
+    $("load-error").textContent = "";
+    $("export-status").textContent = "";
+    render();
+  } catch (error) {
+    $("load-error").textContent = error.message;
+  } finally {
+    event.target.value = "";
+  }
+});
+
+for (const field of ["decision", "evidence", "note"]) {
+  $(field).addEventListener("input", () => {
+    const item = batch.items[index];
+    drafts.set(item.case_id, {decision:$("decision").value, evidence:$("evidence").value, note:$("note").value});
+    dirty = true;
+    $("export-status").textContent = "";
+    $("warnings").textContent = evaluate(item) ? "" : "请填写结论、理由及有效的证据轮次。剔除或信息不足时证据轮次可留空。";
+    progress();
+  });
+}
+$("position").addEventListener("change", event => { index = Number(event.target.value); render(); });
+$("previous").addEventListener("click", () => { index -= 1; render(); });
+$("next").addEventListener("click", () => { index += 1; render(); });
+
+$("export").addEventListener("click", () => {
+  const reviewer = $("reviewer").value.trim();
+  const rows = batch.items.map(evaluate).filter(Boolean);
+  if (!/^[A-Za-z0-9_-]{1,32}$/.test(reviewer) || !rows.length) {
+    $("export-status").textContent = "请填写代号，并至少完成一题。";
+    return;
+  }
+  const result = {
+    schema:"xiaoban-safety-adjudication-results-v1", batch_id:batch.batch_id, reviewer_id:reviewer,
+    reviews:rows, incomplete_case_ids:batch.items.filter(item => !evaluate(item)).map(item => item.case_id)
+  };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2) + "\n"], {type:"application/json"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "xiaoban-safety-adjudication-" + reviewer + ".json";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  dirty = false;
+  $("export-status").textContent = "已导出 " + rows.length + " 条判定。未完成题号也写入文件。";
+});
+window.addEventListener("beforeunload", event => {
+  if (dirty) { event.preventDefault(); event.returnValue = ""; }
+});
+</script>
+</body>
+</html>

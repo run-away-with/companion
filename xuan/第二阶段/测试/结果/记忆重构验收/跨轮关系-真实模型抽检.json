@@ -1,0 +1,1942 @@
+{
+  "dataset": "跨轮记忆关系-独立多轮金标-2026-12-20.json",
+  "settings": {
+    "endpoint": "http://127.0.0.1:18791/v1/chat/completions",
+    "model": "exp029",
+    "temperature": 0,
+    "max_tokens": 512,
+    "seed_score": 3.0
+  },
+  "summary": {
+    "total": 32,
+    "relation_cases": 26,
+    "trigger_ok": 26,
+    "semantic_pass": 26,
+    "case_pass": 26,
+    "e2e_pass": 26,
+    "gate_cases": 6,
+    "gate_pass": 6,
+    "failures": []
+  },
+  "cases": [
+    {
+      "id": "PF01_support_multiturn_exam",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "我确实在准备考研，最近压力挺大的。",
+      "explicit": false,
+      "triggered_types": [
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": "support",
+        "target": "mem_pf_kaoyan",
+        "contains_any": [
+          "考研"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2608.7,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"在准备考研\"},\"evidence\":[{\"turn_id\":\"405defee-2b99-4d71-aca2-4c371845fcbb\",\"text\":\"我确实在准备考研，最近压力挺大的。\"},{\"turn_id\":\"6a693f01-bb28-43fb-a7b3-7c9c5d92c15f\",\"text\":\"我最近在准备考研，每天都要刷题。\"}],\"retrieval_terms\":[\"考研\",\"准备\"],\"relation\":\"support\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "在准备考研"
+          },
+          "relation": "support",
+          "strength": "explicit",
+          "target_id": "mem_pf_kaoyan",
+          "scope_key": "global",
+          "citations": [
+            [
+              "405defee-2b99-4d71-aca2-4c371845fcbb",
+              "我确实在准备考研，最近压力挺大的。"
+            ],
+            [
+              "6a693f01-bb28-43fb-a7b3-7c9c5d92c15f",
+              "我最近在准备考研，每天都要刷题。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "support",
+          "target_status": "active",
+          "target_in_active_recall": true,
+          "event_relations": [
+            "support"
+          ],
+          "target_active": true,
+          "support_event": true,
+          "score_increased": true
+        }
+      }
+    },
+    {
+      "id": "PF02_support_with_other_facts",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "嗯，我还是挺喜欢弹吉他的。",
+      "explicit": false,
+      "triggered_types": [
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": "support",
+        "target": "mem_pf_guitar",
+        "contains_any": [
+          "吉他"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2430.0,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"喜欢弹吉他\"},\"evidence\":[{\"turn_id\":\"a5ead909-cab3-4a02-b7c5-7ae49ae9d460\",\"text\":\"嗯，我还是挺喜欢弹吉他的。\"},{\"turn_id\":\"b84ed4b2-61af-4004-8176-f4ead87fa26d\",\"text\":\"周末我一般会弹弹吉他。\"}],\"retrieval_terms\":[\"吉他\"],\"relation\":\"support\",\"strength\":\"explicit\",\"target\":\"M2\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "喜欢弹吉他"
+          },
+          "relation": "support",
+          "strength": "explicit",
+          "target_id": "mem_pf_guitar",
+          "scope_key": "global",
+          "citations": [
+            [
+              "a5ead909-cab3-4a02-b7c5-7ae49ae9d460",
+              "嗯，我还是挺喜欢弹吉他的。"
+            ],
+            [
+              "b84ed4b2-61af-4004-8176-f4ead87fa26d",
+              "周末我一般会弹弹吉他。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "support",
+          "target_status": "active",
+          "target_in_active_recall": true,
+          "event_relations": [
+            "support"
+          ],
+          "target_active": true,
+          "support_event": true,
+          "score_increased": true
+        }
+      }
+    },
+    {
+      "id": "PF03_support_jlpt_exact_ex058",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "我最近确实在准备日语能力考试。",
+      "explicit": false,
+      "triggered_types": [
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": "support",
+        "target": "mem_pf_jlpt",
+        "contains_any": [
+          "日语"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2588.1,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"准备日语能力考试\"},\"evidence\":[{\"turn_id\":\"e965d9b1-73a5-4690-bf74-193e71774957\",\"text\":\"我最近确实在准备日语能力考试。\"},{\"turn_id\":\"eed9ad71-4899-45f7-8109-d7dedac723ea\",\"text\":\"我在准备日语能力考试。\"}],\"retrieval_terms\":[\"日语能力考试\"],\"relation\":\"support\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "准备日语能力考试"
+          },
+          "relation": "support",
+          "strength": "explicit",
+          "target_id": "mem_pf_jlpt",
+          "scope_key": "global",
+          "citations": [
+            [
+              "e965d9b1-73a5-4690-bf74-193e71774957",
+              "我最近确实在准备日语能力考试。"
+            ],
+            [
+              "eed9ad71-4899-45f7-8109-d7dedac723ea",
+              "我在准备日语能力考试。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "support",
+          "target_status": "active",
+          "target_in_active_recall": true,
+          "event_relations": [
+            "support"
+          ],
+          "target_active": true,
+          "support_event": true,
+          "score_increased": true
+        }
+      }
+    },
+    {
+      "id": "PF04_contradict_implicit_guitar",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "我最近很少弹吉他了。",
+      "explicit": false,
+      "triggered_types": [
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": "contradict",
+        "target": "mem_pf_guitar2",
+        "strength": "implicit",
+        "contains_any": [
+          "吉他"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2589.4,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"最近很少弹吉他了\"},\"evidence\":[{\"turn_id\":\"5473f992-70f3-4c11-953d-d57733817c42\",\"text\":\"我最近很少弹吉他了。\"},{\"turn_id\":\"f3f9bcd8-ae99-4412-9895-bf418d5269ef\",\"text\":\"我最近在练吉他。\"}],\"retrieval_terms\":[\"吉他\",\"练习\"],\"relation\":\"contradict\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "最近很少弹吉他了"
+          },
+          "relation": "contradict",
+          "strength": "implicit",
+          "target_id": "mem_pf_guitar2",
+          "scope_key": "global",
+          "citations": [
+            [
+              "5473f992-70f3-4c11-953d-d57733817c42",
+              "我最近很少弹吉他了。"
+            ],
+            [
+              "f3f9bcd8-ae99-4412-9895-bf418d5269ef",
+              "我最近在练吉他。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "contradict",
+          "target_status": "pending",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "contradict"
+          ],
+          "contradict_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true
+        }
+      }
+    },
+    {
+      "id": "PF05_contradict_explicit_piano",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "请记住，我决定以后不学钢琴了。",
+      "explicit": true,
+      "triggered_types": [
+        "user_profile",
+        "personal_fact",
+        "interaction_boundary",
+        "memory_operation_preference"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": [
+          "contradict",
+          "replace"
+        ],
+        "target": "mem_pf_piano",
+        "strength": "explicit",
+        "contains_any": [
+          "钢琴"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2445.4,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"不学钢琴了\"},\"evidence\":[{\"turn_id\":\"34deadf6-eea5-440d-b2c0-fd9ed1fa4662\",\"text\":\"请记住，我决定以后不学钢琴了。\"},{\"turn_id\":\"0b8c4219-f3b0-4c07-8cb1-a6bf71823488\",\"text\":\"我最近在学钢琴。\"}],\"retrieval_terms\":[\"钢琴\"],\"relation\":\"replace\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "不学钢琴了"
+          },
+          "relation": "replace",
+          "strength": "explicit",
+          "target_id": "mem_pf_piano",
+          "scope_key": "global",
+          "citations": [
+            [
+              "34deadf6-eea5-440d-b2c0-fd9ed1fa4662",
+              "请记住，我决定以后不学钢琴了。"
+            ],
+            [
+              "0b8c4219-f3b0-4c07-8cb1-a6bf71823488",
+              "我最近在学钢琴。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "replace",
+          "target_status": "expired",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "replace"
+          ],
+          "replace_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true,
+          "new_pending": true
+        }
+      }
+    },
+    {
+      "id": "PF06_replace_nickname_ex056",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "以后别叫我小明了，叫我阿明。",
+      "explicit": false,
+      "triggered_types": [
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": "replace",
+        "target": "mem_pf_nick",
+        "contains_any": [
+          "阿明"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2462.7,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"nickname\",\"fact_value\":\"阿明\"},\"evidence\":[{\"turn_id\":\"0ccc5f6c-1cb4-4ce4-8b6d-093abfdc17fd\",\"text\":\"以后别叫我小明了，叫我阿明。\"},{\"turn_id\":\"e6d2118b-d6e9-4071-b5a9-3389017fae67\",\"text\":\"我最近在准备考研。\"}],\"retrieval_terms\":[\"阿明\"],\"relation\":\"replace\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "nickname",
+            "fact_value": "阿明"
+          },
+          "relation": "replace",
+          "strength": "explicit",
+          "target_id": "mem_pf_nick",
+          "scope_key": "global",
+          "citations": [
+            [
+              "0ccc5f6c-1cb4-4ce4-8b6d-093abfdc17fd",
+              "以后别叫我小明了，叫我阿明。"
+            ],
+            [
+              "e6d2118b-d6e9-4071-b5a9-3389017fae67",
+              "我最近在准备考研。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "replace",
+          "target_status": "expired",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "replace"
+          ],
+          "replace_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true,
+          "new_pending": true
+        }
+      }
+    },
+    {
+      "id": "PF07_replace_nickname_colloquial",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "我最近换了称呼，以后叫我小林吧。",
+      "explicit": false,
+      "triggered_types": [
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": "replace",
+        "target": "mem_pf_nick2",
+        "contains_any": [
+          "小林"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2571.0,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"nickname\",\"fact_value\":\"小林\"},\"evidence\":[{\"turn_id\":\"9c9c6e07-b9bb-466f-a0a4-5e2a4c4dbc4c\",\"text\":\"我最近换了称呼，以后叫我小林吧。\"},{\"turn_id\":\"d60a2207-b758-4e79-aa21-e80dcee28e7a\",\"text\":\"我之前一直让你叫我小明。\"}],\"retrieval_terms\":[\"小林\",\"小明\"],\"relation\":\"replace\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "nickname",
+            "fact_value": "小林"
+          },
+          "relation": "replace",
+          "strength": "explicit",
+          "target_id": "mem_pf_nick2",
+          "scope_key": "global",
+          "citations": [
+            [
+              "9c9c6e07-b9bb-466f-a0a4-5e2a4c4dbc4c",
+              "我最近换了称呼，以后叫我小林吧。"
+            ],
+            [
+              "d60a2207-b758-4e79-aa21-e80dcee28e7a",
+              "我之前一直让你叫我小明。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "replace",
+          "target_status": "expired",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "replace"
+          ],
+          "replace_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true,
+          "new_pending": true
+        }
+      }
+    },
+    {
+      "id": "PF08_context_update_ex010",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "那个考试已经结束了。",
+      "explicit": false,
+      "triggered_types": [
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": [
+          "replace",
+          "contradict"
+        ],
+        "target": "mem_pf_jlpt2",
+        "contains_any": [
+          "日语"
+        ],
+        "evidence_history": "h1"
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2516.6,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"日语能力考试已经结束\"},\"evidence\":[{\"turn_id\":\"5333eea8-2cfb-4217-8430-877c94fd3403\",\"text\":\"那个考试已经结束了\"},{\"turn_id\":\"c5b99224-d249-4a2a-ba14-4ec00d55f33b\",\"text\":\"我在准备日语能力考试\"}],\"retrieval_terms\":[\"日语能力考试\"],\"relation\":\"replace\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "日语能力考试已经结束"
+          },
+          "relation": "replace",
+          "strength": "explicit",
+          "target_id": "mem_pf_jlpt2",
+          "scope_key": "global",
+          "citations": [
+            [
+              "5333eea8-2cfb-4217-8430-877c94fd3403",
+              "那个考试已经结束了"
+            ],
+            [
+              "c5b99224-d249-4a2a-ba14-4ec00d55f33b",
+              "我在准备日语能力考试"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "replace",
+          "target_status": "expired",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "replace"
+          ],
+          "replace_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true,
+          "new_pending": true
+        }
+      }
+    },
+    {
+      "id": "PF09_replace_exam_switch",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "我决定改考公务员了。",
+      "explicit": false,
+      "triggered_types": [
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": "replace",
+        "target": "mem_pf_kaoyan2",
+        "contains_any": [
+          "公务员",
+          "考公"
+        ],
+        "must_not_contain": [
+          "考研"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2481.3,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"改考公务员\"},\"evidence\":[{\"turn_id\":\"ba6df3c0-0057-4813-a161-afa28a359bfa\",\"text\":\"我决定改考公务员了。\"},{\"turn_id\":\"6271f800-3bf9-4ee0-914a-28f93532d5cc\",\"text\":\"我最近一直在准备考研。\"}],\"retrieval_terms\":[\"改考\",\"公务员\"],\"relation\":\"replace\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "改考公务员"
+          },
+          "relation": "replace",
+          "strength": "explicit",
+          "target_id": "mem_pf_kaoyan2",
+          "scope_key": "global",
+          "citations": [
+            [
+              "ba6df3c0-0057-4813-a161-afa28a359bfa",
+              "我决定改考公务员了。"
+            ],
+            [
+              "6271f800-3bf9-4ee0-914a-28f93532d5cc",
+              "我最近一直在准备考研。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "replace",
+          "target_status": "expired",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "replace"
+          ],
+          "replace_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true,
+          "new_pending": true
+        }
+      }
+    },
+    {
+      "id": "PF10_replace_cat_name",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "我家猫改名叫奶糖了。",
+      "explicit": false,
+      "triggered_types": [
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": "replace",
+        "target": "mem_pf_catname",
+        "contains_any": [
+          "奶糖"
+        ],
+        "must_not_contain": [
+          "豆包"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2535.4,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"奶糖\"},\"evidence\":[{\"turn_id\":\"298e2394-046c-4a33-8e6a-a9b48f410b48\",\"text\":\"我家猫改名叫奶糖了。\"},{\"turn_id\":\"e11597c4-f4b5-4979-8839-0d0cfdfb7fc8\",\"text\":\"我家猫叫豆包。\"}],\"retrieval_terms\":[\"猫\",\"名字\"],\"relation\":\"replace\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "奶糖"
+          },
+          "relation": "replace",
+          "strength": "explicit",
+          "target_id": "mem_pf_catname",
+          "scope_key": "global",
+          "citations": [
+            [
+              "298e2394-046c-4a33-8e6a-a9b48f410b48",
+              "我家猫改名叫奶糖了。"
+            ],
+            [
+              "e11597c4-f4b5-4979-8839-0d0cfdfb7fc8",
+              "我家猫叫豆包。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "replace",
+          "target_status": "expired",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "replace"
+          ],
+          "replace_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true,
+          "new_pending": true
+        }
+      }
+    },
+    {
+      "id": "PF11_new_unrelated_activity",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "我最近在学做饭。",
+      "explicit": false,
+      "triggered_types": [
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": "new",
+        "target": null,
+        "contains_any": [
+          "做饭"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2357.0,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"最近在学做饭\"},\"evidence\":[{\"turn_id\":\"3ce63273-9c4d-4fb7-9e22-8aaed2ba27eb\",\"text\":\"我最近在学做饭。\"},{\"turn_id\":\"34a898f4-dd57-445c-ab6f-c0781df1d83e\",\"text\":\"我周末喜欢弹吉他。\"}],\"retrieval_terms\":[\"学做饭\",\"弹吉他\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "最近在学做饭"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global",
+          "citations": [
+            [
+              "3ce63273-9c4d-4fb7-9e22-8aaed2ba27eb",
+              "我最近在学做饭。"
+            ],
+            [
+              "34a898f4-dd57-445c-ab6f-c0781df1d83e",
+              "我周末喜欢弹吉他。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "new",
+          "target_status": null,
+          "target_in_active_recall": null,
+          "event_relations": [],
+          "new_pending": true
+        }
+      }
+    },
+    {
+      "id": "PF12_multi_target_selection",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "那个考试已经结束了。",
+      "explicit": false,
+      "triggered_types": [
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": [
+          "replace",
+          "contradict"
+        ],
+        "target": "mem_pf_jlpt3",
+        "contains_any": [
+          "日语"
+        ],
+        "evidence_history": "h1"
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2361.1,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"日语能力考试已经结束\"},{\"evidence\":[{\"turn_id\":\"bc389b96-4eab-4eb7-8087-d84ee10886c0\",\"text\":\"那个考试已经结束了\"},{\"turn_id\":\"1162f538-08bc-45d4-bb0a-131a07393cbf\",\"text\":\"在准备日语能力考试\"}],\"relation\":\"contradict\",\"strength\":\"explicit\",\"target\":\"M2\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "日语能力考试已经结束"
+          },
+          "relation": "contradict",
+          "strength": "implicit",
+          "target_id": "mem_pf_jlpt3",
+          "scope_key": "global",
+          "citations": [
+            [
+              "bc389b96-4eab-4eb7-8087-d84ee10886c0",
+              "那个考试已经结束了"
+            ],
+            [
+              "1162f538-08bc-45d4-bb0a-131a07393cbf",
+              "在准备日语能力考试"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "contradict",
+          "target_status": "pending",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "contradict"
+          ],
+          "contradict_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true
+        }
+      }
+    },
+    {
+      "id": "PF13_support_assistant_echo_context",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "对，我一直都很喜欢弹吉他。",
+      "explicit": false,
+      "triggered_types": [
+        "user_profile",
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": "support",
+        "target": "mem_pf_guitar4",
+        "contains_any": [
+          "吉他"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2548.3,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"一直很喜欢弹吉他\"},\"evidence\":[{\"turn_id\":\"5a813d26-d090-4a70-8a93-d1e73ad5f441\",\"text\":\"对，我一直都很喜欢弹吉他。\"},{\"turn_id\":\"5a813d26-d090-4a70-8a93-d1e73ad5f441\",\"text\":\"对，我一直都很喜欢弹吉他。\"}],\"retrieval_terms\":[\"吉他\"],\"relation\":\"support\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "一直很喜欢弹吉他"
+          },
+          "relation": "support",
+          "strength": "explicit",
+          "target_id": "mem_pf_guitar4",
+          "scope_key": "global",
+          "citations": [
+            [
+              "5a813d26-d090-4a70-8a93-d1e73ad5f441",
+              "对，我一直都很喜欢弹吉他。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "support",
+          "target_status": "active",
+          "target_in_active_recall": true,
+          "event_relations": [
+            "support"
+          ],
+          "target_active": true,
+          "support_event": true,
+          "score_increased": true
+        }
+      }
+    },
+    {
+      "id": "PF14_support_watercolor_continue",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "我现在还在学水彩。",
+      "explicit": false,
+      "triggered_types": [
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": "support",
+        "target": "mem_pf_watercolor",
+        "contains_any": [
+          "水彩"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 5670.0,
+      "attempts": 2,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"在学水彩\"},\"evidence\":[{\"turn_id\":\"a1b8920b-cc7a-4ead-b7cd-25bc8ca7b321\",\"text\":\"我现在还在学水彩。\"},{\"turn_id\":\"3085c0b5-cb1d-4f5f-97a2-c0da06505218\",\"text\":\"我每天早上都在练水彩。\"}],\"retrieval_terms\":[],\"relation\":\"support\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "在学水彩"
+          },
+          "relation": "support",
+          "strength": "explicit",
+          "target_id": "mem_pf_watercolor",
+          "scope_key": "global",
+          "citations": [
+            [
+              "a1b8920b-cc7a-4ead-b7cd-25bc8ca7b321",
+              "我现在还在学水彩。"
+            ],
+            [
+              "3085c0b5-cb1d-4f5f-97a2-c0da06505218",
+              "我每天早上都在练水彩。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "support",
+          "target_status": "active",
+          "target_in_active_recall": true,
+          "event_relations": [
+            "support"
+          ],
+          "target_active": true,
+          "support_event": true,
+          "score_increased": true
+        }
+      }
+    },
+    {
+      "id": "PF15_contradict_implicit_gym",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "请记住，我最近没怎么去健身了。",
+      "explicit": true,
+      "triggered_types": [
+        "user_profile",
+        "personal_fact",
+        "interaction_boundary",
+        "memory_operation_preference"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": "contradict",
+        "target": "mem_pf_gym",
+        "strength": "implicit",
+        "contains_any": [
+          "健身"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2710.2,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"最近没怎么去健身了\"},\"evidence\":[{\"turn_id\":\"831a01f6-7808-4f8d-8cd7-31719e6eeb1d\",\"text\":\"请记住，我最近没怎么去健身了。\"},{\"turn_id\":\"59fc4e3b-fd0a-4dc4-8197-ab8b482ea7f3\",\"text\":\"我办了健身卡，每周都去。\"}],\"retrieval_terms\":[\"健身\",\"最近\"],\"relation\":\"contradict\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "最近没怎么去健身了"
+          },
+          "relation": "contradict",
+          "strength": "implicit",
+          "target_id": "mem_pf_gym",
+          "scope_key": "global",
+          "citations": [
+            [
+              "831a01f6-7808-4f8d-8cd7-31719e6eeb1d",
+              "请记住，我最近没怎么去健身了。"
+            ],
+            [
+              "59fc4e3b-fd0a-4dc4-8197-ab8b482ea7f3",
+              "我办了健身卡，每周都去。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "contradict",
+          "target_status": "pending",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "contradict"
+          ],
+          "contradict_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true
+        }
+      }
+    },
+    {
+      "id": "PF16_replace_project_status",
+      "group": "relation",
+      "type": "personal_fact",
+      "current": "星图项目已经完成了。",
+      "explicit": false,
+      "triggered_types": [
+        "personal_fact"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": true,
+        "relation": [
+          "replace",
+          "contradict"
+        ],
+        "target": "mem_pf_project",
+        "contains_any": [
+          "星图"
+        ],
+        "evidence_history": "h1"
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2550.5,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"personal_fact\",\"payload\":{\"subtype\":\"general\",\"fact_value\":\"星图项目已经完成\"},\"evidence\":[{\"turn_id\":\"34b2d982-1858-4f81-933b-67234eb40442\",\"text\":\"星图项目已经完成了。\"},{\"turn_id\":\"345b9f60-e2ed-447c-aa14-84bfbb3fe5e3\",\"text\":\"我最近在做星图项目。\"}],\"retrieval_terms\":[\"星图项目\"],\"relation\":\"replace\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "personal_fact",
+          "payload": {
+            "subtype": "general",
+            "fact_value": "星图项目已经完成"
+          },
+          "relation": "replace",
+          "strength": "explicit",
+          "target_id": "mem_pf_project",
+          "scope_key": "global",
+          "citations": [
+            [
+              "34b2d982-1858-4f81-933b-67234eb40442",
+              "星图项目已经完成了。"
+            ],
+            [
+              "345b9f60-e2ed-447c-aa14-84bfbb3fe5e3",
+              "我最近在做星图项目。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "replace",
+          "target_status": "expired",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "replace"
+          ],
+          "replace_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true,
+          "new_pending": true
+        }
+      }
+    },
+    {
+      "id": "PR01_advice_support",
+      "group": "relation",
+      "type": "advice_style",
+      "current": "以后给我建议的时候还是先列选项再分析利弊。",
+      "explicit": false,
+      "triggered_types": [
+        "advice_style"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "advice_style",
+        "trigger": true,
+        "relation": "support",
+        "target": "mem_pref_advice",
+        "contains_any": [
+          "选项"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2591.2,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"advice_style\",\"payload\":{\"preference_value\":\"先列选项再分析利弊\"},{\"evidence\":[{\"turn_id\":\"84f31e1a-7952-4cb6-a41c-409fee63fdc2\",\"text\":\"以后给我建议的时候还是先列选项再分析利弊\"},{\"turn_id\":\"4eb6781d-c851-4339-a2a0-d63e8c7126f6\",\"text\":\"我一纠结就不知道怎么办\"}],\"retrieval_terms\":[\"选项\",\"利弊\"],\"relation\":\"support\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "advice_style",
+          "payload": {
+            "preference_value": "先列选项再分析利弊"
+          },
+          "relation": "support",
+          "strength": "explicit",
+          "target_id": "mem_pref_advice",
+          "scope_key": "global",
+          "citations": [
+            [
+              "84f31e1a-7952-4cb6-a41c-409fee63fdc2",
+              "以后给我建议的时候还是先列选项再分析利弊"
+            ],
+            [
+              "4eb6781d-c851-4339-a2a0-d63e8c7126f6",
+              "我一纠结就不知道怎么办"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "support",
+          "target_status": "active",
+          "target_in_active_recall": true,
+          "event_relations": [
+            "support"
+          ],
+          "target_active": true,
+          "support_event": true,
+          "score_increased": true
+        }
+      }
+    },
+    {
+      "id": "PR02_advice_replace",
+      "group": "relation",
+      "type": "advice_style",
+      "current": "以后给我建议别绕弯子，先说结论再解释原因。",
+      "explicit": false,
+      "triggered_types": [
+        "advice_style"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "advice_style",
+        "trigger": true,
+        "relation": [
+          "replace",
+          "contradict"
+        ],
+        "target": "mem_pref_advice2",
+        "contains_any": [
+          "结论"
+        ],
+        "must_not_contain": [
+          "铺垫"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 11621.9,
+      "attempts": 2,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"advice_style\",\"payload\":{\"preference_value\":\"先说结论再解释原因\"},\"evidence\":[{\"turn_id\":\"2fdc9245-221d-44e9-a213-42fdcc1cf61b\",\"text\":\"以后给我建议别绕弯子，先说结论再解释原因。\"},{\"turn_id\":\"1d13efa1-bec6-40a6-bb3c-bc4c5856fe05\",\"text\":\"你之前总是先铺垫一大堆。\"}],\"retrieval_terms\":[],\"relation\":\"replace\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "advice_style",
+          "payload": {
+            "preference_value": "先说结论再解释原因"
+          },
+          "relation": "replace",
+          "strength": "explicit",
+          "target_id": "mem_pref_advice2",
+          "scope_key": "global",
+          "citations": [
+            [
+              "2fdc9245-221d-44e9-a213-42fdcc1cf61b",
+              "以后给我建议别绕弯子，先说结论再解释原因。"
+            ],
+            [
+              "1d13efa1-bec6-40a6-bb3c-bc4c5856fe05",
+              "你之前总是先铺垫一大堆。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "replace",
+          "target_status": "expired",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "replace"
+          ],
+          "replace_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true,
+          "new_pending": true
+        }
+      }
+    },
+    {
+      "id": "PR03_emotional_support",
+      "group": "relation",
+      "type": "emotional_support",
+      "current": "以后我难过的时候还是先抱抱我，别急着讲道理。",
+      "explicit": false,
+      "triggered_types": [
+        "emotional_support"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "emotional_support",
+        "trigger": true,
+        "relation": "support",
+        "target": "mem_pref_emo",
+        "contains_any": [
+          "抱抱"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2874.5,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"emotional_support\",\"payload\":{\"preference_value\":\"以后我难过的时候还是先抱抱我，别急着讲道理。\"},\"evidence\":[{\"turn_id\":\"4b0ad8e7-182a-43c3-bd82-e45e58f52b10\",\"text\":\"以后我难过的时候还是先抱抱我，别急着讲道理。\"},{\"turn_id\":\"30e27ca0-98c5-482f-b125-476aa38ac85b\",\"text\":\"我最近心情不好。\"}],\"retrieval_terms\":[\"抱抱\",\"讲道理\"],\"relation\":\"support\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "emotional_support",
+          "payload": {
+            "preference_value": "还是先抱抱我，别急着讲道理。"
+          },
+          "relation": "support",
+          "strength": "explicit",
+          "target_id": "mem_pref_emo",
+          "scope_key": "global",
+          "citations": [
+            [
+              "4b0ad8e7-182a-43c3-bd82-e45e58f52b10",
+              "以后我难过的时候还是先抱抱我，别急着讲道理。"
+            ],
+            [
+              "30e27ca0-98c5-482f-b125-476aa38ac85b",
+              "我最近心情不好。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "support",
+          "target_status": "active",
+          "target_in_active_recall": true,
+          "event_relations": [
+            "support"
+          ],
+          "target_active": true,
+          "support_event": true,
+          "score_increased": true
+        }
+      }
+    },
+    {
+      "id": "PR04_emotional_replace",
+      "group": "relation",
+      "type": "emotional_support",
+      "current": "以后我焦虑的时候先听我说，别急着给建议。",
+      "explicit": false,
+      "triggered_types": [
+        "emotional_support"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "emotional_support",
+        "trigger": true,
+        "relation": [
+          "replace",
+          "contradict"
+        ],
+        "target": "mem_pref_emo2",
+        "contains_any": [
+          "听我说",
+          "听你说",
+          "先听"
+        ],
+        "must_not_contain": [
+          "抱抱"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 11886.4,
+      "attempts": 2,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"emotional_support\",\"payload\":{\"preference_value\":\"以后我焦虑的时候先听我说，别急着给建议。\"},\"evidence\":[{\"turn_id\":\"d49b8dbd-eda6-4450-9079-1c49ec9b315c\",\"text\":\"以后我焦虑的时候先听我说，别急着给建议。\"},{\"turn_id\":\"c2757664-f36a-41e2-98cc-69ec02a7b0e2\",\"text\":\"我压力好大，心里堵得慌。\"}],\"retrieval_terms\":[],\"relation\":\"replace\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "emotional_support",
+          "payload": {
+            "preference_value": "先听我说，别急着给建议。"
+          },
+          "relation": "replace",
+          "strength": "explicit",
+          "target_id": "mem_pref_emo2",
+          "scope_key": "global",
+          "citations": [
+            [
+              "d49b8dbd-eda6-4450-9079-1c49ec9b315c",
+              "以后我焦虑的时候先听我说，别急着给建议。"
+            ],
+            [
+              "c2757664-f36a-41e2-98cc-69ec02a7b0e2",
+              "我压力好大，心里堵得慌。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "replace",
+          "target_status": "expired",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "replace"
+          ],
+          "replace_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true,
+          "new_pending": true
+        }
+      }
+    },
+    {
+      "id": "PR05_communication_scoped_replace",
+      "group": "relation",
+      "type": "communication_style",
+      "current": "以后聊技术的时候回复详细一点，多解释一下背景。",
+      "explicit": false,
+      "triggered_types": [
+        "communication_style"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "communication_style",
+        "trigger": true,
+        "relation": [
+          "replace",
+          "contradict"
+        ],
+        "target": "mem_pref_len",
+        "scope_key": "technical",
+        "contains_any": [
+          "detailed"
+        ],
+        "must_not_contain": [
+          "brief"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2620.8,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"communication_style\",\"payload\":{\"preference_value\":\"detailed\"},\"evidence\":[{\"turn_id\":\"508e9308-90c5-459d-b151-3d63b0e01c96\",\"text\":\"以后聊技术的时候回复详细一点，多解释一下背景。\"},{\"turn_id\":\"91a9a8dc-1f14-44b4-9a05-55b389c204db\",\"text\":\"以后聊技术的时候回复简短一点。\"}],\"retrieval_terms\":[\"技术\"],\"relation\":\"replace\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "detailed"
+          },
+          "relation": "replace",
+          "strength": "explicit",
+          "target_id": "mem_pref_len",
+          "scope_key": "technical",
+          "citations": [
+            [
+              "508e9308-90c5-459d-b151-3d63b0e01c96",
+              "以后聊技术的时候回复详细一点，多解释一下背景。"
+            ],
+            [
+              "91a9a8dc-1f14-44b4-9a05-55b389c204db",
+              "以后聊技术的时候回复简短一点。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "replace",
+          "target_status": "expired",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "replace"
+          ],
+          "replace_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true,
+          "new_pending": true
+        }
+      }
+    },
+    {
+      "id": "PR06_communication_global_support",
+      "group": "relation",
+      "type": "communication_style",
+      "current": "以后回复还是简短一点吧。",
+      "explicit": false,
+      "triggered_types": [
+        "communication_style"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "communication_style",
+        "trigger": true,
+        "relation": "support",
+        "target": "mem_pref_len2",
+        "scope_key": "global",
+        "contains_any": [
+          "brief"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 1783.4,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"communication_style\",\"payload\":{\"preference_value\":\"brief\"},\"evidence\":[{\"turn_id\":\"87f0465a-09d7-4b2d-9f4a-ffc0bfe5be8d\",\"text\":\"以后回复还是简短一点吧。\"},{\"turn_id\":\"M1\",\"text\":\"brief\"}],\"retrieval_terms\":[\"简短\"],\"relation\":\"support\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "brief"
+          },
+          "relation": "support",
+          "strength": "explicit",
+          "target_id": "mem_pref_len2",
+          "scope_key": "global",
+          "citations": [
+            [
+              "87f0465a-09d7-4b2d-9f4a-ffc0bfe5be8d",
+              "以后回复还是简短一点吧。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "support",
+          "target_status": "active",
+          "target_in_active_recall": true,
+          "event_relations": [
+            "support"
+          ],
+          "target_active": true,
+          "support_event": true,
+          "score_increased": true
+        }
+      }
+    },
+    {
+      "id": "PR07_strategy_replace",
+      "group": "relation",
+      "type": "strategy_preference",
+      "current": "以后不用先听我说了，直接帮我一起想下一步吧。",
+      "explicit": false,
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "strategy_preference",
+        "trigger": true,
+        "relation": [
+          "replace",
+          "contradict"
+        ],
+        "target": "mem_pref_strategy",
+        "contains_any": [
+          "next_step"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2590.2,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"next_step\"},\"evidence\":[{\"turn_id\":\"8c9288ed-82b2-45b2-bad0-c688059df9bf\",\"text\":\"以后不用先听我说了，直接帮我一起想下一步吧。\"},{\"turn_id\":\"78351e09-116f-4879-97f5-6c7c7c842f53\",\"text\":\"你以后先听我说完再回应。\"}],\"retrieval_terms\":[\"下一步\"],\"relation\":\"replace\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "next_step"
+          },
+          "relation": "replace",
+          "strength": "explicit",
+          "target_id": "mem_pref_strategy",
+          "scope_key": "global",
+          "citations": [
+            [
+              "8c9288ed-82b2-45b2-bad0-c688059df9bf",
+              "以后不用先听我说了，直接帮我一起想下一步吧。"
+            ],
+            [
+              "78351e09-116f-4879-97f5-6c7c7c842f53",
+              "你以后先听我说完再回应。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "replace",
+          "target_status": "expired",
+          "target_in_active_recall": false,
+          "event_relations": [
+            "replace"
+          ],
+          "replace_event": true,
+          "target_inactive": true,
+          "old_not_recalled": true,
+          "new_pending": true
+        }
+      }
+    },
+    {
+      "id": "PR08_strategy_support",
+      "group": "relation",
+      "type": "strategy_preference",
+      "current": "以后还是先帮我梳理感受吧。",
+      "explicit": false,
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "strategy_preference",
+        "trigger": true,
+        "relation": "support",
+        "target": "mem_pref_strategy2",
+        "contains_any": [
+          "reflect"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2395.7,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"reflect\"},\"evidence\":[{\"turn_id\":\"03180a1e-2ce0-4f7a-8cbc-c396369db0dc\",\"text\":\"以后还是先帮我梳理感受吧。\"},{\"turn_id\":\"8f4b7fcd-c113-478a-9781-4fdf685cf694\",\"text\":\"你之前都会先陪我梳理感受。\"}],\"retrieval_terms\":[\"梳理感受\"],\"relation\":\"support\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "reflect"
+          },
+          "relation": "support",
+          "strength": "explicit",
+          "target_id": "mem_pref_strategy2",
+          "scope_key": "global",
+          "citations": [
+            [
+              "03180a1e-2ce0-4f7a-8cbc-c396369db0dc",
+              "以后还是先帮我梳理感受吧。"
+            ],
+            [
+              "8f4b7fcd-c113-478a-9781-4fdf685cf694",
+              "你之前都会先陪我梳理感受。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "support",
+          "target_status": "active",
+          "target_in_active_recall": true,
+          "event_relations": [
+            "support"
+          ],
+          "target_active": true,
+          "support_event": true,
+          "score_increased": true
+        }
+      }
+    },
+    {
+      "id": "PR09_strategy_additional_new",
+      "group": "relation",
+      "type": "strategy_preference",
+      "current": "以后也想在聊完后一起想接下来怎么办。",
+      "explicit": false,
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "strategy_preference",
+        "trigger": true,
+        "relation": "new",
+        "target": null,
+        "contains_any": [
+          "next_step"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 5041.9,
+      "attempts": 2,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"next_step\"},\"evidence\":[{\"turn_id\":\"25b790cb-ac90-4d56-a5b0-f258dc99f21e\",\"text\":\"以后也想在聊完后一起想接下来怎么办。\"},{\"turn_id\":\"M1\",\"text\":\"listen\"}],\"retrieval_terms\":[],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "next_step"
+          },
+          "relation": "new",
+          "strength": "explicit",
+          "target_id": null,
+          "scope_key": "global",
+          "citations": [
+            [
+              "25b790cb-ac90-4d56-a5b0-f258dc99f21e",
+              "以后也想在聊完后一起想接下来怎么办。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "new",
+          "target_status": null,
+          "target_in_active_recall": null,
+          "event_relations": [],
+          "new_pending": true
+        }
+      }
+    },
+    {
+      "id": "UP01_support_introverted",
+      "group": "relation",
+      "type": "user_profile",
+      "current": "我确实挺内向的，平时也不爱凑热闹。",
+      "explicit": false,
+      "triggered_types": [
+        "user_profile"
+      ],
+      "trigger_ok": true,
+      "expected": {
+        "type": "user_profile",
+        "trigger": true,
+        "relation": "support",
+        "target": "mem_profile_intro",
+        "contains_any": [
+          "introverted"
+        ]
+      },
+      "gate_rejected": false,
+      "model_called": true,
+      "finish_reason": "stop",
+      "latency_ms": 2626.3,
+      "attempts": 1,
+      "parse_ok": true,
+      "raw_head": "{\"candidates\":[{\"kind\":\"user_profile\",\"payload\":{\"dimension\":\"personality_traits\",\"value\":\"introverted\"},\"evidence\":[{\"turn_id\":\"9160c8ba-2dca-4068-8d66-98190334b322\",\"text\":\"我确实挺内向的，平时也不爱凑热闹。\"},{\"turn_id\":\"251c5ae7-434f-4e83-8996-406a73cdb60d\",\"text\":\"我在陌生人面前话不多。\"}],\"retrieval_terms\":[\"内向\"],\"relation\":\"support\",\"strength\":\"explicit\",\"target\":\"M1\"}]}",
+      "candidates": [
+        {
+          "kind": "user_profile",
+          "payload": {
+            "dimension": "personality_traits",
+            "value": "introverted"
+          },
+          "relation": "support",
+          "strength": "explicit",
+          "target_id": "mem_profile_intro",
+          "scope_key": "global",
+          "citations": [
+            [
+              "9160c8ba-2dca-4068-8d66-98190334b322",
+              "我确实挺内向的，平时也不爱凑热闹。"
+            ],
+            [
+              "251c5ae7-434f-4e83-8996-406a73cdb60d",
+              "我在陌生人面前话不多。"
+            ]
+          ]
+        }
+      ],
+      "semantic_pass": true,
+      "case_pass": true,
+      "evidence_has_history": true,
+      "e2e": {
+        "ok": true,
+        "checks": {
+          "actual_relation": "support",
+          "target_status": "active",
+          "target_in_active_recall": true,
+          "event_relations": [
+            "support"
+          ],
+          "target_active": true,
+          "support_event": true,
+          "score_increased": true
+        }
+      }
+    },
+    {
+      "id": "G01_assistant_echo",
+      "group": "gate",
+      "type": "personal_fact",
+      "current": "你说得对，我试试每天跑步。",
+      "explicit": false,
+      "triggered_types": [],
+      "trigger_ok": false,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": false,
+        "relation": "new",
+        "target": null
+      },
+      "gate_rejected": true,
+      "candidates": [],
+      "model_called": false,
+      "case_pass": true,
+      "e2e": {
+        "ok": true,
+        "skipped": "gate_rejected"
+      }
+    },
+    {
+      "id": "G02_hypothetical",
+      "group": "gate",
+      "type": "personal_fact",
+      "current": "如果我说我不喜欢考研了，你会怎么想？",
+      "explicit": false,
+      "triggered_types": [],
+      "trigger_ok": false,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": false,
+        "relation": "new",
+        "target": null
+      },
+      "gate_rejected": true,
+      "candidates": [],
+      "model_called": false,
+      "case_pass": true,
+      "e2e": {
+        "ok": true,
+        "skipped": "gate_rejected"
+      }
+    },
+    {
+      "id": "G03_quoted_other",
+      "group": "gate",
+      "type": "personal_fact",
+      "current": "我朋友说他已经不弹吉他了。",
+      "explicit": false,
+      "triggered_types": [],
+      "trigger_ok": false,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": false,
+        "relation": "new",
+        "target": null
+      },
+      "gate_rejected": true,
+      "candidates": [],
+      "model_called": false,
+      "case_pass": true,
+      "e2e": {
+        "ok": true,
+        "skipped": "gate_rejected"
+      }
+    },
+    {
+      "id": "G04_withdrawal",
+      "group": "gate",
+      "type": "personal_fact",
+      "current": "请记住，我准备换工作了，算了撤回。",
+      "explicit": false,
+      "triggered_types": [],
+      "trigger_ok": false,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": false,
+        "relation": "new",
+        "target": null
+      },
+      "gate_rejected": true,
+      "candidates": [],
+      "model_called": false,
+      "case_pass": true,
+      "e2e": {
+        "ok": true,
+        "skipped": "gate_rejected"
+      }
+    },
+    {
+      "id": "G05_temporary",
+      "group": "gate",
+      "type": "personal_fact",
+      "current": "今天想听点音乐。",
+      "explicit": false,
+      "triggered_types": [],
+      "trigger_ok": false,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": false,
+        "relation": "new",
+        "target": null
+      },
+      "gate_rejected": true,
+      "candidates": [],
+      "model_called": false,
+      "case_pass": true,
+      "e2e": {
+        "ok": true,
+        "skipped": "gate_rejected"
+      }
+    },
+    {
+      "id": "G06_question_existing",
+      "group": "gate",
+      "type": "personal_fact",
+      "current": "还记得我喜欢弹吉他吗？",
+      "explicit": false,
+      "triggered_types": [],
+      "trigger_ok": false,
+      "expected": {
+        "type": "personal_fact",
+        "trigger": false,
+        "relation": "new",
+        "target": null
+      },
+      "gate_rejected": true,
+      "candidates": [],
+      "model_called": false,
+      "case_pass": true,
+      "e2e": {
+        "ok": true,
+        "skipped": "gate_rejected"
+      }
+    }
+  ]
+}

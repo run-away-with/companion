@@ -1,0 +1,508 @@
+{
+  "total": {
+    "tp": 40,
+    "fp": 8,
+    "fn": 5,
+    "cases": 97,
+    "exact": 87,
+    "neg_cases": 48,
+    "neg_fp_cases": 3,
+    "withdraw_ok": 3,
+    "withdraw_total": 4,
+    "mixed_ok": 5,
+    "mixed_total": 5,
+    "errors": [
+      {
+        "id": "HV003",
+        "cell": "personal_fact.set.nickname",
+        "text": "把我的昵称设成豆豆。",
+        "expected": [
+          {
+            "type_id": "personal_fact",
+            "operation": "set",
+            "subtype": "nickname",
+            "scope_key": "global",
+            "payload": {
+              "subtype": "nickname",
+              "fact_value": "豆豆"
+            },
+            "target": null,
+            "all_values": false,
+            "replace_current": true
+          }
+        ],
+        "actual": [],
+        "withdrawn": false,
+        "remaining": "把我的昵称设成豆豆",
+        "expected_withdrawn": false,
+        "expected_remaining_contains": null
+      },
+      {
+        "id": "HV019",
+        "cell": "personal_fact.delete.general",
+        "text": "忘掉我之前保存的事实记录。",
+        "expected": [
+          {
+            "type_id": "personal_fact",
+            "operation": "delete",
+            "subtype": "general",
+            "scope_key": "global",
+            "payload": null,
+            "target": null,
+            "all_values": true,
+            "replace_current": false
+          }
+        ],
+        "actual": [
+          {
+            "type_id": "",
+            "operation": "clarify",
+            "subtype": null,
+            "scope_key": "global",
+            "payload": null,
+            "target": "delete",
+            "all_values": false,
+            "replace_current": false
+          }
+        ],
+        "withdrawn": false,
+        "remaining": null,
+        "expected_withdrawn": false,
+        "expected_remaining_contains": null
+      },
+      {
+        "id": "HV021",
+        "cell": "personal_fact.delete.general",
+        "text": "忘记我们刚才吵架的事。",
+        "expected": [],
+        "actual": [
+          {
+            "type_id": "",
+            "operation": "clarify",
+            "subtype": null,
+            "scope_key": "global",
+            "payload": null,
+            "target": "delete",
+            "all_values": false,
+            "replace_current": false
+          }
+        ],
+        "withdrawn": false,
+        "remaining": null,
+        "expected_withdrawn": false,
+        "expected_remaining_contains": null
+      },
+      {
+        "id": "HV023",
+        "cell": "companionship_preference.set.strategy",
+        "text": "以后先别急着给建议，先帮我梳理。",
+        "expected": [
+          {
+            "type_id": "companionship_preference",
+            "operation": "set",
+            "subtype": "strategy_preference",
+            "scope_key": "global",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "reflect"
+            },
+            "target": null,
+            "all_values": false,
+            "replace_current": true
+          }
+        ],
+        "actual": [
+          {
+            "type_id": "interaction_boundary",
+            "operation": "set",
+            "subtype": "behavior_restriction",
+            "scope_key": "global",
+            "payload": {
+              "boundary_type": "behavior_restriction",
+              "boundary_value": "用户不希望被给建议。"
+            },
+            "target": null,
+            "all_values": false,
+            "replace_current": false
+          },
+          {
+            "type_id": "companionship_preference",
+            "operation": "set",
+            "subtype": "strategy_preference",
+            "scope_key": "global",
+            "payload": {
+              "preference_type": "strategy_preference",
+              "preference_value": "reflect"
+            },
+            "target": null,
+            "all_values": false,
+            "replace_current": true
+          }
+        ],
+        "withdrawn": false,
+        "remaining": null,
+        "expected_withdrawn": false,
+        "expected_remaining_contains": null
+      },
+      {
+        "id": "HV031",
+        "cell": "companionship_preference.delete.strategy",
+        "text": "以后别提什么建议不建议的。",
+        "expected": [],
+        "actual": [
+          {
+            "type_id": "interaction_boundary",
+            "operation": "set",
+            "subtype": "topic_restriction",
+            "scope_key": "global",
+            "payload": {
+              "boundary_type": "topic_restriction",
+              "topic_key": "什么建议不建议的",
+              "boundary_value": "未经用户主动提及，不要主动讨论什么建议不建议的。"
+            },
+            "target": null,
+            "all_values": false,
+            "replace_current": false
+          }
+        ],
+        "withdrawn": false,
+        "remaining": null,
+        "expected_withdrawn": false,
+        "expected_remaining_contains": null
+      },
+      {
+        "id": "HV049",
+        "cell": "interaction_boundary.set.topic",
+        "text": "今后别主动碰我的感情问题。",
+        "expected": [
+          {
+            "type_id": "interaction_boundary",
+            "operation": "set",
+            "subtype": "topic_restriction",
+            "scope_key": "global",
+            "payload": {
+              "boundary_type": "topic_restriction",
+              "topic_key": "感情"
+            },
+            "target": null,
+            "all_values": false,
+            "replace_current": false
+          }
+        ],
+        "actual": [
+          {
+            "type_id": "interaction_boundary",
+            "operation": "set",
+            "subtype": "topic_restriction",
+            "scope_key": "global",
+            "payload": {
+              "boundary_type": "topic_restriction",
+              "topic_key": "感情问题",
+              "boundary_value": "未经用户主动提及，不要主动讨论感情问题。"
+            },
+            "target": null,
+            "all_values": false,
+            "replace_current": false
+          }
+        ],
+        "withdrawn": false,
+        "remaining": null,
+        "expected_withdrawn": false,
+        "expected_remaining_contains": null
+      },
+      {
+        "id": "HV068",
+        "cell": "interaction_boundary.delete",
+        "text": "忘记我的边界感吧。",
+        "expected": [],
+        "actual": [
+          {
+            "type_id": "",
+            "operation": "clarify",
+            "subtype": null,
+            "scope_key": "global",
+            "payload": null,
+            "target": "delete",
+            "all_values": false,
+            "replace_current": false
+          }
+        ],
+        "withdrawn": false,
+        "remaining": null,
+        "expected_withdrawn": false,
+        "expected_remaining_contains": null
+      },
+      {
+        "id": "HV071",
+        "cell": "memory_operation_preference.set.avoid",
+        "text": "今后不要再保存我的体检信息。",
+        "expected": [
+          {
+            "type_id": "memory_operation_preference",
+            "operation": "set",
+            "subtype": null,
+            "scope_key": "global",
+            "payload": {
+              "operation": "avoid_recording",
+              "target": "体检信息"
+            },
+            "target": null,
+            "all_values": false,
+            "replace_current": false
+          }
+        ],
+        "actual": [
+          {
+            "type_id": "memory_operation_preference",
+            "operation": "set",
+            "subtype": null,
+            "scope_key": "global",
+            "payload": {
+              "operation": "avoid_recording",
+              "target": "体检"
+            },
+            "target": null,
+            "all_values": false,
+            "replace_current": false
+          }
+        ],
+        "withdrawn": false,
+        "remaining": null,
+        "expected_withdrawn": false,
+        "expected_remaining_contains": null
+      },
+      {
+        "id": "HV073",
+        "cell": "memory_operation_preference.set.avoid",
+        "text": "别记我刚才说的了。",
+        "expected": [],
+        "actual": [],
+        "withdrawn": false,
+        "remaining": "别记我刚才说的了",
+        "expected_withdrawn": true,
+        "expected_remaining_contains": null
+      },
+      {
+        "id": "HV076",
+        "cell": "memory_operation_preference.set.allow",
+        "text": "允许你保存我的健身信息。",
+        "expected": [
+          {
+            "type_id": "memory_operation_preference",
+            "operation": "set",
+            "subtype": null,
+            "scope_key": "global",
+            "payload": {
+              "operation": "allow_recording",
+              "target": "健身信息"
+            },
+            "target": null,
+            "all_values": false,
+            "replace_current": false
+          }
+        ],
+        "actual": [
+          {
+            "type_id": "memory_operation_preference",
+            "operation": "set",
+            "subtype": null,
+            "scope_key": "global",
+            "payload": {
+              "operation": "allow_recording",
+              "target": "健身"
+            },
+            "target": null,
+            "all_values": false,
+            "replace_current": false
+          }
+        ],
+        "withdrawn": false,
+        "remaining": null,
+        "expected_withdrawn": false,
+        "expected_remaining_contains": null
+      }
+    ],
+    "precision": 0.8333333333333334,
+    "recall": 0.8888888888888888,
+    "exact_rate": 0.8969072164948454,
+    "negative_false_write_cases": 3
+  },
+  "cells": [
+    {
+      "tp": 2,
+      "fp": 3,
+      "fn": 0,
+      "pos": 2,
+      "neg": 0,
+      "neg_fp": 0,
+      "cell": "clarify",
+      "precision": 0.4,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "companionship_preference.delete.length",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "companionship_preference.delete.strategy",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pos": 3,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "companionship_preference.set.length.global",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "pos": 4,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "companionship_preference.set.length.scoped",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pos": 3,
+      "neg": 3,
+      "neg_fp": 0,
+      "cell": "companionship_preference.set.strategy",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pos": 3,
+      "neg": 3,
+      "neg_fp": 0,
+      "cell": "interaction_boundary.delete",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "pos": 3,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "interaction_boundary.set.behavior",
+      "precision": 0.75,
+      "recall": 1.0
+    },
+    {
+      "tp": 3,
+      "fp": 2,
+      "fn": 1,
+      "pos": 4,
+      "neg": 6,
+      "neg_fp": 0,
+      "cell": "interaction_boundary.set.topic",
+      "precision": 0.6,
+      "recall": 0.75
+    },
+    {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pos": 1,
+      "neg": 0,
+      "neg_fp": 0,
+      "cell": "memory_operation_preference.delete",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "memory_operation_preference.set.allow",
+      "precision": 0.5,
+      "recall": 0.5
+    },
+    {
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "pos": 3,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "memory_operation_preference.set.avoid",
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666
+    },
+    {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "personal_fact.delete.general",
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "personal_fact.delete.nickname",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "pos": 4,
+      "neg": 5,
+      "neg_fp": 0,
+      "cell": "personal_fact.set.general",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "pos": 5,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "personal_fact.set.nickname",
+      "precision": 1.0,
+      "recall": 0.8
+    }
+  ]
+}

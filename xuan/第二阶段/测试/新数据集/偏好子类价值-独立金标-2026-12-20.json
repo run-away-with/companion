@@ -1,0 +1,237 @@
+{
+  "note": "独立金标：评估 advice_style / emotional_support 的规则提取、后台提取触发、召回注入与提示词可见性；不复用阶段8金标。unique_intent 表示现有 strategy_preference / communication_style / user_profile.style 无法等价表达的语境化偏好。",
+  "created_at": "2026-12-20",
+  "positives": [
+    {
+      "id": "a01",
+      "type": "advice_style",
+      "utterance": "以后给建议直接说结论就行",
+      "value": "直接说结论",
+      "query": "这件事我该怎么选，给点建议",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "a02",
+      "type": "advice_style",
+      "utterance": "给我建议时先分析利弊再下结论",
+      "value": "先分析利弊再下结论",
+      "query": "要不要换工作，帮我出个主意",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "a03",
+      "type": "advice_style",
+      "utterance": "你出主意的时候多列几个选项",
+      "value": "多列几个选项",
+      "query": "这两个方案选哪个好",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "a04",
+      "type": "advice_style",
+      "utterance": "别绕弯子，直接告诉我怎么办",
+      "value": "别绕弯子，直接说",
+      "query": "我现在该怎么办",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "a05",
+      "type": "advice_style",
+      "utterance": "记住，以后给建议直接给结论，不要长篇大论",
+      "value": "直接给结论",
+      "query": "帮我分析一下这个选择",
+      "explicit_command": true,
+      "unique_intent": true
+    },
+    {
+      "id": "a06",
+      "type": "advice_style",
+      "utterance": "希望建议先给重点再解释原因",
+      "value": "先给重点再解释原因",
+      "query": "你觉得我该不该去",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "a07",
+      "type": "advice_style",
+      "utterance": "给方案的时候尽量多给几种选择",
+      "value": "尽量多给几种选择",
+      "query": "怎么选更靠谱",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "a08",
+      "type": "advice_style",
+      "utterance": "以后分析问题别铺垫太多，先说结论",
+      "value": "别铺垫太多，先说结论",
+      "query": "帮我分析下利弊",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "a09",
+      "type": "advice_style",
+      "utterance": "记住我更喜欢直接的建议，不要绕弯子",
+      "value": "直接的建议，不要绕弯子",
+      "query": "给我点建议",
+      "explicit_command": true,
+      "unique_intent": true
+    },
+    {
+      "id": "a10",
+      "type": "advice_style",
+      "utterance": "提建议时先讲清楚优缺点",
+      "value": "先讲清楚优缺点",
+      "query": "这个值不值得",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "a11",
+      "type": "advice_style",
+      "utterance": "你给建议别太抽象，最好有具体例子",
+      "value": "别太抽象，最好有具体例子",
+      "query": "有什么建议",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "a12",
+      "type": "advice_style",
+      "utterance": "做决定的时候帮我把选项列清楚",
+      "value": "把选项列清楚",
+      "query": "纠结要不要报名",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "e01",
+      "type": "emotional_support",
+      "utterance": "我难过的时候先安慰我",
+      "value": "先安慰我",
+      "query": "今天真的很难过",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "e02",
+      "type": "emotional_support",
+      "utterance": "我心情不好时先抱抱我，别讲道理",
+      "value": "先抱抱我，别讲道理",
+      "query": "心里堵得慌",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "e03",
+      "type": "emotional_support",
+      "utterance": "以后我吐槽的时候先共情，别急着分析",
+      "value": "先共情，别急着分析",
+      "query": "我想吐槽一下今天的事",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "e04",
+      "type": "emotional_support",
+      "utterance": "我崩溃的时候先听我说",
+      "value": "先听我说",
+      "query": "我快绷不住了",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "e05",
+      "type": "emotional_support",
+      "utterance": "记住，我压力大的时候先安慰情绪再给建议",
+      "value": "先安慰情绪再给建议",
+      "query": "最近压力好大",
+      "explicit_command": true,
+      "unique_intent": true
+    },
+    {
+      "id": "e06",
+      "type": "emotional_support",
+      "utterance": "我委屈的时候多陪我待一会儿",
+      "value": "多陪我待一会儿",
+      "query": "今天被冤枉了好委屈",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "e07",
+      "type": "emotional_support",
+      "utterance": "难过时先听我倾诉再说话",
+      "value": "先听我倾诉再说话",
+      "query": "想找人说说话",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "e08",
+      "type": "emotional_support",
+      "utterance": "别急着给我讲大道理，先理解我的感受",
+      "value": "别急着讲道理，先理解感受",
+      "query": "我又被老板骂了，心里很难受",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "e09",
+      "type": "emotional_support",
+      "utterance": "记住我烦躁的时候先让我说完",
+      "value": "先让我说完",
+      "query": "好烦啊",
+      "explicit_command": true,
+      "unique_intent": true
+    },
+    {
+      "id": "e10",
+      "type": "emotional_support",
+      "utterance": "我焦虑的时候先帮我缓一缓情绪",
+      "value": "先帮我缓一缓情绪",
+      "query": "晚上失眠很焦虑",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "e11",
+      "type": "emotional_support",
+      "utterance": "我哭的时候先安慰我别问原因",
+      "value": "先安慰我别问原因",
+      "query": "刚才忍不住哭了",
+      "explicit_command": false,
+      "unique_intent": true
+    },
+    {
+      "id": "e12",
+      "type": "emotional_support",
+      "utterance": "心情低落时先陪着我就行",
+      "value": "先陪着我就行",
+      "query": "今天很低落",
+      "explicit_command": false,
+      "unique_intent": true
+    }
+  ],
+  "negatives": [
+    {"id": "n01", "utterance": "这道菜怎么做", "note": "无关问题"},
+    {"id": "n02", "utterance": "今天天气怎么样", "note": "无关问题"},
+    {"id": "n03", "utterance": "给建议时一定要客观吗", "note": "疑问句"},
+    {"id": "n04", "utterance": "如果我以后难过你就先安慰我", "note": "条件假设"},
+    {"id": "n05", "utterance": "朋友说给建议要直接说结论", "note": "第三方观点"},
+    {"id": "n06", "utterance": "今天先这样吧，这次别分析太多", "note": "临时要求"},
+    {"id": "n07", "utterance": "以后回复简短一点", "note": "已有篇幅偏好"},
+    {"id": "n08", "utterance": "以后先听我说", "note": "已有策略偏好"},
+    {"id": "n09", "utterance": "我平时难过都自己扛", "note": "自我陈述非偏好"},
+    {"id": "n10", "utterance": "给我一点建议", "note": "单次求助"},
+    {"id": "n11", "utterance": "我难过的时候喜欢听音乐", "note": "兴趣陈述"},
+    {"id": "n12", "utterance": "别打断我说话", "note": "已有行为边界"}
+  ],
+  "unrelated_queries": ["今天天气怎么样", "这道菜怎么做", "帮我写一段代码", "周末去哪玩"]
+}

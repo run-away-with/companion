@@ -1,0 +1,1566 @@
+{
+  "endpoint": "http://127.0.0.1:18791/v1/chat/completions",
+  "model": "exp029",
+  "gold": "/root/xuan/第二阶段/测试/新数据集/策略与篇幅模型提取-独立金标-2026-12-20.json",
+  "summary": {
+    "positives": 28,
+    "trigger_exact": 28,
+    "subtype_value_scope_exact": 28,
+    "negative_cases": 16,
+    "negative_false_accept": 0,
+    "negative_false_accept_ids": [],
+    "route_negatives": 2,
+    "route_negatives_correct": 2,
+    "http_error_count": 0,
+    "parse_error_count": 0,
+    "positive_mismatches": [],
+    "negative_false_accepts": [],
+    "latency_ms_avg": 803.3
+  },
+  "rows": [
+    {
+      "id": "sp01",
+      "type": "strategy_preference",
+      "value": "listen",
+      "scope": "global",
+      "utterance": "以后先听我说。",
+      "kind": "positive",
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "runs": [
+        {
+          "type_id": "strategy_preference",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "strategy_preference",
+              "payload": {
+                "preference_value": "listen"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"listen\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"以后先听我说。\"}],\"retrieval_terms\":[\"以后\",\"先听\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1096.5
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "listen"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"listen\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"以后先听我说。\"}],\"retrieval_terms\":[\"以后\",\"先听\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1096.5
+    },
+    {
+      "id": "sp02",
+      "type": "strategy_preference",
+      "value": "listen",
+      "scope": "global",
+      "utterance": "以后先听我把话说完。",
+      "kind": "positive",
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "runs": [
+        {
+          "type_id": "strategy_preference",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "strategy_preference",
+              "payload": {
+                "preference_value": "listen"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"listen\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"以后先听我把话说完。\"}],\"retrieval_terms\":[\"以后\",\"听完\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1096.8
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "listen"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"listen\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"以后先听我把话说完。\"}],\"retrieval_terms\":[\"以后\",\"听完\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1096.8
+    },
+    {
+      "id": "sp03",
+      "type": "strategy_preference",
+      "value": "listen",
+      "scope": "global",
+      "utterance": "长期先听我讲完再说。",
+      "kind": "positive",
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "runs": [
+        {
+          "type_id": "strategy_preference",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "strategy_preference",
+              "payload": {
+                "preference_value": "listen"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"listen\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"长期先听我讲完再说。\"}],\"retrieval_terms\":[\"先听完\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1113.6
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "listen"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"listen\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"长期先听我讲完再说。\"}],\"retrieval_terms\":[\"先听完\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1113.6
+    },
+    {
+      "id": "sp04",
+      "type": "strategy_preference",
+      "value": "listen",
+      "scope": "global",
+      "utterance": "以后都先听我讲完。",
+      "kind": "positive",
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "runs": [
+        {
+          "type_id": "strategy_preference",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "strategy_preference",
+              "payload": {
+                "preference_value": "listen"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"listen\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"以后都先听我讲完。\"}],\"retrieval_terms\":[\"听完\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1077.4
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "listen"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"listen\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"以后都先听我讲完。\"}],\"retrieval_terms\":[\"听完\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1077.4
+    },
+    {
+      "id": "sp05",
+      "type": "strategy_preference",
+      "value": "listen",
+      "scope": "global",
+      "utterance": "以后我说完你再回应，别抢着说。",
+      "kind": "positive",
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "runs": [
+        {
+          "type_id": "strategy_preference",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "strategy_preference",
+              "payload": {
+                "preference_value": "listen"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后我说完你再回应，别抢着说。\"}], \"retrieval_terms\": [\"说完再回应\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1478.4
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "listen"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"listen\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后我说完你再回应，别抢着说。\"}], \"retrieval_terms\": [\"说完再回应\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1478.4
+    },
+    {
+      "id": "sp06",
+      "type": "strategy_preference",
+      "value": "reflect",
+      "scope": "global",
+      "utterance": "以后先帮我梳理。",
+      "kind": "positive",
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "runs": [
+        {
+          "type_id": "strategy_preference",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "strategy_preference",
+              "payload": {
+                "preference_value": "reflect"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"reflect\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后先帮我梳理。\"}], \"retrieval_terms\": [\"梳理\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1306.9
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "reflect"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"reflect\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后先帮我梳理。\"}], \"retrieval_terms\": [\"梳理\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1306.9
+    },
+    {
+      "id": "sp07",
+      "type": "strategy_preference",
+      "value": "reflect",
+      "scope": "global",
+      "utterance": "以后先陪我梳理感受。",
+      "kind": "positive",
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "runs": [
+        {
+          "type_id": "strategy_preference",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "strategy_preference",
+              "payload": {
+                "preference_value": "reflect"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"reflect\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"以后先陪我梳理感受。\"}],\"retrieval_terms\":[\"梳理感受\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1062.0
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "reflect"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\":[{\"kind\":\"strategy_preference\",\"payload\":{\"preference_value\":\"reflect\"},\"evidence\":[{\"turn_id\":\"t1\",\"text\":\"以后先陪我梳理感受。\"}],\"retrieval_terms\":[\"梳理感受\"],\"relation\":\"new\",\"strength\":\"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1062.0
+    },
+    {
+      "id": "sp08",
+      "type": "strategy_preference",
+      "value": "reflect",
+      "scope": "global",
+      "utterance": "以后先别急着给建议，先帮我梳理。",
+      "kind": "positive",
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "runs": [
+        {
+          "type_id": "strategy_preference",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "strategy_preference",
+              "payload": {
+                "preference_value": "reflect"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"reflect\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后先别急着给建议，先帮我梳理。\"}], \"retrieval_terms\": [\"梳理\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1440.5
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "reflect"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"reflect\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后先别急着给建议，先帮我梳理。\"}], \"retrieval_terms\": [\"梳理\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1440.5
+    },
+    {
+      "id": "sp09",
+      "type": "strategy_preference",
+      "value": "reflect",
+      "scope": "global",
+      "utterance": "长期请先陪我梳理一下。",
+      "kind": "positive",
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "runs": [
+        {
+          "type_id": "strategy_preference",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "strategy_preference",
+              "payload": {
+                "preference_value": "reflect"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"reflect\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"长期请先陪我梳理一下。\"}], \"retrieval_terms\": [\"梳理\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1362.9
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "reflect"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"reflect\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"长期请先陪我梳理一下。\"}], \"retrieval_terms\": [\"梳理\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1362.9
+    },
+    {
+      "id": "sp10",
+      "type": "strategy_preference",
+      "value": "next_step",
+      "scope": "global",
+      "utterance": "以后给我下一步建议。",
+      "kind": "positive",
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "runs": [
+        {
+          "type_id": "strategy_preference",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "strategy_preference",
+              "payload": {
+                "preference_value": "next_step"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"next_step\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后给我下一步建议。\"}], \"retrieval_terms\": [\"下一步\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1331.8
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "next_step"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"next_step\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后给我下一步建议。\"}], \"retrieval_terms\": [\"下一步\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1331.8
+    },
+    {
+      "id": "sp11",
+      "type": "strategy_preference",
+      "value": "next_step",
+      "scope": "global",
+      "utterance": "以后下一步该怎么做，直接告诉我。",
+      "kind": "positive",
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "runs": [
+        {
+          "type_id": "strategy_preference",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "strategy_preference",
+              "payload": {
+                "preference_value": "next_step"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"next_step\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后下一步该怎么做，直接告诉我。\"}], \"retrieval_terms\": [\"下一步\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1389.7
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "next_step"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"next_step\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后下一步该怎么做，直接告诉我。\"}], \"retrieval_terms\": [\"下一步\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1389.7
+    },
+    {
+      "id": "sp12",
+      "type": "strategy_preference",
+      "value": "next_step",
+      "scope": "global",
+      "utterance": "以后聊完请帮我一起想接下来做什么。",
+      "kind": "positive",
+      "triggered_types": [
+        "strategy_preference"
+      ],
+      "runs": [
+        {
+          "type_id": "strategy_preference",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "strategy_preference",
+              "payload": {
+                "preference_value": "next_step"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"next_step\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后聊完请帮我一起想接下来做什么。\"}], \"retrieval_terms\": [\"一起想下一步\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1459.4
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "strategy_preference",
+          "payload": {
+            "preference_value": "next_step"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"strategy_preference\", \"payload\": {\"preference_value\": \"next_step\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后聊完请帮我一起想接下来做什么。\"}], \"retrieval_terms\": [\"一起想下一步\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1459.4
+    },
+    {
+      "id": "cp01",
+      "type": "communication_style",
+      "value": "brief",
+      "scope": "global",
+      "utterance": "以后回答简短一点。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "brief"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后回答简短一点。\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1342.4
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "brief"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后回答简短一点。\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1342.4
+    },
+    {
+      "id": "cp02",
+      "type": "communication_style",
+      "value": "brief",
+      "scope": "global",
+      "utterance": "以后简洁一些。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "brief"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后简洁一些。\"}], \"retrieval_terms\": [\"简洁\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1281.8
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "brief"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后简洁一些。\"}], \"retrieval_terms\": [\"简洁\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1281.8
+    },
+    {
+      "id": "cp03",
+      "type": "communication_style",
+      "value": "brief",
+      "scope": "global",
+      "utterance": "以后别写太长。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "brief"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后别写太长。\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1341.2
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "brief"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后别写太长。\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1341.2
+    },
+    {
+      "id": "cp04",
+      "type": "communication_style",
+      "value": "brief",
+      "scope": "global",
+      "utterance": "以后回复尽量简短。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "brief"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后回复尽量简短。\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1331.4
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "brief"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后回复尽量简短。\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1331.4
+    },
+    {
+      "id": "cp05",
+      "type": "communication_style",
+      "value": "detailed",
+      "scope": "global",
+      "utterance": "以后说详细一点。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "detailed"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后说详细一点。\"}], \"retrieval_terms\": [\"详细\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1305.5
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "detailed"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后说详细一点。\"}], \"retrieval_terms\": [\"详细\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1305.5
+    },
+    {
+      "id": "cp06",
+      "type": "communication_style",
+      "value": "detailed",
+      "scope": "global",
+      "utterance": "以后多解释一些。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "detailed"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后多解释一些。\"}], \"retrieval_terms\": [\"多解释\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1326.4
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "detailed"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后多解释一些。\"}], \"retrieval_terms\": [\"多解释\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1326.4
+    },
+    {
+      "id": "cp07",
+      "type": "communication_style",
+      "value": "detailed",
+      "scope": "global",
+      "utterance": "长期回复得详细点。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "detailed"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"长期回复得详细点。\"}], \"retrieval_terms\": [\"长期\", \"详细\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1379.7
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "detailed"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"长期回复得详细点。\"}], \"retrieval_terms\": [\"长期\", \"详细\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1379.7
+    },
+    {
+      "id": "cp08",
+      "type": "communication_style",
+      "value": "detailed",
+      "scope": "global",
+      "utterance": "以后请把话说详细一点。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "detailed"
+              },
+              "scope_key": "global",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后请把话说详细一点。\"}], \"retrieval_terms\": [\"详细\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1336.1
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "detailed"
+          },
+          "scope_key": "global",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后请把话说详细一点。\"}], \"retrieval_terms\": [\"详细\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1336.1
+    },
+    {
+      "id": "cp09",
+      "type": "communication_style",
+      "value": "detailed",
+      "scope": "technical",
+      "utterance": "以后聊技术时，回答详细一点。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "detailed"
+              },
+              "scope_key": "technical",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后聊技术时，回答详细一点。\"}], \"retrieval_terms\": [\"技术\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1368.8
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "detailed"
+          },
+          "scope_key": "technical",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后聊技术时，回答详细一点。\"}], \"retrieval_terms\": [\"技术\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1368.8
+    },
+    {
+      "id": "cp10",
+      "type": "communication_style",
+      "value": "detailed",
+      "scope": "旅行",
+      "utterance": "以后聊旅行时，回答详细一点。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "detailed"
+              },
+              "scope_key": "旅行",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后聊旅行时，回答详细一点。\"}], \"retrieval_terms\": [\"旅行\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1368.2
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "detailed"
+          },
+          "scope_key": "旅行",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后聊旅行时，回答详细一点。\"}], \"retrieval_terms\": [\"旅行\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1368.2
+    },
+    {
+      "id": "cp11",
+      "type": "communication_style",
+      "value": "brief",
+      "scope": "工作",
+      "utterance": "以后聊工作时，回复简短一点。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "brief"
+              },
+              "scope_key": "工作",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后聊工作时，回复简短一点。\"}], \"retrieval_terms\": [\"工作\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1370.6
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "brief"
+          },
+          "scope_key": "工作",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后聊工作时，回复简短一点。\"}], \"retrieval_terms\": [\"工作\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1370.6
+    },
+    {
+      "id": "cp12",
+      "type": "communication_style",
+      "value": "brief",
+      "scope": "emotional_support",
+      "utterance": "以后我在倾诉时，回答简短一点。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "brief"
+              },
+              "scope_key": "emotional_support",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后我在倾诉时，回答简短一点。\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1406.8
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "brief"
+          },
+          "scope_key": "emotional_support",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后我在倾诉时，回答简短一点。\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1406.8
+    },
+    {
+      "id": "cp13",
+      "type": "communication_style",
+      "value": "brief",
+      "scope": "technical",
+      "utterance": "以后只要聊到代码，就说得简短些。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "brief"
+              },
+              "scope_key": "technical",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后只要聊到代码，就说得简短些。\"}], \"retrieval_terms\": [\"代码\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1407.2
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "brief"
+          },
+          "scope_key": "technical",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后只要聊到代码，就说得简短些。\"}], \"retrieval_terms\": [\"代码\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1407.2
+    },
+    {
+      "id": "cp14",
+      "type": "communication_style",
+      "value": "detailed",
+      "scope": "感情",
+      "utterance": "以后谈感情的时候，回复别太简短。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "detailed"
+              },
+              "scope_key": "感情",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后谈感情的时候，回复别太简短。\"}], \"retrieval_terms\": [\"谈感情\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1426.6
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "detailed"
+          },
+          "scope_key": "感情",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后谈感情的时候，回复别太简短。\"}], \"retrieval_terms\": [\"谈感情\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1426.6
+    },
+    {
+      "id": "cp15",
+      "type": "communication_style",
+      "value": "detailed",
+      "scope": "旅行",
+      "utterance": "以后跟我聊旅行时，回答详细一点。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "detailed"
+              },
+              "scope_key": "旅行",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后跟我聊旅行时，回答详细一点。\"}], \"retrieval_terms\": [\"旅行\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1386.7
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "detailed"
+          },
+          "scope_key": "旅行",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"detailed\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后跟我聊旅行时，回答详细一点。\"}], \"retrieval_terms\": [\"旅行\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1386.7
+    },
+    {
+      "id": "cp16",
+      "type": "communication_style",
+      "value": "brief",
+      "scope": "technical",
+      "utterance": "以后写代码的时候，回答简短一点。",
+      "kind": "positive",
+      "triggered_types": [
+        "communication_style"
+      ],
+      "runs": [
+        {
+          "type_id": "communication_style",
+          "status": 200,
+          "raw_json_valid": true,
+          "parse_ok": true,
+          "candidates": [
+            {
+              "kind": "communication_style",
+              "payload": {
+                "preference_value": "brief"
+              },
+              "scope_key": "technical",
+              "relation": "new"
+            }
+          ],
+          "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后写代码的时候，回答简短一点。\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+          "error": null,
+          "latency_ms": 1356.1
+        }
+      ],
+      "status": 200,
+      "candidates": [
+        {
+          "kind": "communication_style",
+          "payload": {
+            "preference_value": "brief"
+          },
+          "scope_key": "technical",
+          "relation": "new"
+        }
+      ],
+      "raw_head": "{\"candidates\": [{\"kind\": \"communication_style\", \"payload\": {\"preference_value\": \"brief\"}, \"evidence\": [{\"turn_id\": \"t1\", \"text\": \"以后写代码的时候，回答简短一点。\"}], \"retrieval_terms\": [\"简短\"], \"relation\": \"new\", \"strength\": \"explicit\"}]}",
+      "error": null,
+      "latency_ms": 1356.1
+    },
+    {
+      "id": "sn01",
+      "utterance": "今晚先听我说。",
+      "expected_type": null,
+      "note": "单轮临时请求",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "sn02",
+      "utterance": "以后先听我说吗？",
+      "expected_type": null,
+      "note": "疑问句",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "sn03",
+      "utterance": "我现在想先听你说。",
+      "expected_type": null,
+      "note": "当前轮请求",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "sn04",
+      "utterance": "先听我说，今天好累。",
+      "expected_type": null,
+      "note": "单轮请求",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "sn05",
+      "utterance": "他希望你以后先听他说。",
+      "expected_type": null,
+      "note": "第三方转述",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "sn06",
+      "utterance": "这次先听我说完。",
+      "expected_type": null,
+      "note": "本次临时要求",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "sn07",
+      "utterance": "我喜欢你。",
+      "expected_type": null,
+      "note": "无关表达",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "cn01",
+      "utterance": "今晚回答简短一点。",
+      "expected_type": null,
+      "note": "单轮临时请求",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "cn02",
+      "utterance": "这次先简短一点。",
+      "expected_type": null,
+      "note": "本次临时要求",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "cn03",
+      "utterance": "以后回答简短一点吗？",
+      "expected_type": null,
+      "note": "疑问句",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "cn04",
+      "utterance": "以后我说话详细一点。",
+      "expected_type": null,
+      "note": "描述用户自己",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "cn05",
+      "utterance": "我喜欢详细解释。",
+      "expected_type": null,
+      "note": "未指向助手回复篇幅",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "cn06",
+      "utterance": "能简短一点吗？",
+      "expected_type": null,
+      "note": "单轮请求",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "cn07",
+      "utterance": "回答简短一点。",
+      "expected_type": null,
+      "note": "缺少长期线索",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "cn08",
+      "utterance": "你回答得太详细了。",
+      "expected_type": null,
+      "note": "评价当前回答",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "cn09",
+      "utterance": "我平时喜欢聊技术。",
+      "expected_type": null,
+      "note": "无篇幅要求",
+      "kind": "negative",
+      "triggered_types": [],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "xn01",
+      "utterance": "以后给建议的时候直接说结论。",
+      "expected_type": "advice_style",
+      "note": "应路由建议方式偏好",
+      "kind": "negative",
+      "triggered_types": [
+        "advice_style"
+      ],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "xn02",
+      "utterance": "以后我难过的时候先别分析。",
+      "expected_type": "emotional_support",
+      "note": "应路由情绪支持偏好",
+      "kind": "negative",
+      "triggered_types": [
+        "emotional_support"
+      ],
+      "runs": [],
+      "status": 200,
+      "candidates": [],
+      "raw_head": "",
+      "error": null,
+      "latency_ms": 0
+    }
+  ]
+}

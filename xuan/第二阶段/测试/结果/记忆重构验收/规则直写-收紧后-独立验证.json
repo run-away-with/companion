@@ -1,0 +1,198 @@
+{
+  "total": {
+    "tp": 45,
+    "fp": 0,
+    "fn": 0,
+    "cases": 97,
+    "exact": 97,
+    "neg_cases": 47,
+    "neg_fp_cases": 0,
+    "withdraw_ok": 5,
+    "withdraw_total": 5,
+    "mixed_ok": 5,
+    "mixed_total": 5,
+    "errors": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "exact_rate": 1.0,
+    "negative_false_write_cases": 0
+  },
+  "cells": [
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 0,
+      "neg_fp": 0,
+      "cell": "clarify",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "companionship_preference.delete.length",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "companionship_preference.delete.strategy",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pos": 3,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "companionship_preference.set.length.global",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "pos": 4,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "companionship_preference.set.length.scoped",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pos": 3,
+      "neg": 3,
+      "neg_fp": 0,
+      "cell": "companionship_preference.set.strategy",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pos": 3,
+      "neg": 3,
+      "neg_fp": 0,
+      "cell": "interaction_boundary.delete",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pos": 3,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "interaction_boundary.set.behavior",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "pos": 4,
+      "neg": 6,
+      "neg_fp": 0,
+      "cell": "interaction_boundary.set.topic",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pos": 1,
+      "neg": 0,
+      "neg_fp": 0,
+      "cell": "memory_operation_preference.delete",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "memory_operation_preference.set.allow",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pos": 3,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "memory_operation_preference.set.avoid",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "personal_fact.delete.general",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pos": 2,
+      "neg": 2,
+      "neg_fp": 0,
+      "cell": "personal_fact.delete.nickname",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "pos": 4,
+      "neg": 5,
+      "neg_fp": 0,
+      "cell": "personal_fact.set.general",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "pos": 5,
+      "neg": 4,
+      "neg_fp": 0,
+      "cell": "personal_fact.set.nickname",
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  ]
+}

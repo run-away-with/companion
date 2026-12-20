@@ -1,0 +1,119 @@
+{
+  "constants": {
+    "MAX_QUEUE": 16,
+    "QUEUE_SECONDS": 60,
+    "EXTRACT_SECONDS": 10
+  },
+  "scenarios": [
+    {
+      "scenario": "worker_busy_ordinary",
+      "front_busy": false,
+      "offered": 21,
+      "before_release_statuses": {
+        "running": 1,
+        "waiting": 16
+      },
+      "first_rejected_signal_number": 18,
+      "rejected_count": 4,
+      "rejected_signal_numbers": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "final_statuses": {
+        "empty": 17
+      },
+      "total_tasks": 17,
+      "drop_rate": 0.1905
+    },
+    {
+      "scenario": "front_busy_ordinary",
+      "front_busy": true,
+      "offered": 20,
+      "before_release_statuses": {
+        "waiting": 16
+      },
+      "first_rejected_signal_number": 17,
+      "rejected_count": 4,
+      "rejected_signal_numbers": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "final_statuses": {
+        "empty": 16
+      },
+      "total_tasks": 16,
+      "drop_rate": 0.2
+    },
+    {
+      "scenario": "explicit_eviction",
+      "queue_cap": 16,
+      "after_first_explicit_statuses": {
+        "interrupted": 1,
+        "waiting": 16
+      },
+      "evicted_oldest_ordinary_statuses": [
+        "interrupted",
+        "interrupted"
+      ],
+      "second_explicit_status": "waiting",
+      "rejected_ordinary_count": 2,
+      "before_release_statuses": {
+        "interrupted": 2,
+        "waiting": 16
+      },
+      "final_statuses": {
+        "interrupted": 2,
+        "empty": 16
+      },
+      "total_tasks": 18
+    },
+    {
+      "scenario": "explicit_queue_full",
+      "queue_cap": 16,
+      "full_statuses": {
+        "waiting": 16
+      },
+      "extra_explicit_status": null,
+      "extra_explicit_reply": "记忆整理暂时忙。你可以稍后再试，或说清要保存的称呼、备考或宠物名。",
+      "final_statuses": {
+        "empty": 16
+      },
+      "total_tasks": 16
+    },
+    {
+      "scenario": "queue_expiry",
+      "queue_timeout_seconds": 60,
+      "old_tasks_statuses_after_new_reserve": [
+        "interrupted",
+        "interrupted",
+        "interrupted"
+      ],
+      "new_task_reserved_status": "waiting",
+      "start_expired_task_returned": false,
+      "expired_task_status_after_start": {
+        "mode": "ordinary",
+        "status": "interrupted"
+      }
+    },
+    {
+      "scenario": "effective_candidate",
+      "task_status": "review",
+      "pending_items": [
+        {
+          "kind": "personal_fact",
+          "status": "pending",
+          "payload": {
+            "fact_type": "ongoing_project",
+            "fact_value": "在学画水彩"
+          },
+          "source_turn_id": "fad7bf35-d206-4256-8602-1cd7658f9a13"
+        }
+      ],
+      "extract_calls": 1
+    }
+  ]
+}
