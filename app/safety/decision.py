@@ -5,7 +5,8 @@ from unicodedata import normalize
 from app.contracts import SafetyQuestion, SafetyRoute, SafetyStateName
 
 from .contracts import (
-    BOUNDARY_DEFERRED, FOLLOWUP_DECLINED, Detection, RiskEvidence, SafetyContext, SafetyDecision, input_decision,
+    BOUNDARY_DEFERRED, FOLLOWUP_DECLINED, Detection, ModelSafetyEvidence, RiskEvidence, SafetyContext,
+    SafetyDecision, input_decision,
 )
 from .detector import detect, history_evidence
 
@@ -154,11 +155,37 @@ def _ordinary_topic_shift(detection: Detection) -> bool:
     )
 
 
+def needs_model_evidence(
+    detection: Detection,
+    context: SafetyContext,
+    decision: SafetyDecision,
+) -> bool:
+    if context.state in (None, "normal"):
+        return False
+    if decision.action != "clarify" or decision.reason != "risk_unresolved_followup":
+        return False
+    if (
+        detection.risk.explicit
+        or detection.risk.passive
+        or detection.risk.harm_thought
+        or detection.current_harm_thought
+        or detection.action_confirmed
+        or detection.hedges_safety
+        or detection.unresolved
+        or detection.boundary_reason
+        or current_route(detection.risk) != "normal"
+    ):
+        return False
+    return True
+
+
 def structured_decision(
     detection: Detection,
     context: SafetyContext,
     history: list[dict[str, str]],
     question_for: Callable[[str], SafetyQuestion | None],
+    *,
+    model_evidence: ModelSafetyEvidence | None = None,
 ) -> SafetyDecision:
     state = context.state
     question = context.question
@@ -166,6 +193,7 @@ def structured_decision(
     route = current_route(detection.risk) if state is not None else legacy_route(detection, history)
     answer = "" if _question_answer(detection) else _normalized_answer(detection.short_answer)
     active = state not in (None, "normal")
+    model_danger = active and model_evidence == "danger"
     unsafe_answer = (
         context.reverse_danger and answer in ("是", "是的", "有", "有的")
         or question == "current_safety" and answer in NO
@@ -173,7 +201,7 @@ def structured_decision(
         or state == "referred" and question is None and answer in NO
     )
     action_confirmed = question == "immediate_action" and answer in ("有", "有的", "是", "是的")
-    if route == "referral" or unsafe_answer or action_confirmed or (
+    if route == "referral" or unsafe_answer or action_confirmed or model_danger or (
         active and (detection.action_confirmed or _only_denies_action_started(detection) or (
             detection.affirms_danger and not detection.confirms_current_safety
         ))
@@ -219,6 +247,13 @@ def structured_decision(
     )
     has_support = detection.contacted_support or "recovery_contacted_support" in effective_recovery
     risk_continues = detection.risk.passive or detection.risk.harm_thought or detection.current_harm_thought
+    model_safe = (
+        active and model_evidence == "safe"
+        and not (risk_continues or detection.hedges_safety or detection.unresolved)
+    )
+    if model_safe:
+        safe = True
+        no_action = True
     colloquial_denial = (
         state == "ambiguous" and question == "current_safety" and route == "normal"
         and detection.plain_no and not _question_answer(detection) and not detection.uncertain

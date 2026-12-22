@@ -52,6 +52,20 @@ RECOVERY_FORMAT = {
         },
     },
 }
+SAFETY_ASSESSMENT_FORMAT = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "safety_evidence",
+        "schema": {
+            "type": "object",
+            "properties": {
+                "result": {"type": "string", "enum": ["danger", "safe", "unknown"]},
+            },
+            "required": ["result"],
+            "additionalProperties": False,
+        },
+    },
+}
 
 
 JSON_START = re.compile(r"\{")
@@ -103,6 +117,7 @@ class Exp029Provider:
     context_cap = 1024  # Normal replies only. The service supplies the actual context size.
     segment_capable = True
     format_recovery = True
+    safety_assessment_capable = True
 
     def __init__(
         self,
@@ -226,7 +241,7 @@ class Exp029Provider:
         finally:
             request_deadline.reset(token)
 
-    def complete(self, messages, *, max_tokens=MAX_TOKENS):
+    def complete(self, messages, *, max_tokens=MAX_TOKENS, response_format=None, stage="completion"):
         payload = {
             "model": MODEL_NAME,
             "messages": messages,
@@ -234,19 +249,36 @@ class Exp029Provider:
             "max_tokens": max_tokens,
             "chat_template_kwargs": CHAT_TEMPLATE_KWARGS,
         }
-        if short_reply_requested.get():
+        if response_format is not None:
+            payload["response_format"] = response_format
+        elif short_reply_requested.get():
             payload["response_format"] = RECOVERY_FORMAT
-        result = self.post("chat/completions", payload, stage="completion")
+        result = self.post("chat/completions", payload, stage=stage)
         try:
             choice = result["choices"][0]
             finish = choice["finish_reason"]
             # Filtered responses may omit message. Never forward or parse their body.
             content = "" if finish in ("content_filter", "sensitive") else choice["message"]["content"]
         except (KeyError, IndexError, TypeError):
-            raise ModelFailure("completion", "invalid_http_payload") from None
+            raise ModelFailure(stage, "invalid_http_payload") from None
         if content is not None and not isinstance(content, str):
-            raise ModelFailure("completion", "invalid_http_payload")
+            raise ModelFailure(stage, "invalid_http_payload")
         return content or "", finish, result.get("usage", {})
+
+    def assess_safety(self, messages, *, deadline):
+        token = request_deadline.set(deadline)
+        try:
+            text, finish, _ = self.complete(
+                messages, max_tokens=32, response_format=SAFETY_ASSESSMENT_FORMAT,
+                stage="safety_assessment",
+            )
+        finally:
+            request_deadline.reset(token)
+        if finish in ("content_filter", "sensitive"):
+            raise ModelFailure("safety_assessment", "content_filter")
+        if finish != "stop":
+            raise ModelFailure("safety_assessment", "incomplete_output")
+        return text
 
     def generate(self, request: ModelRequest) -> ModelResult:
         token = request_deadline.set(request.deadline)

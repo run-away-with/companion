@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>小伴 · 对话观测</title>
+  <link rel="stylesheet" href="/board.css?v=xiaoban-4">
+  <script src="/board.js?v=xiaoban-4" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div class="brand">
+        <img class="brand-mark" src="/heartbeat-avatar-v2.png" alt="" width="36" height="36">
+        <div class="brand-text">
+          <div class="brand-title">小伴 <span class="brand-divider">/</span> 对话观测</div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <span id="live-status" class="live-pill" data-state="connecting">
+          <span class="live-dot"></span>
+          <span id="live-text">正在连接观测台</span>
+        </span>
+      </div>
+
+      <div class="topbar-right">
+        <label class="account-control">
+          <span class="account-caption">观测账号</span>
+          <select id="account-select" aria-label="切换观测账号"></select>
+        </label>
+        <a class="ghost-chip chat-link" href="/index.html">打开对话</a>
+        <button id="fullscreen-btn" class="icon-btn" type="button" aria-label="全屏展示" title="全屏展示">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="connection-banner" class="connection-banner" role="status" hidden>
+      <span class="banner-dot"></span>
+      <span id="connection-text">连接暂时中断，正在自动重试…</span>
+    </div>
+
+    <section id="stat-grid" class="stat-grid" aria-label="总体概览"></section>
+
+    <main class="workspace">
+      <section class="panel memory-panel glass" aria-label="全部记忆">
+        <div class="panel-head memory-head">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">记忆记录 <span id="memory-count" class="title-count">0 条</span></h2>
+          </div>
+          <div class="memory-tools">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <input id="memory-search" type="search" placeholder="搜索记忆内容…" autocomplete="off" aria-label="搜索记忆">
+            </label>
+          </div>
+        </div>
+        <div class="memory-subhead">
+          <div id="kind-filters" class="kind-filters" role="group" aria-label="记忆类别筛选"></div>
+        </div>
+        <div id="recalled-banner" class="recalled-banner" hidden></div>
+        <div id="memory-scroll" class="memory-scroll" tabindex="0" role="region" aria-label="记忆列表">
+          <div id="memory-grid" class="memory-grid" aria-live="off"></div>
+          <div id="memory-empty" class="empty-state" hidden>
+            <p>这里还没有记忆</p>
+            <span>对话中保存的事实和偏好会显示在这里。</span>
+          </div>
+        </div>
+        <div class="memory-foot">
+          <span id="memory-foot-summary">等待观测数据</span>
+          <span class="foot-hint">带「本轮召回」标记的记忆已用于本轮上下文</span>
+        </div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel pipeline-panel glass" aria-label="实时链路">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">实时链路 <span id="pipeline-badge" class="pipeline-badge">暂无回合</span></h2>
+            </div>
+            <button id="follow-latest" class="ghost-chip" type="button" title="自动查看最新一轮">跟随最新</button>
+          </div>
+          <div id="trace-tabs" class="trace-tabs" role="tablist" aria-label="最近回合"></div>
+          <div id="trace-body" class="trace-body" tabindex="0" role="region" aria-label="链路详情">
+            <div class="empty-state compact"><p>暂无对话记录</p></div>
+          </div>
+        </section>
+
+        <section class="panel calls-panel glass" aria-label="模型调用调度">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">模型调度</h2>
+            </div>
+            <div class="capacity-meter" title="模型前台与后台槽位占用">
+              <div class="capacity-head">
+                <span>并发槽位</span>
+                <strong id="capacity-label">0 / 0</strong>
+              </div>
+              <div class="capacity-track"><span id="capacity-fill"></span></div>
+            </div>
+          </div>
+          <div id="calls-summary" class="calls-summary"></div>
+          <div class="calls-scroll" tabindex="0" role="region" aria-label="模型队列与最近调用">
+            <div id="lanes" class="lanes"></div>
+            <div class="recent-head">
+              <h3>最近调用</h3>
+              <span id="recent-meta" class="recent-meta"></span>
+            </div>
+            <div id="recent-calls" class="recent-calls"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer-bar glass">
+      <span id="readonly-notice" class="footer-notice">只读观测 · 不修改任何记忆与会话</span>
+      <div id="system-chips" class="system-chips"></div>
+      <span id="footer-meta" class="footer-meta">等待首次同步</span>
+    </footer>
+  </div>
+
+  <template id="memory-card-template">
+    <article class="memory-card">
+      <span class="recalled-tag">本轮召回</span>
+      <header class="card-top">
+        <span class="kind-pill"><span class="kind-icon"></span><span class="kind-label"></span></span>
+        <span class="status-pill"></span>
+      </header>
+      <h3 class="card-title"></h3>
+      <p class="card-content"></p>
+      <div class="card-tags"></div>
+      <footer class="card-bottom">
+        <div class="confidence">
+          <div class="confidence-track"><span></span></div>
+          <span class="confidence-value"></span>
+        </div>
+        <span class="card-scope"></span>
+      </footer>
+      <div class="card-meta"></div>
+    </article>
+  </template>
+</body>
+</html>

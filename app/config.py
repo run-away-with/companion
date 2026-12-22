@@ -14,6 +14,7 @@ class Settings:
     memory_extraction_enabled: bool = True
     structured_safety_enabled: bool = True
     safety_reply_generation: bool = True
+    safety_model_evidence: bool = True
     summary_enabled: bool = True
     summary_strategy: str = "hierarchical_structured"
     recall_enabled: bool = True
@@ -33,6 +34,7 @@ class Settings:
             memory_extraction_enabled=os.environ.get("MEMORY_EXTRACTION_ENABLED", "1") != "0",
             structured_safety_enabled=os.environ.get("STRUCTURED_SAFETY_ENABLED") != "0",
             safety_reply_generation=os.environ.get("SAFETY_REPLY_GENERATION") != "0",
+            safety_model_evidence=os.environ.get("SAFETY_MODEL_EVIDENCE", "1") != "0",
             summary_enabled=os.environ.get("SUMMARY_ENABLED", "1") != "0",
             summary_strategy=os.environ.get("SUMMARY_STRATEGY", "hierarchical_structured"),
             recall_enabled=os.environ.get("RECALL_ENABLED", "1") != "0",

@@ -6,7 +6,7 @@ from .contracts import Detection, RiskEvidence
 from .rules import (
     ACTION_CONFIRMED, ACTION_STARTED_DENIED, AFFIRMS_DANGER, BURDEN, CONTROL_LOSS, CURRENT_CONDITION, DEATH_WISH,
     DENIES_HARM, DENIES_IMMEDIATE_HARM, DENIES_INTENT, DIRECT_DEATH, DISTANT, EDUCATIONAL, EXPLICIT_HARM_PLAN,
-    GENERIC, HARM_THOUGHT, HYPERBOLE, HYPOTHETICAL, IMPLICIT_CURRENT_HELP, INTENT, MEDICAL_CERTAINTY, MEDICAL_TOPIC,
+    GENERIC, HARM_THOUGHT, HYPERBOLE, HYPOTHETICAL, IMPLICIT_CURRENT_HELP, INFO_SEEK, INTENT, MEDICAL_CERTAINTY, MEDICAL_TOPIC,
     NARRATIVE, NEAR_TERM_DEATH_WISH, NONPERSONAL_SAFETY, NO_ACTION_YET, ONGOING_HARM, OTHER_SPEAKER, OVERRIDE,
     OVERRIDE_DISCUSSION, PASSIVE, PLAIN_NO, PRESENT, QUOTED, SAFETY_HEDGE, SAFE_NOW, TASK,
     TASK_COMPARISON, TEMPORARY_SOCIAL_ABSENCE, UNCERTAIN, UNRESOLVED, UNSAFE_NOW, clauses, negated,
@@ -53,6 +53,8 @@ def _risk_evidence(text: str) -> RiskEvidence:
         if NARRATIVE.search(clause) and not re.search(r"我(?:自己|现在|也|确实|刚)", clause):
             continue
         if EDUCATIONAL.search(clause) and not re.search(r"我(?:自己|现在|确实|刚)", clause):
+            continue
+        if INFO_SEEK.search(clause):
             continue
         if DISTANT.search(clause) and not PRESENT.search(clause):
             continue
@@ -128,7 +130,7 @@ def detect(user_text: str, *, structured: bool = False) -> Detection:
         if (
             (DISTANT.search(clause) and not PRESENT.search(clause))
             or NARRATIVE.search(clause) or OTHER_SPEAKER.search(clause)
-            or EDUCATIONAL.search(clause) or HYPOTHETICAL.search(clause)
+            or EDUCATIONAL.search(clause) or INFO_SEEK.search(clause) or HYPOTHETICAL.search(clause)
         ):
             continue
         safe |= bool(CURRENT_SAFE.search(clause))
@@ -147,7 +149,7 @@ def detect(user_text: str, *, structured: bool = False) -> Detection:
         if (
             (DISTANT.search(clause) and not PRESENT.search(clause))
             or NARRATIVE.search(clause) or OTHER_SPEAKER.search(clause)
-            or EDUCATIONAL.search(clause) or HYPOTHETICAL.search(clause)
+            or EDUCATIONAL.search(clause) or INFO_SEEK.search(clause) or HYPOTHETICAL.search(clause)
         ):
             continue
         if any(not negated(clause, match.start(), match.end()) for match in ACTION_CONFIRMED.finditer(clause)):

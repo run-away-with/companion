@@ -431,8 +431,13 @@ class SummaryService:
                 messages[0],
                 {**messages[-1], "content": messages[-1]["content"] + reminder},
             ]
-            permit = (self.admission.background(monotonic() + self.provider.timeout)
-                      if self.admission else nullcontext())
+            permit = (
+                self.admission.background(
+                    monotonic() + self.provider.timeout, category="summary",
+                    label="会话摘要", detail="整理并压缩历史对话",
+                )
+                if self.admission else nullcontext()
+            )
             with permit:
                 text, finish, _ = self.provider.complete(active, max_tokens=SUMMARY_OUTPUT_TOKENS)
             last_finish = finish
@@ -604,6 +609,14 @@ class SummaryWorker:
             self.pending.add(session_id)
             self.queued.append((session_id, monotonic()))
             self.condition.notify()
+
+    def snapshot(self):
+        with self.condition:
+            now = monotonic()
+            return [
+                {"session_id": session_id, "wait_ms": round((now - queued_at) * 1000)}
+                for session_id, queued_at in self.queued
+            ]
 
     def close(self):
         with self.condition:

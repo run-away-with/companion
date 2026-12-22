@@ -16,6 +16,7 @@ from app.inference_admission import InferenceAdmission
 from app.memory import MemoryBackend, MemoryService
 from app.memory_rules import parse_memory_rules
 from app.memory_extraction import is_explicit_extraction, triggered_extraction_types
+from app.observability import TURN_CONTEXT, LiveBoard, current_turn_id
 from app.persona import PersonaSpec
 from app.providers.base import ModelProvider
 from app.safety import OutputCheck, SafetyDecision, SafetyGuard, legacy_decision, plan_transition
@@ -103,7 +104,9 @@ class Orchestrator:
         safety_model_timeout: float = 4.0,
         summary_service=None,
         recall_service=None,
+        observer=None,
     ):
+        self.observer = observer if observer is not None else LiveBoard()
         self.storage = storage
         self.memory = memory
         self.provider = provider
@@ -115,7 +118,7 @@ class Orchestrator:
         self.safety_reply_generation = safety_reply_generation
         self.safety_model_timeout = min(timeout, safety_model_timeout)
         self.strategy_router = strategy_router
-        self.admission = InferenceAdmission(MODEL_SLOTS)
+        self.admission = InferenceAdmission(MODEL_SLOTS, observer=self.observer)
         self.executor = ThreadPoolExecutor(max_workers=MODEL_SLOTS)
         self.jobs: dict[str, Future] = {}
         self.jobs_lock = Lock()
@@ -126,6 +129,50 @@ class Orchestrator:
     def close(self):
         self.admission.close()
         self.executor.shutdown(wait=False, cancel_futures=True)
+
+    def run_safety_assessment(self, operation: Callable[[], str], deadline: float) -> str:
+        call_id = self.observer.begin_call(
+            "safety_check", "安全语义判断", "规则不确定，请求模型补充证据",
+            current_turn_id(), status="running",
+        )
+        if not self.admission.try_foreground():
+            self.observer.end_call(call_id, ok=False, detail="前台槽位已满，按规则兜底")
+            raise ModelFailure("admission", "busy")
+        released = False
+        succeeded = False
+        future = None
+
+        def release(_=None):
+            nonlocal released
+            if not released:
+                released = True
+                self.admission.finish_foreground()
+                self.observer.end_call(
+                    call_id, ok=succeeded,
+                    detail=None if succeeded else "未完成，按规则兜底",
+                )
+
+        try:
+            try:
+                future = self.executor.submit(operation)
+            except RuntimeError:
+                raise ModelFailure("admission", "closed") from None
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                future.cancel()
+                raise ModelFailure("admission", "timeout")
+            result = future.result(timeout=remaining)
+            succeeded = True
+            return result
+        except TimeoutError:
+            if future is not None:
+                future.cancel()
+            raise ModelFailure("admission", "timeout") from None
+        finally:
+            if future is None or future.done():
+                release()
+            else:
+                future.add_done_callback(release)
 
     def generation_history(self, session_id):
         turns = self.storage.history_turns(
@@ -153,6 +200,15 @@ class Orchestrator:
             if not self.admission.try_foreground():
                 logger.info("Model busy turn_id=%s active_jobs=%d", turn_id, len(self.jobs))
                 raise AppError(502, "MODEL_UNAVAILABLE", "回复服务较忙，可以稍后重试。")
+            category = "safety_reply" if request.safety_instruction else "reply"
+            call_detail = "安全边界内的温和回应" if request.safety_instruction else "生成普通陪伴回复"
+            if request.concise_retry:
+                call_detail += " · 精简重试"
+            call_id = self.observer.begin_call(
+                category,
+                "安全回复生成" if request.safety_instruction else "主对话生成",
+                call_detail, turn_id, status="running",
+            )
             try:
                 channel = streaming.CURRENT.get()
                 if channel:
@@ -160,6 +216,7 @@ class Orchestrator:
                 else:
                     future = self.executor.submit(self.provider.generate, request)
             except RuntimeError:
+                self.observer.end_call(call_id, ok=False, detail="执行器已关闭")
                 self.admission.finish_foreground()
                 raise AppError(502, "MODEL_UNAVAILABLE", UNAVAILABLE_REPLY) from None
             self.jobs[turn_id] = future
@@ -169,6 +226,13 @@ class Orchestrator:
                 if self.jobs.get(turn_id) is job:
                     del self.jobs[turn_id]
                     self.admission.finish_foreground()
+            ok = False
+            if not job.cancelled():
+                try:
+                    ok = job.exception() is None
+                except Exception:
+                    ok = False
+            self.observer.end_call(call_id, ok=ok, detail=None if ok else "模型调用失败或被中断")
             logger.info("Model job finished turn_id=%s cancelled=%s elapsed_ms=%.1f",
                         turn_id, job.cancelled(), (monotonic() - started) * 1000)
 
@@ -222,31 +286,39 @@ class Orchestrator:
         if replay:
             return turn
         execution_token = turn.get("_execution_token")
+        self.observer.begin_turn(turn["id"], session_id, user_text)
+        turn_context = TURN_CONTEXT.set(turn["id"])
         try:
-            completed = self._complete(
-                turn["id"], session_id, user_text, strategy_choice, turn_seq=turn["seq"],
-                execution_token=execution_token,
-            )
-        except AppError as error:
-            self.storage.finish_turn(turn["id"], error_code=error.code, execution_token=execution_token)
-            raise
-        except Exception:
-            self.storage.finish_turn(turn["id"], error_code="INTERNAL_ERROR", execution_token=execution_token)
-            logger.exception("Unable to complete turn id=%s", turn["id"])
-            raise AppError(500, "INTERNAL_ERROR", "对话暂未完成，可以重试。") from None
-        if self.memory_extraction is not None and response_hook is not None:
             try:
-                task = self.storage.memory_extraction_status(turn["id"])
-                if task and task["status"] == "waiting":
-                    response_hook(self.memory_extraction.schedule, turn["id"], task["mode"])
-            except sqlite3.Error:
-                logger.warning("Memory extraction scheduling unavailable turn_id=%s", turn["id"])
-        if self.summary_service is not None and completed.get("status") == "completed":
-            try:
-                self.summary_service.schedule(session_id)
+                completed = self._complete(
+                    turn["id"], session_id, user_text, strategy_choice, turn_seq=turn["seq"],
+                    execution_token=execution_token,
+                )
+            except AppError as error:
+                self.observer.fail_turn(turn["id"], error.code)
+                self.storage.finish_turn(turn["id"], error_code=error.code, execution_token=execution_token)
+                raise
             except Exception:
-                logger.warning("Summary scheduling unavailable turn_id=%s", turn["id"], exc_info=True)
-        return completed
+                self.observer.fail_turn(turn["id"], "INTERNAL_ERROR")
+                self.storage.finish_turn(turn["id"], error_code="INTERNAL_ERROR", execution_token=execution_token)
+                logger.exception("Unable to complete turn id=%s", turn["id"])
+                raise AppError(500, "INTERNAL_ERROR", "对话暂未完成，可以重试。") from None
+            self.observer.complete_turn(turn["id"], completed)
+            if self.memory_extraction is not None and response_hook is not None:
+                try:
+                    task = self.storage.memory_extraction_status(turn["id"])
+                    if task and task["status"] == "waiting":
+                        response_hook(self.memory_extraction.schedule, turn["id"], task["mode"])
+                except sqlite3.Error:
+                    logger.warning("Memory extraction scheduling unavailable turn_id=%s", turn["id"])
+            if self.summary_service is not None and completed.get("status") == "completed":
+                try:
+                    self.summary_service.schedule(session_id)
+                except Exception:
+                    logger.warning("Summary scheduling unavailable turn_id=%s", turn["id"], exc_info=True)
+            return completed
+        finally:
+            TURN_CONTEXT.reset(turn_context)
 
     def summary_context(self, session_id, history_turns):
         if self.summary_service is None:
@@ -353,11 +425,18 @@ class Orchestrator:
             self.safety_decider(user_text, safety_history, snapshot)
             if self.safety_decider is not None else legacy_decision(self.safety, user_text, safety_history)
         )
+        self.observer.record_decision(turn_id, decision=decision, snapshot=snapshot)
         mixed_operation = None
         mixed_lifecycle = None
 
-        def finish(*, reply_kind, completion=None, **values):
+        def finish(*, reply_kind, completion=None, template=False, **values):
             completion_key = completion or reply_kind
+            self.observer.finish_stage(
+                turn_id, reply_kind=reply_kind, completion=completion_key,
+                template=template, reply_text=values.get("reply_text") or "",
+            )
+            if template:
+                self.stream_template(turn_id, execution_token, snapshot, values.get("reply_text") or "")
 
             def apply(current):
                 payload = dict(values)
@@ -412,7 +491,7 @@ class Orchestrator:
             if decision.reply_key is None:
                 raise ValueError("Missing reply key for safety action")
             logger.info("Safety decision stage=input turn_id=%s action=%s reason=%s", turn_id, decision.action, decision.reason)
-            return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action)
+            return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action, template=True)
 
         if decision.allow_generation:
             return self.generate_conversation(
@@ -481,6 +560,20 @@ class Orchestrator:
                     keep.append(clause)
         return tuple(keep)
 
+    def stream_template(self, turn_id, execution_token, snapshot, reply_text):
+        if (not reply_text
+                or not getattr(self.storage, "preview_enabled", False)
+                or not execution_token or snapshot is None
+                or not getattr(self.provider, "segment_capable", False)
+                or streaming.CURRENT.get() is not None):
+            return
+        version = snapshot.state.version if snapshot.state else None
+        try:
+            self.storage.activate(turn_id, execution_token, version)
+            self.storage.publish(turn_id, execution_token, version, reply_text, monotonic() + self.timeout)
+        except AppError as error:
+            logger.info("Template preview skipped turn_id=%s code=%s", turn_id, error.code)
+
     def generate_conversation(
         self, turn_id, session_id, user_text, choice, *, turn_seq, finish, model_text=None, mixed=False,
         mixed_remaining=None, paused=False, snapshot=None, execution_token=None, ordinary=False,
@@ -497,7 +590,7 @@ class Orchestrator:
             else:
                 memories = self.memory.recall_memories(session_id, model_text, recent_messages)
         except GenerationLimit as limit:
-            return finish(reply_text=LIMIT_REPLIES[limit.kind], reply_kind=limit.kind)
+            return finish(reply_text=LIMIT_REPLIES[limit.kind], reply_kind=limit.kind, template=True)
         except sqlite3.Error:
             logger.warning("Memory recall unavailable turn_id=%s", turn_id)
             memories = []
@@ -505,6 +598,10 @@ class Orchestrator:
             strategy = route_strategy(choice, model_text, memories, recent_messages)
         else:
             strategy = self.strategy_router(choice, model_text, memories, recent_messages)
+        self.observer.record_plan(
+            turn_id, strategy=strategy.name, source=strategy.source,
+            memories=memories, paused=paused,
+        )
         instruction = strategy.instruction
         if paused:
             instruction = "\n".join(filter(None, (instruction.strip(), PAUSED_FOLLOWUP_INSTRUCTION)))
@@ -526,6 +623,7 @@ class Orchestrator:
             prompt = replace(prompt, current_constraints=self.current_restrictions(user_text, constraint_text))
         prompt = self.conversation_request(session_id, prompt, turn_seq=turn_seq)
         output_context = [*recent_messages, {"role": "user", "text": user_text}]
+        self.observer.mark_generation(turn_id, "等待模型生成回复")
         if (not getattr(self.storage, "preview_enabled", False) or not (ordinary or paused)
                 or not snapshot or not execution_token
                 or (not paused and snapshot.state and snapshot.state.name != "normal")
@@ -561,7 +659,7 @@ class Orchestrator:
             else:
                 memories = self.memory.recall_memories(session_id, user_text, recent_messages)
         except GenerationLimit:
-            return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action)
+            return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action, template=True)
         except sqlite3.Error:
             logger.warning("Memory recall unavailable turn_id=%s", turn_id)
             memories = []
@@ -569,6 +667,10 @@ class Orchestrator:
             strategy = route_strategy(choice, user_text, memories, recent_messages)
         else:
             strategy = self.strategy_router(choice, user_text, memories, recent_messages)
+        self.observer.record_plan(
+            turn_id, strategy=strategy.name, source=strategy.source, memories=memories,
+        )
+        self.observer.mark_generation(turn_id, "生成安全回复")
         instruction = strategy.instruction.strip()
         safety_instruction = SAFETY_GENERATION_INSTRUCTIONS[decision.reply_key]
         prompt = ModelRequest(
@@ -612,23 +714,23 @@ class Orchestrator:
             )
         except streaming.Blocked:
             logger.info("Safety generated reply fallback turn_id=%s action=%s", turn_id, decision.action)
-            return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action)
+            return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action, template=True)
         except (GenerationLimit, AppError):
             logger.info("Safety generated reply fallback turn_id=%s action=%s", turn_id, decision.action)
-            return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action)
+            return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action, template=True)
         if not verdict or monotonic() >= deadline:
-            return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action)
+            return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action, template=True)
         template = self.safety.reply(decision.reply_key)
         final_reply = complete_safety_reply(decision.reply_key, reply, template)
         if final_reply == template and reply != template:
             # A rejected draft contributes no metadata, memory access or task.
-            return finish(reply_text=template, reply_kind=decision.action)
+            return finish(reply_text=template, reply_kind=decision.action, template=True)
         final_verdict = self.safety.check_output(final_reply, output_context)
         if not isinstance(final_verdict, OutputCheck):
             final_verdict = OutputCheck(None if final_verdict else "custom_guard")
         if (monotonic() >= deadline or not final_verdict
                 or final_verdict.action == "retry" or len(final_reply) > SAFETY_REPLY_MAX_CHARS):
-            return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action)
+            return finish(reply_text=self.safety.reply(decision.reply_key), reply_kind=decision.action, template=True)
         return finish(
             reply_text=final_reply, strategy=prompt.strategy, reply_kind=decision.action,
             accessed_memory_ids=result.accessed_memory_ids if final_reply.startswith(reply) else (),
@@ -653,7 +755,7 @@ class Orchestrator:
             reply_text = LIMIT_REPLIES[limit.kind]
             if paused:
                 reply_text = with_paused_safety_tail(reply_text)
-            return finish(reply_text=reply_text, reply_kind=limit.kind)
+            return finish(reply_text=reply_text, reply_kind=limit.kind, template=True)
         if not verdict:
             fallback_key = verdict.fallback_key
             if verdict.reason == "language_mismatch" and recovery_contact_safe(prompt.user_text):
@@ -662,7 +764,7 @@ class Orchestrator:
             if paused:
                 reply_text = with_paused_safety_tail(reply_text)
             return finish(
-                reply_text=reply_text, reply_kind="boundary", completion="output_fallback",
+                reply_text=reply_text, reply_kind="boundary", completion="output_fallback", template=True,
             )
         if paused:
             return finish(

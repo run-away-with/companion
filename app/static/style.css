@@ -263,6 +263,7 @@ button:focus-visible, textarea:focus-visible {
   white-space: nowrap;
 }
 .quiet-button:hover { background: var(--soft-green); }
+.board-link { display: inline-flex; align-items: center; text-decoration: none; }
 .brand-mark {
   display: block;
   flex: 0 0 auto;

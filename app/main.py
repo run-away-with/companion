@@ -19,6 +19,7 @@ from app.config import ROOT, Settings
 from app.contracts import AppError
 from app.memory import MemoryBackend, MemoryService
 from app.memory_extraction import ExtractionWorker
+from app.observability import LiveBoard
 from app.orchestrator import Orchestrator
 from app.persona import PersonaLoader, load_persona
 from app.providers.base import ModelProvider
@@ -27,6 +28,7 @@ from app.providers.mock import MockProvider
 from app.context.recall import RecallService
 from app.context.summary import SummaryService, SummaryWorker
 from app.safety import Safety, SafetyGuard
+from app.safety.model import SafetyModelAssessor
 from app.storage import Storage
 from app.strategy import StrategyRouter, route_strategy
 
@@ -130,12 +132,6 @@ def create_app(
     async def lifespan(application: FastAPI):
         safety_decider = None
         structured_safety = False
-        if safety_factory is Safety:
-            structured_safety = settings.structured_safety_enabled
-            safety = Safety(structured=structured_safety)
-            safety_decider = safety.decide
-        else:
-            safety = safety_factory()
         persona = persona_loader()
         owned_provider = None
         active_provider = provider
@@ -150,6 +146,12 @@ def create_app(
                 active_provider = owned_provider
             else:
                 active_provider = MockProvider()
+        if safety_factory is Safety:
+            structured_safety = settings.structured_safety_enabled
+            shared_safety = None
+        else:
+            structured_safety = False
+            shared_safety = safety_factory()
         preview_enabled = (
             settings.segmented_preview_enabled and structured_safety
             and settings.model_provider == "exp029"
@@ -161,13 +163,31 @@ def create_app(
             storage.initialize(structured_safety=structured_safety)
             storage.preview_enabled = preview_enabled
             memory = memory_factory(storage)
+            board = LiveBoard()
+            assessor = None
+            if safety_factory is Safety:
+                if (
+                    structured_safety and settings.safety_model_evidence
+                    and getattr(type(active_provider), "safety_assessment_capable", False) is True
+                ):
+                    assessor = SafetyModelAssessor(active_provider, settings.safety_model_timeout_seconds)
+                runtime_safety = Safety(
+                    structured=structured_safety, evidence_assessor=assessor, observer=board,
+                )
+                safety_decider = runtime_safety.decide
+            else:
+                runtime_safety = shared_safety
+                safety_decider = None
             orchestrator = Orchestrator(
                 storage, memory, active_provider, settings.model_timeout_seconds,
-                safety=safety, persona=persona, strategy_router=strategy_router,
+                safety=runtime_safety, persona=persona, strategy_router=strategy_router,
                 safety_decider=safety_decider, structured_safety=structured_safety,
                 safety_reply_generation=settings.safety_reply_generation,
                 safety_model_timeout=settings.safety_model_timeout_seconds,
+                observer=board,
             )
+            if assessor is not None:
+                assessor.runner = orchestrator.run_safety_assessment
             extraction = None
             if (settings.memory_extraction_enabled and settings.model_provider == "exp029"
                     and isinstance(active_provider, Exp029Provider)):

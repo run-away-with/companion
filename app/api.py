@@ -4,6 +4,7 @@ from fastapi import APIRouter, BackgroundTasks, Request
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.contracts import AppError, Choice
+from app.dashboard import build_snapshot
 
 router = APIRouter(prefix="/api")
 MAX_USER_TEXT_CHARS = 12_000
@@ -93,6 +94,12 @@ def post_turn(request: Request, session_id: UUID, body: TurnBody, background_tas
     request.state.strategy = turn["strategy"]
     request.state.reply_kind = turn["reply_kind"]
     return success(request, turn=turn, model_provider=request.app.state.provider_name)
+
+
+@router.get("/dashboard/live")
+def dashboard_live(request: Request):
+    active = runtime(request)
+    return success(request, **build_snapshot(request.app, active, request.state.account_id))
 
 
 @router.api_route("/{unknown_path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])

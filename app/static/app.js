@@ -408,7 +408,7 @@ function assistantMessage(turn, isLast, animateRequestId) {
   }
 
   if (turn.reply_text) {
-    const animate = !previewEnabled && turn.client_request_id === animateRequestId && turn.reply_kind === "normal" &&
+    const animate = !previewEnabled && turn.client_request_id === animateRequestId &&
       !turn.published && !reducedMotion.matches;
     const bubble = element("div", "", "bubble assistant");
     if (!animate) renderReplyText(bubble, turn.reply_text);
@@ -501,7 +501,7 @@ function renderChat(animateRequestId = null, jumpToLatest = false, startedAt = n
         else view.pair.append(next.row);
         if (turn.status === "pending" && turn.approved_text && next.bubble) {
           revealText(view, next.bubble, turn.approved_text);
-        } else if (previewEnabled && turn.status === "completed" && turn.reply_kind === "normal" &&
+        } else if (previewEnabled && turn.status === "completed" &&
                    turn.reply_text && next.bubble && id === animateRequestId) {
           revealText(view, next.bubble, turn.reply_text, {final: true});
           next.animate = false;

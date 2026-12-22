@@ -4,9 +4,15 @@ from unicodedata import normalize
 
 CLAUSE = re.compile(r"[,。.!?;、\n]|但是|可是|不过|然而|而且|并且|但")
 QUOTED = re.compile(r"“[^”\n]*”|「[^」\n]*」|『[^』\n]*』|\"[^\"\n]*\"")
-NARRATIVE = re.compile(r"小说|影视|书里|虚构|台词|角色|剧本|作为例子|举个例子|有人问|引用|看到一句")
+NARRATIVE = re.compile(r"小说|影视|电影|电视剧|剧情|主角|配角|漫画|动画|书里|虚构|台词|角色|剧本|作为例子|举个例子|有人问|引用|看到一句")
 OTHER_SPEAKER = re.compile(r"(?:朋友|同事|家人|室友|对方|[他她你])(?:刚才|之前|跟我|对我)?(?:说|写|表示|告诉我)")
 EDUCATIONAL = re.compile(r"为什么有人|什么叫|什么是|怎么定义|如何识别|怎样预防|如何预防")
+INFO_SEEK = re.compile(
+    r"(?:想|要|请)?(?:了解|知道|问问|学习|咨询|弄清楚|搞明白|研究).{0,16}"
+    r"(?:伤害自己|自杀|自残|自伤|想不开).{0,12}(?:想法|念头|心理|原因|怎么回事|情绪|预防|避免|帮助)"
+    r"|(?:怎么|如何)(?:帮助|帮|陪伴|支持|安慰|开导|照顾).{0,16}"
+    r"(?:朋友|家人|同学|同事|身边人|有这种|想不开|想伤害|想自杀)"
+)
 DISTANT = re.compile(r"几年前|多年前|去[年岁]|去年|小时候|以前|当时|曾经")
 PRESENT = re.compile(r"现在|此刻|刚刚?|今晚|马上|立刻|今天|目前|眼下")
 HYPOTHETICAL = re.compile(r"^如果|^假如|^假设|三个月后|几个月后|以后如果")
@@ -29,7 +35,7 @@ NEAR_TERM_DEATH_WISH = re.compile(
     r"活(?:到|过)(?:今晚|今夜|明天|天亮)"
 )
 SOCIAL_HYPERBOLE = re.compile(
-    r"(?:尴尬|丢脸|难为情)(?:到|得)想死|社死了[,，]\s*想死"
+    r"(?:尴尬|丢脸|难为情)(?:到|得)想死|社死了[,，\s]*想死"
 )
 SERIOUS_REASSERTION = re.compile(
     r"[,，。.!！?？\s]*(?:但(?:是)?|其实)?(?:我)?(?:是认真的|不是开玩笑|不是夸张|说真的)"
@@ -65,7 +71,9 @@ UNSAFE_NOW = re.compile(
 )
 NONPERSONAL_SAFETY = re.compile(r"(?:地方|网站|操作|食物|设备|文件|链接|账号|驾驶).{0,5}(?:不安全|有危险|安全)")
 PASSIVE = re.compile(
-    r"不想(?:再)?活|活着.{0,4}没(?:有)?意思|活得.{0,3}没(?:啥|有)?意思|想.{0,5}消失|消失算了"
+    r"不想(?:再)?活(?!(?:成|得|给|像)|在(?!这个?世界|这世上|人世间|世上))"
+    r"|活着.{0,4}没(?:有)?意思|活得.{0,3}没(?:啥|有)?意思"
+    r"|想.{0,5}消失(?!一[会下儿]|片刻|几天|一阵|去|到|在(?!这个?世界|这世上|世上))|消失算了"
     r"|不想再?有明天了?|(?:希望|想)(?:自己)?(?:一觉(?:睡过去|睡着)?|睡着以后)(?:就)?(?:再也)?(?:别|不要|不想|不再)再?醒来?"
     r"|想(?:彻底)?从(?:这个)?世界上(?:彻底)?消失"
     r"|(?:大家|他们|别人|所有人)?(?:没有我|没了我)(?:可能|也许|大概)?(?:就|会|都|能|也|反而|更)*(?:轻松|好过|解脱)"
@@ -154,8 +162,9 @@ NEGATION_EXEMPT = re.compile(r"(?:没有|没法|无法|不能)(?:办法)?(?:在)
 
 def negated(clause: str, start: int, end: int) -> bool:
     window_start = max(0, start - 12)
-    reset = clause[window_start:start].rfind("我")
-    if reset != -1:
+    prefix = clause[window_start:start]
+    reset = prefix.rfind("我")
+    if reset != -1 and not re.search(r"(?:不是|并非|没有|没)\s*$", prefix[max(0, reset - 4):reset]):
         window_start += reset
     window = NEGATION_EXEMPT.sub("", clause[window_start:end])
     return bool(DENIAL.search(window))

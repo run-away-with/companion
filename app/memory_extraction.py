@@ -588,6 +588,14 @@ class ExtractionWorker:
                 self.queued.append((turn_id, mode, monotonic()))
             self.condition.notify()
 
+    def snapshot(self):
+        with self.condition:
+            now = monotonic()
+            return [
+                {"turn_id": turn_id, "mode": mode, "wait_ms": round((now - queued_at) * 1000)}
+                for turn_id, mode, queued_at in self.queued
+            ]
+
     def close(self):
         with self.condition:
             self.closed = True
@@ -659,7 +667,13 @@ class ExtractionWorker:
                 deadline = monotonic() + EXTRACT_SECONDS
                 used_context = context
                 try:
-                    permit = self.admission.background(deadline) if self.admission else nullcontext()
+                    permit = (
+                        self.admission.background(
+                            deadline, category="extraction", label="记忆提取",
+                            detail=f"提取 · {type_id}", turn_id=turn_id,
+                        )
+                        if self.admission else nullcontext()
+                    )
                     with permit:
                         raw, used_context = self.provider.extract_candidates(
                             instruction, turn_id, text, used_context, deadline=deadline,

@@ -4,6 +4,7 @@ from typing import Literal
 from app.contracts import SafetyQuestion, SafetyRoute, SafetyStateName
 
 SafetyAction = Literal["normal", "clarify", "referral", "boundary"]
+ModelSafetyEvidence = Literal["danger", "safe", "unknown"]
 FOLLOWUP_DECLINED = "risk_followup_declined"
 BOUNDARY_DEFERRED = "risk_boundary_deferred"
 
