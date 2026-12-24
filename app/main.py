@@ -18,7 +18,7 @@ from app.api import MAX_USER_TEXT_CHARS, router
 from app.config import ROOT, Settings
 from app.contracts import AppError
 from app.memory import MemoryBackend, MemoryService
-from app.memory_extraction import ExtractionWorker
+from app.memory_extraction import ExtractionWorker, MemorySweepWorker
 from app.observability import LiveBoard
 from app.orchestrator import Orchestrator
 from app.persona import PersonaLoader, load_persona
@@ -60,11 +60,12 @@ def _allowed_hosts() -> list[str]:
 
 
 class AccountRuntime:
-    def __init__(self, storage, orchestrator, extraction=None, summary_worker=None):
+    def __init__(self, storage, orchestrator, extraction=None, summary_worker=None, sweep_worker=None):
         self.storage = storage
         self.orchestrator = orchestrator
         self.extraction = extraction
         self.summary_worker = summary_worker
+        self.sweep_worker = sweep_worker
 
     def close(self):
         self.orchestrator.admission.close()
@@ -73,10 +74,14 @@ class AccountRuntime:
                 self.summary_worker.close()
         finally:
             try:
-                if self.extraction is not None:
-                    self.extraction.close()
+                if self.sweep_worker is not None:
+                    self.sweep_worker.close()
             finally:
-                self.orchestrator.close()
+                try:
+                    if self.extraction is not None:
+                        self.extraction.close()
+                finally:
+                    self.orchestrator.close()
 
 
 class RuntimeManager:
@@ -189,12 +194,21 @@ def create_app(
             if assessor is not None:
                 assessor.runner = orchestrator.run_safety_assessment
             extraction = None
+            sweep_worker = None
             if (settings.memory_extraction_enabled and settings.model_provider == "exp029"
                     and isinstance(active_provider, Exp029Provider)):
                 extraction = ExtractionWorker(
                     storage, active_provider, orchestrator.model_busy, admission=orchestrator.admission,
                 )
                 orchestrator.memory_extraction = extraction
+                sweep_worker = MemorySweepWorker(
+                    storage, active_provider, orchestrator.model_busy,
+                    admission=orchestrator.admission,
+                    batch_turns=settings.memory_sweep_batch_turns,
+                    batch_chars=settings.memory_sweep_batch_chars,
+                    max_turns=settings.memory_sweep_max_turns,
+                )
+                orchestrator.memory_sweep = sweep_worker
             summary_worker = None
             if (settings.summary_enabled and settings.model_provider == "exp029"
                     and isinstance(active_provider, Exp029Provider)):
@@ -213,7 +227,7 @@ def create_app(
                     orchestrator.recall_service = RecallService(storage, strategy=settings.recall_strategy)
                 except ValueError:
                     logger.warning("Unknown RECALL_STRATEGY=%s, recall disabled", settings.recall_strategy)
-            return AccountRuntime(storage, orchestrator, extraction, summary_worker)
+            return AccountRuntime(storage, orchestrator, extraction, summary_worker, sweep_worker)
 
         accounts = AccountDirectory(settings.database_path)
         runtimes = RuntimeManager(accounts, build_runtime)

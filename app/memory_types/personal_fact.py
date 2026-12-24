@@ -1,33 +1,10 @@
 """个人事实：nickname / assistant_name / general；两个称呼槽位按单值选取，其余多值。"""
 
 import json
-import re
 
 from app.memory_types.base import (
     CardinalityPolicy, ConfidencePolicy, Consumers, MemoryTypeDefaults, bigram_overlap,
     hashed_identity_key, recall_relevance,
-)
-
-EXTRACTION_CUE = re.compile(
-    r"我(?:(?:确实|其实|也|还|还是|仍然|依然|一直|都){1,4}(?:很|挺|比较|特别|蛮)?|)"
-    r"(?:是|叫|喜欢(?!你)|不喜欢|打算|计划|希望|已经|决定|准备|更习惯|离职|换了"
-    r"|参加|本科|专业|毕业|住在|养了|搬到)"
-    r"|我(?:确实|其实|也|还|还是|仍然|依然|一直|都|最近|目前|现在|这阵子|自己|在|正在|正"
-    r"|开始|坚持|继续|很少|不太|不再|没怎么|没再){1,4}"
-    r"(?:读|学|学习|备考|准备|考|做|写|画|练|研究|开发|参加|加入|实习|创业|带|养|申请|整理|规划|考虑"
-    r"|换工作|搬到|弹|打|去|看|听|跑|唱|跳|玩|吃|喝|喜欢(?!你)|不喜欢)"
-    r"|我一直(?:在|住|学|做|准备|养|参加|用|戴|吃|喝|去)"
-    r"|我(?:以后|将来)(?:想|希望|打算|计划|要)"
-    r"|我家(?!人|的?(?:信息|资料|记录|内容))|我的(?:猫|狗|宠物|家人|父母|朋友|同事|导师|老师|同学|男友|女友|男朋友|女朋友|孩子|宝宝|家乡|学校|专业|名字|生日)"
-    r"|(?:可以|请|以后)?叫我(?=[\u4e00-\u9fffA-Za-z])"
-    r"|(?:以后|今后|往后|长期|从现在起).{0,6}(?:你|你的(?:名字|称呼)).{0,4}(?:就)?(?:叫|叫做|改叫)"
-    r"|(?:给你|帮你|替你).{0,4}(?:取|起)(?:个|一个)?名字"
-)
-CONTEXT_UPDATE_CUE = re.compile(
-    r"(?:(?:这|那)(?:个|项|件|只|门|篇|场)?[^。！？!?，,]{0,6}|它)[^。！？!?]{0,16}"
-    r"(?:完成|结束|取消|暂停|推迟|延期|改成|改考|改名|达成|放弃|停了|通过|答辩|毕业|换成了|变成了)"
-    r"|(?:毕设|论文|项目|考试|答辩|课程)[^。！？!?]{0,8}(?:通过|完成|结束|延期|取消)"
-    r"|(?:改考|改报)[^\s。！？!?，,]{1,8}"
 )
 
 
@@ -53,7 +30,8 @@ class PersonalFactType(MemoryTypeDefaults):
         "- subtype 只能是 nickname、assistant_name 或 general。\n"
         "- fact_value 必须是用户原话中的中文短语或简洁转述；assistant_name 只保存名字本身。\n"
         "子类判定：\n"
-        "- 只有当用户明确告诉助手“可以怎么称呼我/以后叫我某名字”时，subtype 才用 nickname。\n"
+        "- 只有当用户明确告诉助手“可以怎么称呼我/可以叫我某名字/可以称呼我某名字/喊我某名字/以后叫我某名字”时，"
+        "subtype 才用 nickname；fact_value 只写名字本身，不要带“为/做/成”。\n"
         "- 只有当用户明确给助手起名或改口“以后叫你某名字/你就叫某名字/给你取名叫某名字”时，"
         "subtype 才用 assistant_name，fact_value 只写名字本身（例如“小星”），不要写成“我叫你小星”。\n"
         "- 其余长期事实、背景、项目、目标用 general。\n"
@@ -72,9 +50,8 @@ class PersonalFactType(MemoryTypeDefaults):
     extraction_max_candidates = 2
 
     def should_extract(self, text, *, explicit=False, has_history=False):
-        if explicit:
-            return True
-        return bool(EXTRACTION_CUE.search(text) or (has_history and CONTEXT_UPDATE_CUE.search(text)))
+        # 普通轮由批量语义提取处理，不再依赖触发词；仅显式“记住……”走即时通道。
+        return explicit
 
     def normalize_model(self, payload):
         return self.validate_payload(payload)

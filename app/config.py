@@ -12,6 +12,9 @@ class Settings:
     model_timeout_seconds: float = 15
     exp029_base_url: str = "http://127.0.0.1:18791/v1"
     memory_extraction_enabled: bool = True
+    memory_sweep_batch_turns: int = 3
+    memory_sweep_batch_chars: int = 300
+    memory_sweep_max_turns: int = 6
     structured_safety_enabled: bool = True
     safety_reply_generation: bool = True
     safety_model_evidence: bool = True
@@ -32,6 +35,9 @@ class Settings:
             model_timeout_seconds=float(os.environ.get("MODEL_TIMEOUT_SECONDS", "15")),
             exp029_base_url=os.environ.get("EXP029_BASE_URL", "http://127.0.0.1:18791/v1"),
             memory_extraction_enabled=os.environ.get("MEMORY_EXTRACTION_ENABLED", "1") != "0",
+            memory_sweep_batch_turns=max(1, int(os.environ.get("MEMORY_SWEEP_BATCH_TURNS", "3"))),
+            memory_sweep_batch_chars=max(1, int(os.environ.get("MEMORY_SWEEP_BATCH_CHARS", "300"))),
+            memory_sweep_max_turns=max(1, int(os.environ.get("MEMORY_SWEEP_MAX_TURNS", "6"))),
             structured_safety_enabled=os.environ.get("STRUCTURED_SAFETY_ENABLED") != "0",
             safety_reply_generation=os.environ.get("SAFETY_REPLY_GENERATION") != "0",
             safety_model_evidence=os.environ.get("SAFETY_MODEL_EVIDENCE", "1") != "0",

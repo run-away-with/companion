@@ -108,6 +108,15 @@ SCHEMA = (
         turn_id TEXT PRIMARY KEY REFERENCES turns(id) ON DELETE CASCADE,
         receipt TEXT NOT NULL, remaining_text TEXT NOT NULL
     )""",
+    """CREATE TABLE IF NOT EXISTS memory_sweep_buffer (
+        turn_id TEXT PRIMARY KEY REFERENCES turns(id) ON DELETE CASCADE,
+        session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+        seq INTEGER NOT NULL,
+        user_text TEXT NOT NULL,
+        created_at TEXT NOT NULL
+    )""",
+    """CREATE INDEX IF NOT EXISTS memory_sweep_session
+        ON memory_sweep_buffer(session_id, seq)""",
     """CREATE TABLE IF NOT EXISTS memory_turn_revisions (
         turn_id TEXT PRIMARY KEY REFERENCES turns(id) ON DELETE CASCADE, revision INTEGER NOT NULL
     )""",

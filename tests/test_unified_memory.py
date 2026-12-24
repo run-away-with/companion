@@ -36,8 +36,8 @@ class UnifiedMemoryTests(TestCase):
         ))
         self.provider.extract_candidates = Mock()
 
-    def client(self, *, extraction=False):
-        settings = Settings(self.path, "exp029", memory_extraction_enabled=extraction)
+    def client(self, *, extraction=False, **overrides):
+        settings = Settings(self.path, "exp029", memory_extraction_enabled=extraction, **overrides)
         return self.enterContext(TestClient(create_app(settings, self.provider)))
 
     def session(self, client):
@@ -72,6 +72,19 @@ class UnifiedMemoryTests(TestCase):
                 return
             sleep(0.01)
         self.fail(f"Background task did not reach {status}")
+
+    def await_sweep(self, client, session_id):
+        worker = client.app.state.orchestrator.memory_sweep
+        deadline = monotonic() + 3
+        while monotonic() < deadline:
+            with worker.condition:
+                busy = session_id in worker.pending or any(
+                    queued == session_id for queued, _ in worker.queued
+                )
+            if not busy:
+                return
+            sleep(0.01)
+        self.fail("Memory sweep did not finish")
 
     def system_prompt(self):
         return self.provider.complete.call_args.args[0][0]["content"]
@@ -121,54 +134,64 @@ class UnifiedMemoryTests(TestCase):
         self.assertEqual([(fact["semantic"], fact["payload"]["fact_value"]) for fact in facts], [("nickname", "小竹")])
 
     def test_background_candidate_activates_with_repeated_evidence(self):
-        client = self.client(extraction=True)
+        client = self.client(
+            extraction=True, memory_sweep_batch_turns=1, memory_sweep_batch_chars=1,
+        )
         session = self.session(client)
         evidence = "我最近在加入民谣乐队"
 
-        def extract(_, turn_id, text, context, *, deadline):
+        def extract(instruction, turns, *, deadline):
+            if "当前提取类型：personal_fact" not in instruction:
+                return json.dumps({"candidates": []}), turns
+            turn = turns[-1]
             return json.dumps({"candidates": [{
                 "kind": "personal_fact",
                 "payload": {"fact_value": "目前参加民谣乐队"},
-                "evidence": [{"turn_id": turn_id, "text": evidence}],
+                "evidence": [{"turn_id": turn["turn_id"], "text": evidence}],
                 "retrieval_terms": ["乐队"],
-            }]}, ensure_ascii=False), context
+            }]}, ensure_ascii=False), turns
 
-        self.provider.extract_candidates.side_effect = extract
+        self.provider.extract_batch_candidates = Mock(side_effect=extract)
         first = self.send(client, evidence, session=session)
-        self.await_status(client, first["id"], "accumulated")
+        self.await_sweep(client, session)
         item = self.memories(client)["items"][0]
         self.assertEqual((item["status"], item["source_turn_id"]), ("pending", first["id"]))
         self.send(client, "乐队排练有什么建议？", session=session)
         self.assertNotIn("目前参加民谣乐队", self.system_prompt())
-        second = self.send(client, evidence, session=session)
-        self.await_status(client, second["id"], "accumulated")
+        self.send(client, evidence, session=session)
+        self.await_sweep(client, session)
         active = self.memories(client)["items"][0]
         self.assertEqual(active["status"], "active")
         self.send(client, "乐队排练有什么建议？", session=session)
         self.assertIn("目前参加民谣乐队", self.system_prompt())
 
     def test_memory_change_invalidates_an_already_started_extraction(self):
-        client = self.client(extraction=True)
+        client = self.client(
+            extraction=True, memory_sweep_batch_turns=1, memory_sweep_batch_chars=1,
+        )
+        session = self.session(client)
         started, release = Event(), Event()
         self.addCleanup(release.set)
         evidence = "我最近在学画水彩"
 
-        def extract(_, turn_id, text, context, *, deadline):
+        def extract(instruction, turns, *, deadline):
+            if "当前提取类型：personal_fact" not in instruction:
+                return json.dumps({"candidates": []}), turns
             started.set()
             release.wait(timeout=3)
             return json.dumps({"candidates": [{
                 "kind": "personal_fact", "payload": {"fact_value": "在学画水彩"},
-                "evidence": [{"turn_id": turn_id, "text": evidence}],
-            }]}, ensure_ascii=False), context
+                "evidence": [{"turn_id": turns[-1]["turn_id"], "text": evidence}],
+            }]}, ensure_ascii=False), turns
 
-        self.provider.extract_candidates.side_effect = extract
-        self.send(client, "以后叫我小林")
-        origin = self.send(client, evidence)
+        self.provider.extract_batch_candidates = Mock(side_effect=extract)
+        self.send(client, "以后叫我小林", session=session)
+        self.send(client, evidence, session=session)
         self.assertTrue(started.wait(timeout=2))
-        deleted = self.send(client, "忘记我的称呼。")
+        deleted = self.send(client, "忘记我的称呼。", session=session)
         self.assertEqual(deleted["reply_kind"], "normal")
         release.set()
-        self.await_status(client, origin["id"], "interrupted")
+        self.await_sweep(client, session)
         self.assertEqual(self.memories(client)["items"], [])
         with sqlite3.connect(self.path) as db:
             deleted = db.execute("SELECT payload_json, identity_key FROM memory_items WHERE status='deleted'").fetchall()
@@ -266,13 +289,15 @@ class UnifiedMemoryTests(TestCase):
         calls = []
 
         def sequence(instruction, turn_id, text, context, *, deadline):
+            if "当前提取类型：personal_fact" not in instruction:
+                return json.dumps({"candidates": []}), context
             calls.append(instruction)
             if len(calls) == 1:
                 return "{bad json", context
             return valid.replace("CURRENT_TURN", turn_id), context
 
         self.provider.extract_candidates.side_effect = sequence
-        turn = self.send(client, evidence)
+        turn = self.send(client, "我想请你记住，" + evidence)
         self.await_status(client, turn["id"], "accumulated")
         self.assertEqual(calls[0], type_instruction("personal_fact"))
         self.assertEqual(len(calls), 2)
@@ -282,27 +307,35 @@ class UnifiedMemoryTests(TestCase):
         client = self.client(extraction=True)
         evidence = "我最近在学画水彩"
         valid = json.dumps({"candidates": []}, ensure_ascii=False)
+        calls = []
 
         def sequence(instruction, turn_id, text, context, *, deadline):
-            if not hasattr(sequence, "calls"):
-                sequence.calls = []
-            sequence.calls.append(instruction)
-            if len(sequence.calls) == 1:
+            if "当前提取类型：personal_fact" not in instruction:
+                return valid, context
+            calls.append(instruction)
+            if len(calls) == 1:
                 raise ModelFailure("extraction", "incomplete_output", finish_reason="length")
             return valid, context
 
         self.provider.extract_candidates.side_effect = sequence
-        turn = self.send(client, evidence)
+        turn = self.send(client, "我想请你记住，" + evidence)
         self.await_status(client, turn["id"], "empty")
-        self.assertEqual(sequence.calls[0], type_instruction("personal_fact"))
-        self.assertEqual(len(sequence.calls), 2)
-        self.assertIn("上一次输出未通过解析", sequence.calls[1])
+        self.assertEqual(calls[0], type_instruction("personal_fact"))
+        self.assertEqual(len(calls), 2)
+        self.assertIn("上一次输出未通过解析", calls[1])
 
-        self.provider.extract_candidates.reset_mock()
-        self.provider.extract_candidates.side_effect = lambda *args, **kwargs: ("{bad", [])
-        failed = self.send(client, evidence)
+        second_calls = []
+
+        def broken(instruction, turn_id, text, context, *, deadline):
+            if "当前提取类型：personal_fact" not in instruction:
+                return valid, context
+            second_calls.append(instruction)
+            return "{bad", context
+
+        self.provider.extract_candidates.side_effect = broken
+        failed = self.send(client, "我想请你记住，" + evidence)
         self.await_status(client, failed["id"], "interrupted")
-        self.assertEqual(self.provider.extract_candidates.call_count, 2)
+        self.assertEqual(len(second_calls), 2)
 
     def test_extraction_retries_once_when_all_candidates_fail_validation(self):
         client = self.client(extraction=True)
@@ -320,12 +353,14 @@ class UnifiedMemoryTests(TestCase):
         calls = []
 
         def sequence(instruction, turn_id, text, context, *, deadline):
+            if "当前提取类型：personal_fact" not in instruction:
+                return json.dumps({"candidates": []}), context
             calls.append(instruction)
             raw = invalid if len(calls) == 1 else valid
             return raw.replace("CURRENT_TURN", turn_id), context
 
         self.provider.extract_candidates.side_effect = sequence
-        turn = self.send(client, evidence)
+        turn = self.send(client, "我想请你记住，" + evidence)
         self.await_status(client, turn["id"], "accumulated")
         self.assertEqual(calls[0], type_instruction("personal_fact"))
         self.assertEqual(len(calls), 2)
@@ -378,8 +413,10 @@ class UnifiedMemoryTests(TestCase):
         current_text = "这个项目已经完成了。"
         previous = self.send(client, previous_text, session=session)
 
-        def extract(_, turn_id, text, context, *, deadline):
-            self.assertEqual(text, current_text)
+        def extract(instruction, turn_id, text, context, *, deadline):
+            if "当前提取类型：personal_fact" not in instruction:
+                return json.dumps({"candidates": []}), context
+            self.assertTrue(text.endswith(current_text))
             self.assertEqual(context, [
                 {"turn_id": previous["id"], "text": previous_text},
                 {"role": "assistant", "text": "我愿意听你多说一些。"},
@@ -393,7 +430,7 @@ class UnifiedMemoryTests(TestCase):
             return raw, context
 
         self.provider.extract_candidates.side_effect = extract
-        turn = self.send(client, current_text, session=session)
+        turn = self.send(client, "我想请你记住，" + current_text, session=session)
         deadline = monotonic() + 3
         item = None
         while monotonic() < deadline:
@@ -720,13 +757,15 @@ class UnifiedMemoryTests(TestCase):
     def test_retry_refreshes_memory_revision_after_unrelated_change(self):
         client = self.client(extraction=True)
         session, request = self.session(client), str(uuid4())
-        user_text = "我最近在准备考研。"
+        user_text = "我想请你记住，我最近在准备考研。"
 
-        def extract(_, turn_id, text, context, *, deadline):
+        def extract(instruction, turn_id, text, context, *, deadline):
+            if "当前提取类型：personal_fact" not in instruction:
+                return json.dumps({"candidates": []}), context
             return json.dumps({"candidates": [{
                 "kind": "personal_fact",
                 "payload": {"fact_value": "考研"},
-                "evidence": [{"turn_id": turn_id, "text": text}],
+                "evidence": [{"turn_id": turn_id, "text": "我最近在准备考研"}],
             }]}, ensure_ascii=False), context
 
         self.provider.extract_candidates.side_effect = extract

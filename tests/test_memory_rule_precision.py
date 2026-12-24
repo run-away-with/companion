@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from app.memory_extraction import EXTRACTION_TYPES, triggered_extraction_types
+from app.memory_extraction import EXTRACTION_TYPES, sweep_eligible, triggered_extraction_types
 from app.memory_rules import explicit_scene_scope, parse_memory_rules
 from app.memory_types import get_type
 
@@ -134,8 +134,9 @@ class MemoryRulePrecisionTests(TestCase):
             ("以后别主动提起露营。", [topic("露营")]),
             ("不要主动提起我的家庭。", [topic("家庭")]),
             ("以后别主动提工作。", [topic("工作")]),
-            ("别总催我回复。", [behavior("用户不希望被催我回复。")]),
-            ("以后别评价我的选择。", [behavior("用户不希望被评价我的选择。")]),
+            ("别总催我回复。", [behavior("不要催我回复。")]),
+            ("以后别评价我的选择。", [behavior("不要评价我的选择。")]),
+            ("以后别对我讲道理。", [behavior("不要对我讲道理。")]),
             ("取消家庭话题边界。", [(
                 "interaction_boundary", "delete", "topic_restriction", "global",
                 "家庭", False, None,
@@ -199,6 +200,7 @@ class MemoryRulePrecisionTests(TestCase):
     def test_mixed_sentences_preserve_rule_and_chat_remainder(self):
         cases = [
             ("以后叫我阿林，今天真的好累。", "personal_fact", "今天真的好累"),
+            ("你可以称呼我阿杰，今天好累。", "personal_fact", "今天好累"),
             ("以后不要记我家里的信息，今天真的好累。", "memory_operation_preference", "今天真的好累"),
             ("别主动提工作，今天好累。", "interaction_boundary", "今天好累"),
             ("别记我的猫叫豆包了，今天好累。", "personal_fact", "今天好累"),
@@ -239,6 +241,8 @@ class MemoryRulePrecisionTests(TestCase):
 
         self.check_cases([
             ("你可以直接称呼我小北。", [fact("nickname", "小北")]),
+            ("你可以称呼我为阿杰。", [fact("nickname", "阿杰")]),
+            ("你可以称呼我阿杰吗？", [fact("nickname", "阿杰")]),
             ("把我的昵称设成豆豆。", [fact("nickname", "豆豆")]),
             ("请帮我记住，我不吃香菜。", [fact("general", "我不吃香菜")]),
             ("忘掉我之前保存的事实记录。", [(
@@ -275,6 +279,10 @@ class MemoryRulePrecisionTests(TestCase):
         self.check_cases([
             ("以后叫我起床吧。", []),
             ("别叫我起床。", []),
+            ("你可以叫我起床吗？", []),
+            ("你可以称呼我什么？", []),
+            ("别否定我的评价。", []),
+            ("别叫外卖了。", []),
             ("我没让你别叫我的名字。", []),
             ("以后我说话详细一点。", []),
             ("回答简短一点。", []),
@@ -376,14 +384,6 @@ class MemoryExtractionTriggerTests(TestCase):
 
     def test_type_triggers_without_turn_gate(self):
         cases = [
-            ("我性格比较内向。", ("user_profile",)),
-            ("我平时很喜欢听音乐。", ("user_profile",)),
-            ("我每个周末都去健身房。", ("user_profile",)),
-            ("我最近迷上了摄影和修图。", ("user_profile",)),
-            ("我对编程和技术很感兴趣。", ("user_profile",)),
-            ("我最近一直在学吉他。", ("user_profile", "personal_fact")),
-            ("我挺喜欢小动物的，家里养了猫。", ("user_profile",)),
-            ("我容易体谅别人。", ("user_profile",)),
             ("以后先听我把话说完。", ("strategy_preference",)),
             ("以后先听我说。", ("strategy_preference",)),
             ("以后先帮我梳理。", ("strategy_preference",)),
@@ -405,28 +405,57 @@ class MemoryExtractionTriggerTests(TestCase):
             ("只记我的学习。", ("memory_operation_preference",)),
             ("这些别往记忆里放。", ("memory_operation_preference",)),
             ("不用特意留着我家人信息。", ("memory_operation_preference",)),
-            ("我参加了一个长期摄影项目。", ("personal_fact",)),
-            ("你可以叫我阿明。", ("personal_fact",)),
-            ("我以后想当一名建筑师。", ("personal_fact",)),
         ]
         for text, expected in cases:
             with self.subTest(text=text):
                 self.assertEqual(triggered_extraction_types(text), expected)
 
-    def test_support_and_stop_phrases_trigger_personal_fact(self):
+    def test_broad_types_use_batch_buffer_instead_of_rule_triggers(self):
         cases = [
-            ("我确实在准备考研，最近压力挺大的。", "personal_fact"),
-            ("我还是挺喜欢弹吉他的。", "personal_fact"),
-            ("我现在还在学水彩。", "personal_fact"),
-            ("我最近很少弹吉他了。", "personal_fact"),
-            ("我最近搬到杭州了。", "personal_fact"),
-            ("我最近确实在准备日语能力考试。", "personal_fact"),
-            ("对，我一直都很喜欢弹吉他。", "personal_fact"),
-            ("我确实挺内向的，平时也不爱凑热闹。", "user_profile"),
+            "我性格比较内向。",
+            "我平时很喜欢听音乐。",
+            "我每个周末都去健身房。",
+            "我最近迷上了摄影和修图。",
+            "我对编程和技术很感兴趣。",
+            "我最近一直在学吉他。",
+            "我挺喜欢小动物的，家里养了猫。",
+            "我容易体谅别人。",
+            "我参加了一个长期摄影项目。",
+            "你可以叫我阿明。",
+            "你可以称呼我阿杰。",
+            "称呼我为阿杰就行。",
+            "喊我阿杰就好。",
+            "你可以称呼我阿杰，今天好累。",
+            "我下个月要搬家了。",
+            "我明年准备考研。",
+            "我最近换了工作。",
+            "我以后想当一名建筑师。",
         ]
-        for text, type_id in cases:
+        for text in cases:
             with self.subTest(text=text):
-                self.assertIn(type_id, triggered_extraction_types(text))
+                self.assertEqual(triggered_extraction_types(text, has_history=True), ())
+                self.assertTrue(sweep_eligible(text))
+
+    def test_explicit_remember_still_triggers_broad_types_immediately(self):
+        triggered = triggered_extraction_types("我想请你记住，我最近在准备考研。", explicit=True)
+        self.assertIn("user_profile", triggered)
+        self.assertIn("personal_fact", triggered)
+
+    def test_support_and_stop_phrases_enter_batch_buffer_without_rule_gate(self):
+        cases = [
+            "我确实在准备考研，最近压力挺大的。",
+            "我还是挺喜欢弹吉他的。",
+            "我现在还在学水彩。",
+            "我最近很少弹吉他了。",
+            "我最近搬到杭州了。",
+            "我最近确实在准备日语能力考试。",
+            "对，我一直都很喜欢弹吉他。",
+            "我确实挺内向的，平时也不爱凑热闹。",
+        ]
+        for text in cases:
+            with self.subTest(text=text):
+                self.assertEqual(triggered_extraction_types(text, has_history=True), ())
+                self.assertTrue(sweep_eligible(text))
 
     def test_shared_guard_blocks_negative_turns(self):
         cases = [
@@ -458,27 +487,24 @@ class MemoryExtractionTriggerTests(TestCase):
         self.assertEqual(explicit_scene_scope("以后讨论技术问题时，请简短一点。"), "technical")
         self.assertEqual(explicit_scene_scope("以后聊旅行时，希望你回复详细一点。"), "旅行")
 
-    def test_context_update_uses_history(self):
+    def test_context_update_enters_batch_buffer_instead_of_rule_trigger(self):
         self.assertEqual(triggered_extraction_types("那个考试已经结束了。"), ())
         self.assertEqual(
-            triggered_extraction_types("那个考试已经结束了。", has_history=True),
-            ("personal_fact",),
+            triggered_extraction_types("那个考试已经结束了。", has_history=True), (),
         )
+        self.assertTrue(sweep_eligible("那个考试已经结束了。"))
 
-    def test_clause_scope_rescues_mixed_turns_and_keeps_whole_negatives(self):
+    def test_clause_scope_keeps_mixed_broad_statements_for_batch(self):
         cases = [
-            ("我朋友说以后别记录我的家庭信息，但我自己在准备日语能力考试。",
-             ("personal_fact",)),
-            ("如果以后你回复简短一点就好了，不过我现在在学吉他。",
-             ("personal_fact",)),
-            ("这次先简短说说吧，不过我平时喜欢详细解释。",
-             ("user_profile",)),
-            ("“以后别主动聊工作”这句话是什么意思？其实我最近在学编程。",
-             ("personal_fact",)),
+            "我朋友说以后别记录我的家庭信息，但我自己在准备日语能力考试。",
+            "如果以后你回复简短一点就好了，不过我现在在学吉他。",
+            "这次先简短说说吧，不过我平时喜欢详细解释。",
+            "“以后别主动聊工作”这句话是什么意思？其实我最近在学编程。",
         ]
-        for text, expected in cases:
+        for text in cases:
             with self.subTest(text=text):
-                self.assertEqual(triggered_extraction_types(text), expected)
+                self.assertEqual(triggered_extraction_types(text), ())
+                self.assertTrue(sweep_eligible(text))
         for text in (
             "我最近总是失眠，好难过。",
             "关于我性格内向这件事，你怎么看？",

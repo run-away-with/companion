@@ -59,6 +59,18 @@ class AssistantNameTests(TestCase):
         self.assertEqual(storage.read_facts("assistant_name"), ["小宇"])
         self.assertEqual(storage.read_facts("nickname"), ["小林"])
 
+    def test_nickname_permission_phrases_persist(self):
+        storage = self.client.app.state.storage
+        turn = self.send("你可以称呼我阿杰。")
+        self.assertEqual(turn["reply_kind"], "normal")
+        self.assertEqual(storage.read_facts("nickname"), ["阿杰"])
+        self.send("你可以称呼我为阿明吗？")
+        self.assertEqual(storage.read_facts("nickname"), ["阿明"])
+        self.send("你可以称呼我阿强，今天好累。")
+        self.assertEqual(storage.read_facts("nickname"), ["阿强"])
+        self.send("称呼我为什么？")
+        self.assertEqual(storage.read_facts("nickname"), ["阿强"])
+
     def test_assistant_name_is_not_saved_for_ordinary_call_phrases(self):
         for text in ("我叫你去吃饭。", "你叫我去吃饭。", "你叫什么名字？"):
             parsed = parse_memory_rules(text)

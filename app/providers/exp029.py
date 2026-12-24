@@ -23,6 +23,7 @@ MODEL_PATH = "/mnt/storage/models/Qwen3-8B-mixed-os"
 DEFAULT_URL = "http://127.0.0.1:18791/v1"
 MODEL_NAME = "exp029"
 EXTRACTION_TOKENS = 512
+BATCH_EXTRACTION_TOKENS = 768
 CHAT_TEMPLATE_KWARGS = {"enable_thinking": False}
 logger = logging.getLogger(__name__)
 JSON_FENCE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL | re.IGNORECASE)
@@ -238,6 +239,47 @@ class Exp029Provider:
             if finish != "stop":
                 raise ModelFailure("extraction", "incomplete_output", finish_reason=finish)
             return raw, context
+        finally:
+            request_deadline.reset(token)
+
+    def extract_batch_candidates(self, instruction, turns, *, deadline):
+        from app.memory_extraction import EXTRACTION_MEMORIES
+        token = request_deadline.set(deadline)
+        try:
+            turns = [dict(turn) for turn in turns]
+            memories = [
+                {key: item[key] for key in ("ref", "kind", "value", "subtype", "scope_key")
+                 if item.get(key) is not None}
+                for item in EXTRACTION_MEMORIES.get()
+                if isinstance(item, dict) and item.get("ref") and item.get("kind") and item.get("value")
+            ]
+            while True:
+                body_turns = []
+                for turn in turns:
+                    entry = {"turn_id": turn["turn_id"], "user_text": turn["user_text"]}
+                    if turn.get("assistant_text"):
+                        entry["assistant_text"] = turn["assistant_text"]
+                    body_turns.append(entry)
+                body = {"turns": body_turns}
+                if memories:
+                    body["existing_memories"] = memories
+                messages = [
+                    {"role": "system", "content": instruction},
+                    {"role": "user", "content": json.dumps(body, ensure_ascii=False)},
+                ]
+                count, limit = self.count_prompt_tokens(messages)
+                if count <= min(2048, limit - 256):
+                    break
+                if any(turn.get("assistant_text") for turn in turns):
+                    turns = [{**turn, "assistant_text": ""} for turn in turns]
+                    continue
+                if len(turns) <= 1:
+                    raise GenerationLimit("input_limit")
+                turns = turns[1:]
+            raw, finish, _ = self.complete(messages, max_tokens=BATCH_EXTRACTION_TOKENS)
+            if finish != "stop":
+                raise ModelFailure("extraction", "incomplete_output", finish_reason=finish)
+            return raw, turns
         finally:
             request_deadline.reset(token)
 

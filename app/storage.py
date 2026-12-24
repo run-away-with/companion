@@ -11,7 +11,7 @@ from app.context.profiles import CHAT, EXTRACTION, SAFETY, history_profile
 from app.contracts import AppError, SafetySnapshot, SafetyState, SafetyTransition
 from app.memory_content import content_permitted
 from app.memory_extraction import (
-    EXTRACTION_TYPES, MAX_QUEUE, QUEUE_SECONDS, triggered_extraction_types,
+    EXTRACTION_TYPES, MAX_QUEUE, QUEUE_SECONDS, sweep_eligible, triggered_extraction_types,
 )
 
 HISTORY_LIMIT = 6
@@ -399,6 +399,7 @@ class Storage:
         mixed_lifecycle: tuple[str, tuple] | None = None,
         invalidate_memory: bool = False,
         history_visible: bool = False,
+        sweep: bool = False,
     ):
         with self.connect(write=True) as db:
             now = timestamp()
@@ -429,6 +430,8 @@ class Storage:
             if reply_kind == "normal" and not error_code and not invalidate_memory:
                 if memories.turn_revision_current(db, turn_id):
                     memories.capture_turn_revision(db, turn_id)
+            if sweep and not error_code and reply_kind == "normal" and not invalidate_memory:
+                self._buffer_sweep(db, turn, turn_id, now)
             if extraction_types and not error_code and reply_kind in ("normal", "memory"):
                 mode = extraction_mode or "ordinary"
                 accepted = self._reserve_extraction(db, turn_id, mode, extraction_types, now)
@@ -750,3 +753,103 @@ class Storage:
                 (status, count, error_category, turn_id, type_id),
             )
             return status
+
+    @staticmethod
+    def _buffer_sweep(db, turn, turn_id, now):
+        row = db.execute(
+            """SELECT COALESCE(op.remaining_text, turns.user_text) AS text
+               FROM turns LEFT JOIN memory_turn_operations op ON op.turn_id=turns.id
+               WHERE turns.id=?""", (turn_id,),
+        ).fetchone()
+        text = (row["text"] if row else "").strip()
+        if not sweep_eligible(text):
+            return
+        db.execute(
+            """INSERT INTO memory_sweep_buffer(turn_id, session_id, seq, user_text, created_at)
+               VALUES (?, ?, ?, ?, ?) ON CONFLICT(turn_id) DO NOTHING""",
+            (turn_id, turn["session_id"], turn["seq"], text, now),
+        )
+
+    def claim_memory_sweep(self, session_id, *, batch_turns=3, batch_chars=300, max_turns=6):
+        with self.connect(write=True) as db:
+            rows = db.execute(
+                """SELECT b.turn_id, b.seq, b.user_text, t.reply_text AS assistant_text
+                   FROM memory_sweep_buffer b JOIN turns t ON t.id=b.turn_id
+                   WHERE b.session_id=? AND t.status='completed' AND t.reply_kind='normal'
+                   ORDER BY b.seq""", (session_id,),
+            ).fetchall()
+            fresh = []
+            for row in rows:
+                if not memories.turn_revision_current(db, row["turn_id"]):
+                    db.execute("DELETE FROM memory_sweep_buffer WHERE turn_id=?", (row["turn_id"],))
+                    continue
+                fresh.append(row)
+            if not fresh:
+                return None
+            chars = sum(len(row["user_text"]) for row in fresh)
+            if len(fresh) < batch_turns and chars < batch_chars:
+                return None
+            batch = fresh[:max(1, max_turns)]
+            db.executemany(
+                "DELETE FROM memory_sweep_buffer WHERE turn_id=?",
+                [(row["turn_id"],) for row in batch],
+            )
+            return [
+                {
+                    "turn_id": row["turn_id"],
+                    "user_text": row["user_text"],
+                    "assistant_text": row["assistant_text"] or "",
+                }
+                for row in batch
+            ]
+
+    def has_ready_sweep(self, session_id, *, batch_turns=3, batch_chars=300):
+        with self.connect() as db:
+            rows = db.execute(
+                """SELECT b.turn_id, b.user_text FROM memory_sweep_buffer b
+                   JOIN turns t ON t.id=b.turn_id
+                   WHERE b.session_id=? AND t.status='completed' AND t.reply_kind='normal'""",
+                (session_id,),
+            ).fetchall()
+            fresh = [row for row in rows if memories.turn_revision_current(db, row["turn_id"])]
+        if len(fresh) >= batch_turns:
+            return True
+        return sum(len(row["user_text"]) for row in fresh) >= batch_chars
+
+    def complete_memory_sweep(self, batch, type_id, candidates):
+        if candidates is None:
+            return "interrupted"
+        with self.connect(write=True) as db:
+            allowed_turns = {turn["turn_id"] for turn in batch}
+            count = 0
+            seen_targets = set()
+            captured = set()
+            for candidate in candidates:
+                kind, payload, evidence, terms = candidate
+                if kind != type_id:
+                    continue
+                references = {reference for reference, _ in evidence}
+                if not references or not references <= allowed_turns:
+                    continue
+                if not all(memories.turn_revision_current(db, reference) for reference in references):
+                    continue
+                target_id = getattr(candidate, "target_id", None)
+                relation = getattr(candidate, "relation", "new")
+                if relation in ("support", "contradict", "replace") and target_id is not None:
+                    if target_id in seen_targets:
+                        continue
+                    seen_targets.add(target_id)
+                anchor = evidence[0][0]
+                if memories.register_pending(
+                    db, kind, payload, anchor, evidence, timestamp(), terms,
+                    relation=relation,
+                    strength=getattr(candidate, "strength", "implicit"),
+                    target_id=target_id,
+                    scope_key=getattr(candidate, "scope_key", "global"),
+                    check_revision=False,
+                ):
+                    count += 1
+                captured.update(references)
+            for turn_id in captured:
+                memories.capture_turn_revision(db, turn_id)
+            return "accumulated" if count else "empty"

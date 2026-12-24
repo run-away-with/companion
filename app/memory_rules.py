@@ -153,9 +153,17 @@ LC_NICK_RENAME = re.compile(
     r"(?:把)?(?:我的|我)?(?:昵称|称呼|名字)(?:改成|改为|换成|定成|设为|设成|设置成|设定为|设定成)(?P<value>.+)$"
 )
 SELF_NICK = re.compile(r"^(?:我的(?:名字|称呼|昵称)(?:是|叫)|我叫)(?P<value>.+)$")
-NICK_CALL = re.compile(r"(?:改)?(?:叫我|称呼我|喊我)(?P<value>.+)$")
+NICK_CALL = re.compile(r"(?:改)?(?:叫我|称呼我|喊我)(?:为|做|成)?(?P<value>.+)$")
 NICK_CHAT = re.compile(r"(?:我们|咱们)?(?:聊天|对话|说话)(?:时|的时候)?(?:就)?叫(?P<value>.+)$")
-LC_NICK_BAD = re.compile(r"起床|迟到|一起|过来|吃饭|上班|回家|早点|别|不要|快|我|你|他|她|着|过|嘛|什么|谁|哪|一声|一下")
+NICK_PERMISSION = re.compile(
+    r"(?:可以|能)(?:直接|就)?(?:叫|喊|称呼)我"
+    r"|(?:聊天|对话|说话)(?:的)?(?:时候|时).{0,6}(?:叫|喊|称呼)我"
+)
+NICK_REQUEST_QUESTION = re.compile(
+    r"^(?:那)?(?:你)?(?:可以|能)(?:直接|就)?(?:叫|喊|称呼)我"
+    r"(?:为|做|成)?(?P<value>[^，,。！？!?]{1,10}?)(?:吗|嘛)$"
+)
+LC_NICK_BAD = re.compile(r"起床|迟到|一起|过来|吃饭|上班|回家|早点|别|不要|快|我|你|他|她|着|过|嘛|什么|谁|哪|一声|一下|还是|或者|或是")
 SCOPE_ONLY = re.compile(
     r"^(?:在)?(?:我们|咱们)?(?:聊|讨论|谈|说|用)?(?:技术|代码|编程|技术话题|"
     r"倾诉|难过|伤心|崩溃|吐槽|心情不好)(?:的)?(?:时候|时)?$"
@@ -511,12 +519,18 @@ def _topic_payload(topic: str) -> dict:
 
 def _behavior_payload(body: str) -> dict | None:
     match = BEHAVIOR_PROHIBIT.search(body)
-    if not match or not BEHAVIOR_CUE.search(match.group("action")):
+    if not match or QUESTION.search(body):
         return None
-    action = match.group("action").strip().rstrip("吧了")
-    if not action or QUESTION.search(body):
+    action = match.group("action").strip().rstrip("吧了").strip()
+    if not action:
         return None
-    return {"boundary_type": "behavior_restriction", "boundary_value": f"用户不希望被{action}。"}
+    cleaned = re.sub(
+        r"^(?:那么|这样|这么|总是|老|再|总|一上来就|急着|随便|给我?|对我|跟我|替我)+",
+        "", action,
+    ).strip()
+    if not (BEHAVIOR_CUE.match(action) or BEHAVIOR_CUE.match(cleaned)):
+        return None
+    return {"boundary_type": "behavior_restriction", "boundary_value": f"不要{action}。"}
 
 
 def _fact_payload(subtype: str, value: str) -> dict:
@@ -1004,11 +1018,7 @@ def parse_clause(body: str, active: bool, inherited_scope: str | None = None, *,
                 if value:
                     return [_set_fact("assistant_name", value, replace_current=True)]
 
-    nick_permission = re.search(
-        r"(?:可以|能)(?:直接|就)?(?:叫|喊|称呼)我"
-        r"|(?:聊天|对话|说话)(?:的)?(?:时候|时).{0,6}(?:叫|喊|称呼)我",
-        body,
-    )
+    nick_permission = NICK_PERMISSION.search(body)
     if ("猫" not in body and "狗" not in body and "宠物" not in body
             and not THIRD_PARTY_NICK.search(body)
             and not re.match(r"^(?:请)?(?:别|不要|不用|不许|不准|不想)", body)):
@@ -1050,6 +1060,10 @@ def mixed_lifecycle_allowed(clause: str, ops, authorized: bool) -> bool:
         return True
     if any(op.type_id == "personal_fact" and op.operation == "set"
            and op.subtype == "assistant_name" for op in ops):
+        return True
+    if (any(op.type_id == "personal_fact" and op.operation == "set"
+            and op.subtype == "nickname" for op in ops)
+            and NICK_PERMISSION.search(clause)):
         return True
     if any(op.type_id == "memory_operation_preference" and op.operation == "set" for op in ops):
         return True
@@ -1133,6 +1147,16 @@ def parse_memory_rules(text: str, *, mixed: bool = False) -> RuleParseResult:
         if not sentence:
             continue
         if LC_QUESTION.search(sentence) or LC_REPORTED.search(sentence) or CONDITIONAL.search(sentence):
+            if not LC_REPORTED.search(sentence) and not CONDITIONAL.search(sentence):
+                request = NICK_REQUEST_QUESTION.fullmatch(sentence.strip().rstrip("。；;！!？?").strip())
+                value = _normalize_nickname(request.group("value")) if request else None
+                if value:
+                    op = _set_fact("nickname", value, replace_current=True)
+                    if mixed and not mixed_lifecycle_allowed(sentence, [op], False):
+                        remaining.append(sentence)
+                    else:
+                        operations.append(op)
+                    continue
             remaining.append(sentence)
             continue
         plain = sentence.rstrip("。；;！!？?").strip()

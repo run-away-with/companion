@@ -123,6 +123,7 @@ class Orchestrator:
         self.jobs: dict[str, Future] = {}
         self.jobs_lock = Lock()
         self.memory_extraction = None
+        self.memory_sweep = None
         self.summary_service = summary_service
         self.recall_service = recall_service
 
@@ -316,6 +317,12 @@ class Orchestrator:
                     self.summary_service.schedule(session_id)
                 except Exception:
                     logger.warning("Summary scheduling unavailable turn_id=%s", turn["id"], exc_info=True)
+            if (self.memory_sweep is not None and response_hook is not None
+                    and completed.get("status") == "completed"):
+                try:
+                    response_hook(self.memory_sweep.schedule, session_id)
+                except Exception:
+                    logger.warning("Memory sweep scheduling unavailable turn_id=%s", turn["id"], exc_info=True)
             return completed
         finally:
             TURN_CONTEXT.reset(turn_context)
@@ -772,16 +779,17 @@ class Orchestrator:
                 accessed_memory_ids=result.accessed_memory_ids, extraction_mode=None,
                 history_visible=True,
             )
+        sweep = False
         if self.memory_extraction is not None and not rule_only:
-            extraction_types = (
-                triggered_extraction_types(prompt.user_text, explicit=True)
-                if explicit else triggered_extraction_types(
+            if explicit:
+                extraction_types = triggered_extraction_types(prompt.user_text, explicit=True)
+                extraction_mode = "explicit" if extraction_types else None
+            else:
+                extraction_types = triggered_extraction_types(
                     prompt.user_text, has_history=self.storage.has_extraction_history(turn_id),
                 )
-            )
-            extraction_mode = (
-                "explicit" if explicit else "ordinary"
-            ) if extraction_types else None
+                extraction_mode = "ordinary" if extraction_types else None
+                sweep = True
         else:
             extraction_types = ()
             extraction_mode = None
@@ -790,6 +798,7 @@ class Orchestrator:
             accessed_memory_ids=result.accessed_memory_ids,
             extraction_mode=extraction_mode,
             extraction_types=extraction_types or None,
+            sweep=sweep,
         )
 
     def checked_reply_with_length_recovery(self, turn_id, prompt, deadline, output_context, *, timeout):

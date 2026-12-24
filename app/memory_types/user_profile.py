@@ -9,20 +9,6 @@ from app.profile import PROFILE_LABELS, known_profile_label
 
 PROFILE_HEADINGS = {"personality_traits": "性格倾向", "interests": "相关兴趣", "style": "交流风格"}
 
-EXTRACTION_CUE = re.compile(
-    r"我(?:自己)?(?:的性格|性格|做事|平时做事|为人|待人|是|属于|比较|平时|通常|容易)"
-    r"|我(?:确实|其实|也|还|还是|一直|一向|本来|平时)?(?:很|挺|蛮|比较|偏|有点|非常|特别|很容易|很能|比较能)?"
-    r"(?:内向|外向|理性|感性|敏感|慢热|随性|保守|幽默|直接|委婉|体谅|乐观|细心|随和|直率|谨慎|独立|情绪较稳定|情绪稳定)"
-    r"|我(?:很|挺|蛮|比较|特别|非常|容易|很能|比较能).{0,6}(?:体谅|理解|共情)"
-    r"|我(?:很|挺|蛮|特别|非常|比较)?(?:喜欢(?!你)|不喜欢|热爱|爱(?!你)|痴迷|着迷)"
-    r"|我(?:平时|一直|一向|向来|每天|每周|每周末|每个周末|经常|常常|通常|最近一直|最近经常|最近常常)"
-    r".{0,16}(?:喜欢(?!你)|不喜欢|热爱|爱(?!你)|痴迷|着迷|迷上|感兴趣|学|练|跑|去|看|听|写|画|玩|养|打|做|追)"
-    r"|我(?:最近|最近一阵子|这段时间)?(?:很|挺|比较)?(?:迷上|着迷于?|痴迷于?)"
-    r"|我对[^，,。！？!?\n]{1,24}(?:感兴趣|有兴趣|着迷|热爱)"
-    r"|我的?爱好(?:是|为|有|包括)"
-    r"|说话.{0,4}(?:简洁|简短|详细|直接|委婉|幽默|正式|口语)"
-)
-
 
 def _prompt_labels():
     labels = {key: sorted(values) for key, values in PROFILE_LABELS.items()}
@@ -71,7 +57,8 @@ class UserProfileType(MemoryTypeDefaults):
     extraction_max_candidates = 2
 
     def should_extract(self, text, *, explicit=False, has_history=False):
-        return explicit or bool(EXTRACTION_CUE.search(text))
+        # 普通轮由批量语义提取处理，不再依赖触发词；仅显式“记住……”走即时通道。
+        return explicit
 
     def normalize_model(self, payload):
         return self.validate_payload(payload)

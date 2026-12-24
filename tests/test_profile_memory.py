@@ -33,7 +33,9 @@ class ProfileMemoryTests(TestCase):
         }), "stop", {})
 
     def set_extraction(self, profile):
-        def extract(_, turn_id, text, context, *, deadline):
+        def extract(instruction, turn_id, text, context, *, deadline):
+            if "当前提取类型：user_profile" not in instruction:
+                return json.dumps({"candidates": []}), context
             return json.dumps({"candidates": [
                 {"kind": "user_profile", "payload": {"dimension": dimension, "value": value},
                  "evidence": [{"turn_id": turn_id, "text": quote}]}
@@ -94,7 +96,7 @@ class ProfileMemoryTests(TestCase):
             ("interests", "music", "我最近经常听歌"),
             ("style", "brief", "说话比较简洁"),
         ])
-        original = self.send("我最近经常听歌，说话比较简洁。")
+        original = self.send("我想请你记住，我最近经常听歌，说话比较简洁。")
         self.await_extraction(self.client, original["id"])
         profile = self.profile()
         self.assertEqual(set(profile), {"brief", "music"})
@@ -106,7 +108,7 @@ class ProfileMemoryTests(TestCase):
         self.assertNotIn("已确认的交流风格", self.prompt())
 
         for _ in range(2):
-            repeat = self.send("我最近经常听歌，说话比较简洁。")
+            repeat = self.send("我想请你记住，我最近经常听歌，说话比较简洁。")
             self.await_extraction(self.client, repeat["id"])
         profile = self.profile()
         self.assertEqual(profile["music"]["status"], "confirmed")
@@ -161,7 +163,7 @@ class ProfileMemoryTests(TestCase):
         self.set_extraction([("interests", "music", "我最近经常听歌")])
         evidence_session = self.new_session(self.client)
         for _ in range(3):
-            origin = self.send("我最近经常听歌。", session=evidence_session)
+            origin = self.send("我想请你记住，我最近经常听歌。", session=evidence_session)
             self.await_extraction(self.client, origin["id"])
         self.assertEqual(self.profile()["music"]["status"], "confirmed")
         session = self.new_session(self.client)
